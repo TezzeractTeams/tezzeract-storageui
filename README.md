@@ -1,6 +1,6 @@
-# Tezzeract Storage UI
+# Tote website
 
-Landing page for the Tezzeract storage solution.
+Marketing site for Tote, the pay-as-you-go storage product by Tezzeract.
 
 ## Stack
 

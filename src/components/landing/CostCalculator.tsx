@@ -1,16 +1,122 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion, useSpring } from "motion/react";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractText } from "@/components/ui/TezzeractText";
 import SlidingNumber from "@/components/landing/SlidingNumber";
+import { TIERS, formatGb, type TierId } from "@/lib/pricing";
 
-// Placeholder per-GB monthly rates until real pricing is confirmed.
-export const TIERS = [
-  { id: "rarely", label: "Rarely", hint: "Backups and archives", rate: 0.005 },
-  { id: "sometimes", label: "Sometimes", hint: "Everyday documents", rate: 0.012 },
-  { id: "often", label: "Often", hint: "Active project files", rate: 0.02 },
-] as const;
+// Stand-in renders for the access cards; swap for dedicated ones later.
+const TIER_ART: Record<TierId, string> = {
+  rarely: "/images/security/shield.webp",
+  sometimes: "/images/how-it-works/upload.webp",
+  often: "/images/contact/at.webp",
+};
+
+/** Access-card render with the same hover as the "How it works" step images: it floats, glows
+ *  softly, and is pulled toward the cursor while the card is hovered. */
+function useTierArt({ src, active, index }: { src: string; active: boolean; index: number }) {
+  const reduceMotion = useReducedMotion();
+  const boxRef = useRef<HTMLSpanElement>(null);
+  const spring = { stiffness: 120, damping: 20, mass: 0.7 };
+  const x = useSpring(0, spring);
+  const y = useSpring(0, spring);
+  const rotate = useSpring(0, spring);
+
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+    rotate.set(0);
+  };
+
+  // Listens on the whole card, so the pull starts as soon as the cursor enters it.
+  const onMove = (e: React.MouseEvent) => {
+    const box = boxRef.current;
+    if (reduceMotion || !box) return;
+    const rect = box.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    const distance = Math.hypot(dx, dy);
+    const maxRadius = Math.max(rect.width, rect.height) * 0.9;
+    if (distance === 0 || distance >= maxRadius) return reset();
+    const intensity = Math.pow(1 - distance / maxRadius, 1.3);
+    x.set((dx / distance) * intensity * 14);
+    y.set((dy / distance) * intensity * 14);
+    rotate.set((dx / distance) * intensity * 3);
+  };
+
+  return {
+    onMove,
+    reset,
+    art: (
+      // Hidden on phones, where the cards stack and the renders would only add height.
+      <span ref={boxRef} className="relative mt-4 hidden min-h-[150px] flex-1 sm:block">
+        <motion.span
+          aria-hidden
+          className="pointer-events-none absolute inset-[15%] rounded-full bg-[#00A9EE]/15 blur-[30px]"
+          style={{ x, y }}
+          animate={reduceMotion ? undefined : { scale: [0.9, 1.15, 0.9], opacity: [0.25, 0.45, 0.25] }}
+          transition={{ duration: 5.5 + index * 0.7, ease: "easeInOut", repeat: Infinity }}
+        />
+        {/* Hard Light sits on the pulled wrapper so it reaches the card behind the image. */}
+        <motion.span className="absolute inset-0 block mix-blend-hard-light" style={{ x, y, rotate }}>
+          <motion.span
+            className="absolute inset-0 block"
+            animate={reduceMotion ? undefined : { y: [-6, 6, -6], x: [-2, 2, -2], rotate: [-1.2, 1.2, -1.2] }}
+            transition={{ duration: 5.2 + index * 0.6, ease: "easeInOut", repeat: Infinity }}
+          >
+            <Image
+              src={src}
+              alt=""
+              fill
+              sizes="180px"
+              className={`object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.45)] transition-all duration-500 ${
+                active ? "scale-100 opacity-100" : "scale-90 opacity-45"
+              }`}
+            />
+          </motion.span>
+        </motion.span>
+      </span>
+    ),
+  };
+}
+
+function TierCard({
+  tier,
+  index,
+  active,
+  onSelect,
+}: {
+  tier: (typeof TIERS)[number];
+  index: number;
+  active: boolean;
+  onSelect: () => void;
+}) {
+  const art = useTierArt({ src: TIER_ART[tier.id], active, index });
+  return (
+    <label
+      onMouseMove={art.onMove}
+      onMouseLeave={art.reset}
+      className={`flex cursor-pointer flex-col rounded-2xl border px-4 py-3 text-left transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#00A9EE] ${
+        active ? "border-[#00A9EE] bg-[#00A9EE]/10" : "border-white/15 hover:border-white/30"
+      }`}
+    >
+      <input
+        type="radio"
+        name="access-frequency"
+        value={tier.id}
+        checked={active}
+        onChange={onSelect}
+        className="sr-only"
+      />
+      <span className="block text-sm font-medium">{tier.label}</span>
+      <span className="mt-1 block text-xs opacity-50">{tier.hint}</span>
+      {art.art}
+    </label>
+  );
+}
 
 const MIN_GB = 10;
 const MAX_GB = 10000;
@@ -21,13 +127,25 @@ function sliderToGb(t: number) {
   return Math.min(MAX_GB, Math.max(MIN_GB, Math.round(raw / step) * step));
 }
 
-function formatGb(gb: number) {
-  return gb >= 1000 ? `${(gb / 1000).toFixed(gb % 1000 === 0 ? 0 : 1)} TB` : `${gb} GB`;
+/** Where the slider sits (0 to 100, logarithmic) for a given size; the inverse of sliderToGb. */
+function gbToSlider(gb: number) {
+  return (100 * Math.log(gb / MIN_GB)) / Math.log(MAX_GB / MIN_GB);
 }
 
-export default function CostCalculator() {
-  const [position, setPosition] = useState(35);
-  const [tierId, setTierId] = useState<(typeof TIERS)[number]["id"]>("sometimes");
+interface CostCalculatorProps {
+  /** Starting size and access level, for pages that open on their own example. */
+  initialGb?: number;
+  initialTier?: TierId;
+  intro?: string;
+}
+
+export default function CostCalculator({
+  initialGb,
+  initialTier = "sometimes",
+  intro = "Slide to the space you need and tell us how often you open your files.",
+}: CostCalculatorProps) {
+  const [position, setPosition] = useState(initialGb ? gbToSlider(initialGb) : 35);
+  const [tierId, setTierId] = useState<TierId>(initialTier);
 
   const gb = sliderToGb(position);
   const tier = TIERS.find((t) => t.id === tierId)!;
@@ -35,16 +153,16 @@ export default function CostCalculator() {
   const totalText = total.toFixed(2);
 
   return (
-    <section id="calculator" className="px-6 py-16">
+    <section id="calculator" className="px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl text-center">
         <h2 className="tz-heading text-3xl md:text-[40px] md:leading-[1.15]">Estimate your monthly cost</h2>
         <TezzeractText as="p" className="mx-auto mt-3 max-w-md opacity-70">
-          Slide to the space you need and tell us how often you open your files.
+          {intro}
         </TezzeractText>
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-4xl gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-[1.2fr_1fr]">
-        <div className="bg-[#161616] p-6 sm:p-8">
+      <div className="mx-auto mt-10 grid max-w-5xl gap-px overflow-hidden rounded-[28px] border border-white/10 bg-white/10 sm:rounded-[36px] md:grid-cols-[1.2fr_1fr] lg:rounded-[40px] xl:max-w-6xl">
+        <div className="flex flex-col bg-[#161616] p-6 sm:p-8">
           <div className="flex items-baseline justify-between">
             <label htmlFor="storage-size" className="text-sm font-medium opacity-80">
               Storage needed
@@ -68,52 +186,40 @@ export default function CostCalculator() {
             <span>10 TB</span>
           </div>
 
-          <fieldset className="mt-8">
+          <fieldset className="mt-8 flex flex-1 flex-col">
             <legend className="text-sm font-medium opacity-80">How often do you access your files?</legend>
-            <div className="mt-3 grid gap-3 sm:grid-cols-3">
-              {TIERS.map((t) => (
-                <label
+            <div className="mt-3 grid flex-1 gap-3 sm:grid-cols-3">
+              {TIERS.map((t, i) => (
+                <TierCard
                   key={t.id}
-                  className={`cursor-pointer rounded-xl border px-4 py-3 text-left transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#00A9EE] ${
-                    tierId === t.id
-                      ? "border-[#00A9EE] bg-[#00A9EE]/10"
-                      : "border-white/15 hover:border-white/30"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="access-frequency"
-                    value={t.id}
-                    checked={tierId === t.id}
-                    onChange={() => setTierId(t.id)}
-                    className="sr-only"
-                  />
-                  <span className="block text-sm font-medium">{t.label}</span>
-                  <span className="mt-1 block text-xs opacity-50">{t.hint}</span>
-                </label>
+                  tier={t}
+                  index={i}
+                  active={tierId === t.id}
+                  onSelect={() => setTierId(t.id)}
+                />
               ))}
             </div>
           </fieldset>
         </div>
 
-        <div className="flex flex-col bg-[#161616] p-6 font-mono text-sm sm:p-8">
+        <div className="flex flex-col bg-[#161616] p-6 text-sm sm:p-8">
           <p className="text-xs uppercase tracking-widest opacity-40">Estimate</p>
           <dl className="mt-5 space-y-3">
             <div className="flex justify-between gap-4">
-              <dt className="opacity-60">Storage</dt>
+              <dt className="font-medium opacity-60">Storage</dt>
               <dd>{formatGb(gb)}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="opacity-60">Access</dt>
+              <dt className="font-medium opacity-60">Access</dt>
               <dd>{tier.label}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="opacity-60">Rate</dt>
+              <dt className="font-medium opacity-60">Rate</dt>
               <dd>${tier.rate.toFixed(3)} / GB</dd>
             </div>
           </dl>
 
-          <div className="mt-6 border-t border-dashed border-white/15 pt-6">
+          <div className="mt-6 border-t border-dashed border-white/15 pt-6 md:mt-auto">
             <p className="flex items-baseline gap-1 font-sans text-5xl font-light tracking-tight">
               <span>$</span>
               <SlidingNumber value={totalText} />

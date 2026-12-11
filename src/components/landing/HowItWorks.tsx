@@ -61,7 +61,7 @@ function UploadArt() {
 
 function BillArt() {
   return (
-    <div className={`${cardClass} font-mono`}>
+    <div className={`${cardClass}`}>
       <div className="flex justify-between">
         <span className="opacity-60">Storage</span>
         <span>110 GB</span>

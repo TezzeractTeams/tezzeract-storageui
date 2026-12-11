@@ -6,6 +6,7 @@ import {
   secureCircleGeometry,
   secureRing,
   secureShieldFill,
+  secureShieldGrow,
   secureShieldOutline,
 } from "@/components/landing/heroSceneMath";
 
@@ -51,21 +52,7 @@ export function SecurityBackdrop({ secureP, stageW, stageH }: SceneProps) {
   );
 }
 
-// Shield outline in a 100 x 124 box, centred on the origin.
-const SHIELD_W = 100;
-const SHIELD_H = 124;
-function shieldPath(cx: number, cy: number, width: number) {
-  const k = width / SHIELD_W;
-  const x = (v: number) => (cx + (v - SHIELD_W / 2) * k).toFixed(2);
-  const y = (v: number) => (cy + (v - SHIELD_H / 2) * k).toFixed(2);
-  return (
-    `M ${x(50)} ${y(0)} L ${x(100)} ${y(13)} V ${y(62)} ` +
-    `C ${x(100)} ${y(92)} ${x(79)} ${y(112)} ${x(50)} ${y(124)} ` +
-    `C ${x(21)} ${y(112)} ${x(0)} ${y(92)} ${x(0)} ${y(62)} V ${y(13)} Z`
-  );
-}
-
-/** Blue tint, the ring and the shield, all drawn over the folder. */
+/** Blue tint, the ring and the shield render, all drawn over the folder. */
 export function SecurityFront({ secureP, stageW, stageH }: SceneProps) {
   const { cx, cy, r } = useCircle({ stageW, stageH });
   const geometry = () => secureCircleGeometry(stageW.get(), stageH.get());
@@ -87,33 +74,30 @@ export function SecurityFront({ secureP, stageW, stageH }: SceneProps) {
     return end - start > 0.002 ? 1 : 0;
   });
 
-  const shield = useTransform(() => {
+  // The shield render: a square image with the shield centred in it, blended with Hard Light so
+  // the folder shows through it at full opacity. It is a faint ghost while the ring draws, fully
+  // there once the ring has closed, and a ghost again as the scene unwinds.
+  const shieldImageOpacity = useTransform(() =>
+    Math.max(0.12 * secureShieldOutline(secureP.get()), secureShieldFill(secureP.get())),
+  );
+  const shieldBox = () => {
     const g = geometry();
-    return shieldPath(g.cx, g.cy, g.r * 0.72);
-  });
-  const shieldInner = useTransform(() => {
-    const g = geometry();
-    return shieldPath(g.cx, g.cy + g.r * 0.01, g.r * 0.72 * 0.86);
-  });
-  const outlineOpacity = useTransform(() => secureShieldOutline(secureP.get()));
-  const fillOpacity = useTransform(() => secureShieldFill(secureP.get()));
+    return g.r * 1.54; // the shield is 74% of the image width, so about 0.57 of the circle diameter
+  };
+  // Scale (from the Figma frames): the ghost shield is about 54% of the full shield (114 px
+  // against 210 px wide in a 370 px circle). It grows from the moment its opacity starts rising
+  // and shrinks back, finishing exactly when its opacity reaches zero.
+  const GHOST_SCALE = 0.54;
+  const shieldScale = useTransform(
+    () => GHOST_SCALE + (1 - GHOST_SCALE) * secureShieldGrow(secureP.get()),
+  );
+  const shieldLeft = useTransform(() => geometry().cx - shieldBox() / 2);
+  const shieldTop = useTransform(() => geometry().cy - shieldBox() / 2);
+  const shieldSize = useTransform(shieldBox);
 
   return (
+    <>
     <svg aria-hidden className={`${LAYER} z-[23]`}>
-      <defs>
-        {/* Shield face: white, ice blue (#B6E6FA) and brand light blue, three stops at 60 degrees. */}
-        <linearGradient id="tz-secure-shield" x1="0.067" y1="0.75" x2="0.933" y2="0.25">
-          <stop offset="0.15" stopColor="#FFFFFF" />
-          <stop offset="0.55" stopColor="#B6E6FA" />
-          <stop offset="1" stopColor="#00A9EE" />
-        </linearGradient>
-        {/* Shield rim: the brand gradient, #00378A to #00A9EE at 60 degrees. */}
-        <linearGradient id="tz-secure-shield-rim" x1="0.067" y1="0.75" x2="0.933" y2="0.25">
-          <stop offset="0" stopColor="#00378A" />
-          <stop offset="1" stopColor="#00A9EE" />
-        </linearGradient>
-      </defs>
-
       <motion.circle cx={cx} cy={cy} r={r} fill="#00378A" style={{ opacity: tintOpacity }} />
 
       <motion.path
@@ -126,19 +110,22 @@ export function SecurityFront({ secureP, stageW, stageH }: SceneProps) {
         style={{ strokeDasharray: ringDash, opacity: ringOpacity }}
       />
 
-      {/* Faint glass shield around the folder */}
-      <motion.path
-        d={shield}
-        fill="rgba(182,230,250,0.14)"
-        stroke="rgba(255,255,255,0.14)"
-        strokeWidth={1}
-        style={{ opacity: outlineOpacity }}
-      />
-      {/* Solid shield that covers the folder */}
-      <motion.g style={{ opacity: fillOpacity }}>
-        <motion.path d={shield} fill="url(#tz-secure-shield-rim)" />
-        <motion.path d={shieldInner} fill="url(#tz-secure-shield)" />
-      </motion.g>
     </svg>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <motion.img
+      aria-hidden
+      alt=""
+      src="/images/security/shield.webp"
+      className="pointer-events-none absolute z-[24] max-w-none mix-blend-hard-light"
+      style={{
+        left: shieldLeft,
+        top: shieldTop,
+        width: shieldSize,
+        height: shieldSize,
+        opacity: shieldImageOpacity,
+        scale: shieldScale,
+      }}
+    />
+    </>
   );
 }

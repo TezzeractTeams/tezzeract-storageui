@@ -13,7 +13,8 @@ const FILE_TYPES = [
   "Music",
 ];
 
-export default function Cta() {
+/** Pages without their own calculator pass "/#calculator" so the button goes to the home one. */
+export default function Cta({ calculatorHref = "#calculator" }: { calculatorHref?: string }) {
   return (
     <section id="get-started" className="px-6 py-20">
       <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2 md:gap-16">
@@ -25,14 +26,14 @@ export default function Cta() {
             Stop paying for storage you don&apos;t use
           </h2>
           <TezzeractText as="p" className="mx-auto mt-4 max-w-md opacity-70 md:mx-0">
-            Create your free Tezzeract Storage account and only pay for the
+            Create your free Tote account and only pay for the
             space you fill.
           </TezzeractText>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
             <a href="#">
               <TezzeractButton>Get started free</TezzeractButton>
             </a>
-            <a href="#calculator">
+            <a href={calculatorHref}>
               <TezzeractButtonLight>Calculate cost</TezzeractButtonLight>
             </a>
           </div>

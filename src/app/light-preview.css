@@ -1,0 +1,83 @@
+/* Light theme (trial). The dark theme is the default; the navbar toggle (ThemeToggle) adds
+   .tz-light to <html> and remembers the choice. Every rule is scoped to .tz-light, so removing
+   this file, its import in layout.tsx and the toggle brings back the dark-only site. */
+
+/* Dark "islands" (brand-blue cards and buttons) keep their white text on purpose. */
+.tz-light {
+  --background: #f5f7fa;
+  --foreground: #111111;
+  --border: rgb(17 17 17 / 0.1);
+  background: #f5f7fa;
+  color: #111111;
+}
+html.tz-light body {
+  background: #f5f7fa;
+}
+
+/* Headings: the brand's blue gradient instead of white to ice blue. */
+.tz-light .tz-heading,
+.tz-light h1[style*="background-image"] {
+  background-image: linear-gradient(60deg, #00378a 0%, #1a5aff 55%, #00a9ee 100%) !important;
+}
+
+/* Text */
+.tz-light
+  :is([class~="text-white"]):not([class*="bg-[radial-gradient"]):not(
+    :is([class*="bg-[linear-gradient(135deg,#"], [class*="bg-[linear-gradient(180deg,#123f73"], [class*="bg-[#1A5AFF]"], [class*="bg-[#0b1f33]"], [class*="bg-[radial-gradient"]) *
+  ) {
+  color: #111111;
+}
+.tz-light
+  :is([class*="text-white/"]):not(
+    :is([class*="bg-[linear-gradient(135deg,#"], [class*="bg-[linear-gradient(180deg,#123f73"], [class*="bg-[#1A5AFF]"], [class*="bg-[#0b1f33]"], [class*="bg-[radial-gradient"]) *
+  ) {
+  color: rgb(17 17 17 / 0.7);
+}
+.tz-light [class*="text-[#B6E6FA]"]:not(:is([class*="bg-[linear-gradient(135deg,#"], [class*="bg-[#0b1f33]"]) *) {
+  color: #1a5aff;
+}
+.tz-light .tz-scroll-cue {
+  color: #6b7280;
+}
+
+/* Surfaces and lines */
+.tz-light :is([class*="bg-[#161616]"], [class*="bg-[#111111]"]) {
+  background-color: #ffffff;
+}
+.tz-light [class*="bg-white/"]:not(:is([class*="bg-[linear-gradient(135deg,#"], [class*="bg-[#0b1f33]"]) *) {
+  background-color: rgb(17 17 17 / 0.04);
+}
+.tz-light [class*="border-white/"]:not(:is([class*="bg-[linear-gradient(135deg,#"], [class*="bg-[#0b1f33]"]) *) {
+  border-color: rgb(17 17 17 / 0.1);
+}
+.tz-light [class*="shadow-black"] {
+  --tw-shadow-color: rgb(15 40 80 / 0.12);
+}
+
+/* Calculator slider track */
+.tz-light .tz-range {
+  background: linear-gradient(90deg, #00a9ee 0%, #00378a var(--fill, 0%), rgb(17 17 17 / 0.12) var(--fill, 0%));
+}
+
+/* Footer wordmark */
+.tz-light footer [class*="bg-[linear-gradient(180deg,rgba(255,255,255"] {
+  background-image: linear-gradient(180deg, rgb(0 55 138 / 0.22) 0%, rgb(0 55 138 / 0.03) 85%);
+}
+
+/* Hero folder: pale blue back and frosted white front instead of charcoal. */
+.tz-light [class*="bg-neutral-900/80"] {
+  background-color: #d9e4f2;
+  border-color: rgb(0 55 138 / 0.12);
+  box-shadow: 0 20px 40px -20px rgb(0 55 138 / 0.35);
+}
+.tz-light [class*="bg-neutral-700/45"] {
+  background-color: rgb(255 255 255 / 0.55);
+  border-color: rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 12px 30px -12px rgb(0 55 138 / 0.35);
+  --tw-backdrop-brightness: brightness(1);
+}
+
+/* Theme toggle icon: the sun shows in dark mode (switch to light), the moon in light mode. */
+.tz-theme-moon { display: none; }
+.tz-light .tz-theme-moon { display: block; }
+.tz-light .tz-theme-sun { display: none; }

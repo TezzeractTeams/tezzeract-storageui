@@ -134,7 +134,7 @@ export default function FeaturesClassic() {
     <section id="features" className="px-6 py-16">
       <div className="mx-auto max-w-5xl text-center">
         <span className="inline-flex rounded-full border border-white/15 px-3 py-1 text-xs font-medium opacity-80">
-          Why Tezzeract Storage
+          Why Tote
         </span>
         <h2 className="mt-4 text-2xl font-semibold">Everything you need, nothing you don&apos;t</h2>
         <TezzeractText as="p" className="mx-auto mt-3 max-w-md opacity-70">

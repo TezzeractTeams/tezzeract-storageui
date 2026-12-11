@@ -25,7 +25,7 @@ export default function HeroClassic() {
           </TezzeractH1>
 
           <TezzeractText as="p" className="mx-auto mt-5 max-w-lg text-lg opacity-70 md:mx-0">
-            No subscriptions. No tiers you don&apos;t need. Tezzeract Storage
+            No subscriptions. No tiers you don&apos;t need. Tote
             charges you for the space you actually fill — nothing more.
           </TezzeractText>
 

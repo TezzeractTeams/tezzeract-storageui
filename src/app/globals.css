@@ -124,11 +124,85 @@ html {
 @layer components {
   /* Brand headings: light Figtree, tight tracking, white to ice-blue gradient at 60 degrees
      (the brand gradient angle). fit-content keeps the gradient across the words themselves. */
+  /* Hero "scroll down" cue: a thin line that draws down, then wipes away at the bottom. */
+  .tz-scroll-line {
+    position: relative;
+    width: 2px;
+    height: 64px;
+    margin-inline: auto;
+    border-radius: 100%;
+    background: transparent;
+    animation: tz-scroll-line 1.5s ease infinite;
+  }
+  .tz-scroll-line::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, #00a9ee, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tz-scroll-line {
+      display: none;
+    }
+  }
+
+  /* Round scroll-down button: a thin brand-blue ring with a chevron that slides down inside it. */
+  .tz-scroll-cue {
+    position: relative;
+    display: flex;
+    width: 50px;
+    height: 50px;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 100%;
+    /* Same grey as the scene descriptions (white at 60% on the #111 background), fully opaque. */
+    color: #a0a0a0;
+    cursor: pointer;
+  }
+  /* The ring: a 2px gradient border (136deg, dark navy to blue and back) with a see-through middle. */
+  .tz-scroll-cue::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(136deg, #0c2137 0%, #007aff 50%, #0c2137 100%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+    /* The ring is a circle, so spinning it just turns the gradient around the chevron. */
+    animation: tz-scroll-cue-spin 5s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tz-scroll-cue::before {
+      animation: none;
+    }
+  }
+  .tz-scroll-cue-arrow {
+    animation: tz-scroll-cue-arrow 1.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tz-scroll-cue-arrow {
+      animation: none;
+    }
+  }
+
   .tz-heading {
     width: fit-content;
     margin-inline: auto;
     font-weight: 300;
     letter-spacing: -0.02em;
+    /* The gradient only paints inside the box, so tight line heights would clip descenders (g, y, p).
+       Extra bottom padding keeps them inside; the negative margin cancels the added space. */
+    padding-bottom: 0.15em;
+    margin-bottom: -0.15em;
     background-image: linear-gradient(60deg, #ffffff 0%, #b6e6fa 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -193,6 +267,89 @@ html.lenis body {
 .tz-marquee-track {
   animation: tz-marquee-up 22s linear infinite;
 }
+@keyframes tz-scroll-line {
+  0% {
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+  45% {
+    transform-origin: top;
+    transform: scaleY(1);
+  }
+  55% {
+    transform-origin: bottom;
+    transform: scaleY(1);
+  }
+  100% {
+    transform-origin: bottom;
+    transform: scaleY(0);
+  }
+}
+
+/* Custom magnetic cursor (see CustomCursor.tsx). The class is only added once a real mouse moves. */
+html.tz-cursor-on,
+html.tz-cursor-on * {
+  cursor: none !important;
+}
+html.tz-cursor-on :is(input:not([type="range"]):not([type="radio"]), textarea) {
+  cursor: text !important;
+}
+html.tz-cursor-on select {
+  cursor: pointer !important;
+}
+.tz-cursor-ring,
+.tz-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+}
+.tz-cursor-ring path {
+  fill: transparent;
+  stroke-opacity: 0.75;
+  transition:
+    fill 0.3s,
+    stroke-opacity 0.3s;
+}
+.tz-cursor-ring[data-snapped="true"] path {
+  fill: rgb(0 169 238 / 0.1);
+  stroke-opacity: 1;
+}
+.tz-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #b6e6fa;
+}
+
+@keyframes tz-scroll-cue-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tz-scroll-cue-arrow {
+  0% {
+    transform: translateY(-150%);
+    opacity: 0;
+  }
+  40% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(150%);
+    opacity: 0;
+  }
+}
+
 @keyframes tz-marquee-up {
   to {
     transform: translateY(-50%);
@@ -203,6 +360,51 @@ html.lenis body {
     animation: none;
   }
 }
+
+/* Client pill rows on the Company page (see ClientPills.tsx). */
+.tz-pill-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+.tz-pill-row {
+  animation: tz-marquee-left 70s linear infinite;
+}
+/* Every second row slides the other way. */
+.tz-pill-row:nth-child(even) {
+  animation-direction: reverse;
+}
+.tz-pill-mask:hover .tz-pill-row {
+  animation-play-state: paused;
+}
+/* The light around the pointer. An overlay, so the light theme's colour swaps don't override it;
+   --glow (0 to 1) is set per pill in ClientPills.tsx. */
+.tz-pill::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  border: 1px solid #00a9ee;
+  background: rgb(0 169 238 / 0.14);
+  box-shadow: 0 0 18px rgb(0 169 238 / 0.55);
+  opacity: var(--glow, 0);
+  transition: opacity 0.2s ease-out;
+  pointer-events: none;
+}
+@keyframes tz-marquee-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tz-pill-row {
+    animation: none;
+  }
+}
 .tz-range:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 4px rgba(0, 155, 233, 0.35), 0 0 12px rgba(0, 155, 233, 0.6);
+}
+
+/* Headings waiting to be scrolled into view (see HeadingReveal.tsx). */
+h2[data-reveal="pending"] {
+  opacity: 0;
 }

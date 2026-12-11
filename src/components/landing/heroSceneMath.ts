@@ -60,6 +60,7 @@ export interface Grab {
   name: string;
   initials: string;
   avatarColor: string;
+  avatarImage?: string;
   /** File card (by name) this person takes out of the folder. */
   file: string;
   /** Which side of the arrow the pill hangs on. */
@@ -86,6 +87,7 @@ export const GRABS: Grab[] = [
     name: "Jhone",
     initials: "J",
     avatarColor: "#0f172a",
+    avatarImage: "/images/avatars/jhone.png",
     file: "site.html",
     pill: "right",
     enter: [0, 0.1],
@@ -102,6 +104,7 @@ export const GRABS: Grab[] = [
     name: "Anabella",
     initials: "A",
     avatarColor: "#be185d",
+    avatarImage: "/images/avatars/anabella.png",
     file: "data.csv",
     pill: "left",
     enter: [0.02, 0.12],
@@ -118,6 +121,7 @@ export const GRABS: Grab[] = [
     name: "Alex",
     initials: "A",
     avatarColor: "#15803d",
+    avatarImage: "/images/avatars/alex.png",
     file: "logo.fig",
     pill: "right",
     enter: [0.04, 0.14],
@@ -228,10 +232,14 @@ export const exitText = (e: number) => ease(seg(e, 0, 0.3));
 const SECURE_TURN = 0.65; // before this the scene builds up, after it unwinds
 
 /** 0 = folder at full size, 1 = folder at its smallest inside the shield. */
+// One continuous curve each way. (Two eased segments back to back made the folder slow to a near
+// stop where one ended and lurch off again where the next began, which showed as a hitch.)
+// The exponents keep the same overall feel: most of the shrinking comes early, the last part is
+// gentle; on the way out it starts gently and finishes faster.
 export const secureShrink = (c: number) =>
   c < SECURE_TURN
-    ? 0.63 * ease(seg(c, 0.15, 0.3)) + 0.37 * ease(seg(c, 0.3, 0.5))
-    : 1 - (0.37 * ease(seg(c, 0.72, 0.82)) + 0.63 * ease(seg(c, 0.82, 0.96)));
+    ? Math.pow(ease(seg(c, 0.15, 0.5)), 0.7)
+    : 1 - Math.pow(ease(seg(c, 0.72, 0.96)), 1.4);
 
 /** Opacity of the blue circle. */
 export const secureCircle = (c: number) =>
@@ -246,18 +254,23 @@ export const secureRing = (c: number) => ({
 /** Opacity of the faint glass shield, and of the solid shield that covers the folder. */
 export const secureShieldOutline = (c: number) =>
   c < SECURE_TURN ? ease(seg(c, 0.38, 0.5)) : 1 - ease(seg(c, 0.76, 0.84));
+/**
+ * How far the shield has grown from its ghost size to full size (0 to 1). It starts growing
+ * when the shield starts to appear (the same moment its opacity starts rising) and reaches full
+ * size when it is fully visible; on the way out it shrinks from the moment it starts to fade and
+ * is back at ghost size exactly when it has fully faded away.
+ */
+export const secureShieldGrow = (c: number) =>
+  c < SECURE_TURN ? ease(seg(c, 0.38, 0.58)) : 1 - ease(seg(c, 0.68, 0.84));
 export const secureShieldFill = (c: number) =>
   ease(seg(c, 0.5, 0.58)) * (1 - ease(seg(c, 0.68, 0.76)));
 
-/** How far the heading and description are nudged up (px) to make room for the circle. */
-export const SECURE_TEXT_LIFT = 22;
-export const secureLift = (c: number) =>
-  c < SECURE_TURN ? ease(seg(c, 0.15, 0.3)) : 1 - ease(seg(c, 0.84, 0.97));
-
-/** Centre and radius of the circle, fitted between the (lifted) heading and description. */
+/** Centre and radius of the circle, fitted between the heading and description (which stay put). */
 export function secureCircleGeometry(width: number, height: number) {
-  const top = headingTop(width, height) + (isMobile(width) ? 46 : 54);
-  const bottom = descriptionTop(width, height) - 48;
+  // The text no longer lifts during this scene, so the circle sits 22px lower than it used to,
+  // which keeps the same gaps to the heading and description as before.
+  const top = headingTop(width, height) + (isMobile(width) ? 46 : 54) + 22;
+  const bottom = descriptionTop(width, height) - 48 + 22;
   const r = Math.max(0, Math.min((bottom - top) / 2, width * 0.42));
   return { cx: width / 2, cy: (top + bottom) / 2, r };
 }

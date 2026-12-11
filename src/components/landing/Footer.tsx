@@ -1,18 +1,24 @@
+import Link from "next/link";
 import { TezzeractText } from "@/components/ui/TezzeractText";
+import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 
 const LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Calculator", href: "#calculator" },
+  { label: "Features", href: "/features" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Calculator", href: "/#calculator" },
+  { label: "Company", href: "/company" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-white/10">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 px-6 pt-10 text-center md:flex-row md:justify-between md:text-left">
-        <TezzeractText as="span" className="font-semibold">
-          Tezzeract Storage
-        </TezzeractText>
+        <Link href="/">
+          <TezzeractText as="span" className="font-semibold cursor-pointer">
+            Tote
+          </TezzeractText>
+        </Link>
 
         <nav aria-label="Footer" className="flex items-center gap-6 text-sm">
           {LINKS.map((link) => (
@@ -21,7 +27,7 @@ export default function Footer() {
               as="span"
               className="opacity-70 transition-opacity hover:opacity-100"
             >
-              <a href={link.href}>{link.label}</a>
+              <Link href={link.href}>{link.label}</Link>
             </TezzeractText>
           ))}
         </nav>
@@ -30,6 +36,20 @@ export default function Footer() {
           © {new Date().getFullYear()} Tezzeract. All rights reserved.
         </TezzeractText>
       </div>
+
+      <nav
+        aria-label="Solutions"
+        className="mx-auto mt-6 flex max-w-5xl flex-wrap justify-center gap-x-5 gap-y-2 px-6 text-sm text-white/45"
+      >
+        <Link href="/solutions" className="transition-colors hover:text-white">
+          Solutions
+        </Link>
+        {SOLUTIONS.map((s) => (
+          <Link key={s.slug} href={solutionPath(s.slug)} className="transition-colors hover:text-white">
+            {s.name}
+          </Link>
+        ))}
+      </nav>
 
       <div className="relative mt-10 md:mt-14">
         <div
@@ -41,7 +61,7 @@ export default function Footer() {
           className="relative -mb-[0.24em] select-none whitespace-nowrap bg-[linear-gradient(180deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.03)_85%)] bg-clip-text text-center text-[20vw] font-semibold leading-none tracking-tight text-transparent"
           style={{ fontFamily: "var(--font-manrope)" }}
         >
-          Tezzeract
+          Tote
         </p>
       </div>
     </footer>

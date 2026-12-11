@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { MousePointer2 } from "lucide-react";
 import { motion, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { TezzeractText } from "@/components/ui/TezzeractText";
@@ -11,8 +12,6 @@ import {
   ease,
   exitText,
   headingTop,
-  SECURE_TEXT_LIFT,
-  secureLift,
   seg,
   type Grab,
 } from "@/components/landing/heroSceneMath";
@@ -65,8 +64,8 @@ function visibility(i: number, q: number, s: number, c: number, e: number) {
 function drift(i: number, q: number, s: number, c: number, e: number) {
   if (i === 0) return RISE * (1 - ease(seg(q, 0, 0.12))) - RISE * ease(seg(s, 0, 0.1));
   if (i === 1) return RISE * (1 - ease(seg(s, 0.07, 0.17))) - RISE * ease(seg(c, 0, 0.09));
-  // The security text also lifts a little while its circle is on screen.
-  return RISE * (1 - ease(seg(c, 0.06, 0.15))) - SECURE_TEXT_LIFT * secureLift(c) - RISE * exitText(e);
+  // The security text stays put for the whole scene: it only rises in and, at the end, leaves upward.
+  return RISE * (1 - ease(seg(c, 0.06, 0.15))) - RISE * exitText(e);
 }
 
 function FeatureText({
@@ -148,10 +147,20 @@ function Cursor({ grab, shareP, stageW, stageH }: CursorSceneProps & { grab: Gra
         }`}
       >
         <span
-          className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold ring-2 ring-white/70"
+          className="relative flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-semibold"
           style={{ background: grab.avatarColor }}
         >
-          {grab.initials}
+          {grab.avatarImage ? (
+            <Image
+              src={grab.avatarImage}
+              alt={grab.name}
+              fill
+              sizes="28px"
+              className="object-cover"
+            />
+          ) : (
+            grab.initials
+          )}
         </span>
         {grab.name}
       </span>

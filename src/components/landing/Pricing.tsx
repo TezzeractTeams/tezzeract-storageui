@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useCallback, useEffect, useState } from "react";
 import {
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
+  useSpring,
   type MotionValue,
 } from "motion/react";
 import { TezzeractText } from "@/components/ui/TezzeractText";
@@ -59,13 +60,61 @@ function FlyingPill({
   index,
   progress,
   muted,
+  isMagnetic,
+  cursorPos,
+  containerRef,
 }: {
   pill: Pill;
   index: number;
   progress: MotionValue<number>;
   muted?: boolean;
+  isMagnetic?: boolean;
+  cursorPos?: { x: number; y: number } | null;
+  containerRef?: React.RefObject<HTMLDivElement | null>;
 }) {
   const reduceMotion = useReducedMotion();
+
+  // Soft spring config for gentle magnetic attraction on Tezzeract pills
+  const springConfig = { stiffness: 150, damping: 20, mass: 0.6 };
+  const magnetX = useSpring(0, springConfig);
+  const magnetY = useSpring(0, springConfig);
+  const magnetRotate = useSpring(0, springConfig);
+
+  useEffect(() => {
+    if (!isMagnetic || reduceMotion || !cursorPos || !containerRef?.current) {
+      magnetX.set(0);
+      magnetY.set(0);
+      magnetRotate.set(0);
+      return;
+    }
+
+    const rect = containerRef.current.getBoundingClientRect();
+    // Pill's rest position in container coordinates (px)
+    const pillPxX = (pill.x / 100) * rect.width;
+    const pillPxY = (pill.y / 100) * rect.height;
+
+    // Distance vector from pill to cursor
+    const deltaX = cursorPos.x - pillPxX;
+    const deltaY = cursorPos.y - pillPxY;
+    const distance = Math.hypot(deltaX, deltaY);
+
+    // Wide multi-chip magnetic field radius
+    const fieldRadius = 180;
+    if (distance < fieldRadius && distance > 0) {
+      const factor = 1 - distance / fieldRadius;
+      const intensity = Math.pow(factor, 1.4);
+      const maxPull = 22; // max pull toward cursor
+
+      magnetX.set((deltaX / distance) * intensity * maxPull);
+      magnetY.set((deltaY / distance) * intensity * maxPull);
+      magnetRotate.set((deltaX / distance) * intensity * 7);
+    } else {
+      magnetX.set(0);
+      magnetY.set(0);
+      magnetRotate.set(0);
+    }
+  }, [cursorPos, isMagnetic, reduceMotion, pill.x, pill.y, containerRef, magnetX, magnetY, magnetRotate]);
+
   // Each pill settles slightly after the one before it.
   const reveal = useTransform(progress, (p) => {
     const t = Math.min(1, Math.max(0, (p - index * 0.05) / 0.55));
@@ -80,24 +129,37 @@ function FlyingPill({
 
   return (
     <div
-      className="absolute -translate-x-1/2 -translate-y-1/2"
+      className={`absolute -translate-x-1/2 -translate-y-1/2 p-2 pointer-events-none ${isMagnetic ? "z-10" : ""}`}
       style={{ left: `${pill.x}%`, top: `${pill.y}%` }}
     >
       <motion.div style={{ x, y, rotate, opacity }}>
-        {/* The faded pills keep drifting a little, like clutter that never settles. */}
-        <motion.span
-          className={`block whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium sm:text-sm ${
-            VARIANTS[muted ? "muted" : (pill.variant ?? "light")]
-          }`}
-          animate={muted && !reduceMotion ? { y: [0, -4, 0, 3, 0] } : undefined}
-          transition={
-            muted
-              ? { duration: 5 + (index % 3), repeat: Infinity, ease: "easeInOut", delay: index * 0.4 }
+        <motion.div
+          style={
+            isMagnetic
+              ? {
+                  x: magnetX,
+                  y: magnetY,
+                  rotate: magnetRotate,
+                }
               : undefined
           }
+          className="will-change-transform"
         >
-          {pill.label}
-        </motion.span>
+          {/* The faded pills keep drifting a little, like clutter that never settles. */}
+          <motion.span
+            className={`block whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium sm:text-sm select-none transition-shadow duration-300 ${
+              VARIANTS[muted ? "muted" : (pill.variant ?? "light")]
+            }`}
+            animate={muted && !reduceMotion ? { y: [0, -4, 0, 3, 0] } : undefined}
+            transition={
+              muted
+                ? { duration: 5 + (index % 3), repeat: Infinity, ease: "easeInOut", delay: index * 0.4 }
+                : undefined
+            }
+          >
+            {pill.label}
+          </motion.span>
+        </motion.div>
       </motion.div>
     </div>
   );
@@ -106,19 +168,51 @@ function FlyingPill({
 function PillCard({
   pills,
   muted,
+  isMagnetic,
   className,
 }: {
   pills: Pill[];
   muted?: boolean;
+  isMagnetic?: boolean;
   className: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 92%", "start 40%"] });
 
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    setCursorPos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    setCursorPos(null);
+  }, []);
+
   return (
-    <div ref={ref} className={`relative h-[360px] overflow-hidden rounded-3xl sm:h-[400px] ${className}`}>
+    <div
+      ref={ref}
+      onMouseMove={isMagnetic ? handleMouseMove : undefined}
+      onMouseLeave={isMagnetic ? handleMouseLeave : undefined}
+      className={`relative h-[380px] sm:h-[430px] lg:h-[460px] overflow-hidden rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] ${
+        isMagnetic ? "cursor-default" : ""
+      } ${className}`}
+    >
       {pills.map((pill, i) => (
-        <FlyingPill key={pill.label} pill={pill} index={i} progress={scrollYProgress} muted={muted} />
+        <FlyingPill
+          key={pill.label}
+          pill={pill}
+          index={i}
+          progress={scrollYProgress}
+          muted={muted}
+          isMagnetic={isMagnetic}
+          cursorPos={cursorPos}
+          containerRef={ref}
+        />
       ))}
     </div>
   );
@@ -127,22 +221,20 @@ function PillCard({
 export default function Pricing() {
   return (
     <section id="pricing" className="overflow-x-clip px-6 py-20 text-center">
-      <span className="inline-flex rounded-full border border-white/15 px-3 py-1 text-xs font-medium opacity-80">
-        Why pay-as-you-go
-      </span>
-      <h2 className="tz-heading mt-4 text-3xl md:text-[40px] md:leading-[1.15]">A bill that follows your files</h2>
+      <h2 className="tz-heading text-3xl md:text-[40px] md:leading-[1.15]">A bill that follows your files</h2>
       <TezzeractText as="p" className="mx-auto mt-3 max-w-md opacity-70">
         No plan to outgrow, no space you pay for and never use. Just the storage you actually fill,
         billed monthly.
       </TezzeractText>
 
-      <div className="mx-auto mt-12 grid max-w-3xl gap-8 md:grid-cols-2 md:gap-6">
+      <div className="mx-auto mt-12 grid w-full max-w-5xl xl:max-w-6xl gap-8 md:grid-cols-2 md:gap-8">
         <div>
           <span className="inline-flex rounded-full border border-[#00A9EE]/40 bg-[#00A9EE]/10 px-4 py-1.5 text-sm">
-            The <strong className="mx-1 font-semibold">Tezzeract</strong> way
+            The <strong className="mx-1 font-semibold">Tote</strong> way
           </span>
           <PillCard
             pills={OURS}
+            isMagnetic
             className="mt-4 border border-[#1A5AFF]/30 bg-[linear-gradient(180deg,#123f73_0%,#0b2a4d_100%)] shadow-[0_0_60px_-20px_rgba(31,125,255,0.6)]"
           />
         </div>

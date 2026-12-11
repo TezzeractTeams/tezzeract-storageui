@@ -11,6 +11,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { ChevronDown } from "lucide-react";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractButtonLight } from "@/components/ui/TezzeractButtonLight";
 import { TezzeractH1 } from "@/components/ui/TezzeractH1";
@@ -20,7 +21,7 @@ import { FeatureCopy, SharingCursors, FeaturesStatic } from "@/components/landin
 import { SyncBeams, SyncDevices } from "@/components/landing/SyncScene";
 import SlidingNumber from "@/components/landing/SlidingNumber";
 import AuroraBackground from "@/components/landing/AuroraBackground";
-import { TIERS } from "@/components/landing/CostCalculator";
+import { TIERS } from "@/lib/pricing";
 import { SecurityBackdrop, SecurityFront } from "@/components/landing/SecurityScene";
 import {
   CARD_FIT,
@@ -116,18 +117,20 @@ function Reveal({
   );
 }
 
-function HeroCopy({ animate = false }: { animate?: boolean }) {
+function HeroCopy({
+  animate = false,
+  lineOpacity,
+  lineY,
+}: {
+  animate?: boolean;
+  lineOpacity?: MotionValue<number>;
+  lineY?: MotionValue<number>;
+}) {
   return (
     <>
-      <Reveal order={0} animate={animate}>
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs font-medium opacity-80">
-          Pay-as-you-go · No subscription
-        </span>
-      </Reveal>
-
       <Reveal order={1} animate={animate}>
         <TezzeractH1
-          className="mt-6 md:text-center lg:text-[clamp(40px,5vw,64px)] lg:leading-[1.1]"
+          className="md:text-center lg:text-[clamp(40px,5vw,64px)] lg:leading-[1.1]"
           style={{ backgroundImage: "linear-gradient(60deg, #FFFFFF 0%, #B6E6FA 100%)" }}
         >
           Your files, stored simply.
@@ -138,7 +141,7 @@ function HeroCopy({ animate = false }: { animate?: boolean }) {
 
       <Reveal order={2} animate={animate}>
         <TezzeractText as="p" className="mx-auto mt-6 max-w-xl text-lg opacity-70">
-          No subscriptions. No tiers you don&apos;t need. Tezzeract Storage
+          No subscriptions. No tiers you don&apos;t need. Tote
           charges you for the space you actually fill — nothing more.
         </TezzeractText>
       </Reveal>
@@ -158,6 +161,13 @@ function HeroCopy({ animate = false }: { animate?: boolean }) {
         <TezzeractText as="p" className="mt-6 text-sm opacity-50">
           No credit card required · Cancel anytime, there&apos;s nothing to cancel
         </TezzeractText>
+      </Reveal>
+
+      <Reveal order={5} animate={animate}>
+        {/* Fades out quickly on the first bit of scroll, a little ahead of the copy above it. */}
+        <motion.div style={{ opacity: lineOpacity, y: lineY }}>
+          <div aria-hidden className="tz-scroll-line mt-8" />
+        </motion.div>
       </Reveal>
     </>
   );
@@ -387,7 +397,7 @@ function CostReadout({
         <SlidingNumber value={text.price} />
       </p>
       <p className="mt-1 text-xs opacity-50">a month</p>
-      <p className="mt-3 inline-flex items-baseline gap-1 font-mono text-xs opacity-60">
+      <p className="mt-3 inline-flex items-baseline gap-1 text-xs font-medium opacity-60">
         <SlidingNumber value={text.gb} /> GB stored · ${READOUT_RATE.toFixed(3)} / GB
       </p>
     </motion.div>
@@ -504,7 +514,10 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
 
   const copyOpacity = useTransform(() => 1 - ease(seg(progress.get(), 0.02, 0.24)));
   const copyY = useTransform(() => -70 * ease(seg(progress.get(), 0.02, 0.3)));
-  const copyPointerEvents = useTransform(() => (progress.get() > 0.15 ? "none" : "auto"));
+  // The scroll cue lifts and fades a little ahead of the copy, so it is gone before the folder arrives.
+  const lineOpacity = useTransform(() => 1 - ease(seg(progress.get(), 0, 0.08)));
+  const lineY = useTransform(() => -40 * ease(seg(progress.get(), 0, 0.12)));
+  const copyPointerEvents =useTransform(() => (progress.get() > 0.15 ? "none" : "auto"));
 
   if (reduceMotion) {
     return (
@@ -532,7 +545,7 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
           className="relative z-30 mx-auto flex h-full max-w-3xl flex-col items-center justify-center px-6 pb-[68px] text-center"
           style={{ opacity: copyOpacity, y: copyY, pointerEvents: copyPointerEvents }}
         >
-          <HeroCopy animate />
+          <HeroCopy animate lineOpacity={lineOpacity} lineY={lineY} />
         </motion.div>
 
         <div
@@ -578,7 +591,33 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
             </>
           )}
         </div>
+
+        {withSharing && <ScrollCue scroll={scrollYProgress} heroEnd={heroEnd} />}
       </div>
     </section>
+  );
+}
+
+/**
+ * Round "scroll down" button at the bottom of the pinned stage. It fades in from below as the
+ * sharing scene starts and fades out upward as the security scene ends.
+ */
+function ScrollCue({ scroll, heroEnd }: { scroll: MotionValue<number>; heroEnd: number }) {
+  const inP = useTransform(() => ease(seg(scroll.get(), heroEnd, heroEnd + 0.02)));
+  const outP = useTransform(() => ease(seg(scroll.get(), SECURE_END - 0.025, SECURE_END)));
+  const opacity = useTransform(() => inP.get() * (1 - outP.get()));
+  const y = useTransform(() => (1 - inP.get()) * 28 - outP.get() * 28);
+  const pointerEvents = useTransform(() => (opacity.get() > 0.5 ? "auto" : "none"));
+
+  return (
+    <motion.button
+      type="button"
+      aria-label="Scroll down"
+      onClick={() => window.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" })}
+      className="tz-scroll-cue absolute bottom-[13%] left-1/2 z-40 md:bottom-[6.7%] -ml-[25px]"
+      style={{ opacity, y, pointerEvents }}
+    >
+      <ChevronDown className="tz-scroll-cue-arrow h-7 w-7" strokeWidth={1.5} />
+    </motion.button>
   );
 }
