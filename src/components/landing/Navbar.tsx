@@ -127,6 +127,28 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<NavMenu["id"] | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  // The pill is 80% wide at the top of the page and narrows to 56% as you scroll (both on desktop).
+  const [e, setE] = useState(0);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / 160));
+      setE(p * p * (3 - 2 * p));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+  const lerp = (a: number, b: number) => a + (b - a) * 1;
+  
 
   const closeAll = () => {
     setOpenMenu(null);
@@ -158,7 +180,24 @@ export default function Navbar() {
   const [product, solutions] = NAV_MENUS;
 
   return (
-    <nav ref={navRef} aria-label="Main" className="relative z-50 flex items-center justify-between px-6 py-4">
+    <div className="relative z-50 h-0">
+    <nav
+      ref={navRef}
+      aria-label="Main"
+      style={{
+        top: lerp(0, 20),
+        height: lerp(68, 50),
+        width: `calc(var(--pw0) + (var(--pw) - var(--pw0)) * ${e})`,
+        borderRadius: lerp(0, 15),
+        paddingLeft: lerp(24, 20),
+        paddingRight: lerp(24, 5),
+        background: `rgba(17, 17, 17, ${lerp(0, 0.8)})`,
+        backdropFilter: `blur(${lerp(0, 10)}px)`,
+        borderColor: `rgba(255, 255, 255, ${lerp(0, 0.1)})`,
+        boxShadow: `0 16px 48px rgba(0, 0, 0, ${lerp(0, 0.5)}), 0 1px 0 rgba(255, 255, 255, ${lerp(0, 0.08)}) inset`,
+      }}
+      className="fixed left-1/2 z-50 flex gap-6 -translate-x-1/2 items-center justify-between border border-solid [--pw0:94%] [--pw:94%] lg:[--pw0:80%] lg:[--pw:56%]"
+    >
       <Link href="/">
         <TezzeractText as="span" className="cursor-pointer font-semibold">
           ToteDrive
@@ -179,7 +218,7 @@ export default function Navbar() {
         ))}
         <ThemeToggle />
         <a href="#get-started">
-          <TezzeractButton className="h-9 max-h-9 px-4 py-2 text-[13px]">Join the waitlist</TezzeractButton>
+          <TezzeractButton className="h-9 max-h-9 px-4 py-2 text-[13px] before:rounded-[inherit]" style={{ borderRadius: lerp(12, 15) }}>Join the waitlist</TezzeractButton>
         </a>
         <button
           type="button"
@@ -248,5 +287,6 @@ export default function Navbar() {
         </div>
       )}
     </nav>
+    </div>
   );
 }
