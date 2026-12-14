@@ -1,145 +1,182 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractText } from "@/components/ui/TezzeractText";
 import ThemeToggle from "@/components/landing/ThemeToggle";
-import { SOLUTIONS, SOLUTION_GROUPS, solutionPath } from "@/lib/solutions";
+import { NAV_LINKS, NAV_MENUS, type NavGroup, type NavMenu } from "@/lib/navigation";
 
 const LINK = "opacity-80 transition-opacity hover:opacity-100";
 
-/** The two columns of solution links, shared by the desktop dropdown and the phone menu. */
-function SolutionLinks({ onNavigate }: { onNavigate: () => void }) {
+function Soon() {
   return (
-    <>
-      {SOLUTION_GROUPS.map((group) => (
-        <div key={group}>
-          <p className="text-sm font-medium text-white/45">{group}</p>
-          <ul className="mt-3 space-y-1">
-            {SOLUTIONS.filter((s) => s.group === group).map((s) => (
-              <li key={s.slug}>
-                <Link
-                  href={solutionPath(s.slug)}
-                  onClick={onNavigate}
-                  className="block py-2 text-base font-light text-white transition-colors hover:text-[#B6E6FA]"
-                >
-                  {s.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+    <span className="ml-2 rounded-full border border-[#00A9EE]/40 bg-[#00A9EE]/10 px-1.5 py-px align-middle text-[10px] font-medium uppercase tracking-wide text-[#B6E6FA]">
+      Soon
+    </span>
+  );
+}
+
+/** One column of a menu: its heading and its links. Shared by the desktop panel and the phone menu. */
+function Group({ group, onNavigate }: { group: NavGroup; onNavigate: () => void }) {
+  return (
+    <div>
+      <p className="text-sm font-medium text-white/45">{group.heading}</p>
+      <ul className="mt-2">
+        {group.items.map((item) => (
+          <li key={item.label}>
+            <Link
+              href={item.href}
+              onClick={onNavigate}
+              className="block py-1.5 text-[15px] font-light text-white transition-colors hover:text-[#B6E6FA]"
+            >
+              {item.label}
+              {item.soon && <Soon />}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** A top-bar menu that opens a full-width panel: on hover with a mouse, and on click or Enter otherwise. */
+function DesktopMenu({
+  menu,
+  open,
+  setOpen,
+  onNavigate,
+}: {
+  menu: NavMenu;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  onNavigate: () => void;
+}) {
+  const hovering = useRef(false);
+  const panelId = `${menu.id}-menu`;
+
+  return (
+    // The negative margin makes the hover area reach the panel, so it does not close on the way down.
+    <div
+      data-menu={menu.id}
+      className="-my-4 hidden py-4 md:block"
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hovering.current = true;
+        setOpen(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hovering.current = false;
+        setOpen(false);
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className={`flex items-center gap-1 text-base tracking-[-0.03em] text-white ${LINK}`}>
+        {menu.href && (
+          <Link href={menu.href} onClick={onNavigate}>
+            {menu.label}
+          </Link>
+        )}
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={menu.href ? `${menu.label} menu` : undefined}
+          // A mouse click must not close what hovering has just opened.
+          onClick={(e) => setOpen(e.detail > 0 && hovering.current ? true : !open)}
+          className="flex cursor-pointer items-center gap-1"
+        >
+          {!menu.href && menu.label}
+          <ChevronDown aria-hidden className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+        </button>
+      </div>
+
+      {/* Always in the page (only hidden), so search engines can follow the links. */}
+      <div
+        id={panelId}
+        className={`absolute inset-x-0 top-full border-y border-white/10 bg-[#111111]/95 shadow-2xl shadow-black/60 backdrop-blur-xl transition-all duration-200 ${
+          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+        }`}
+      >
+        <div className="mx-auto grid max-w-4xl grid-cols-3 gap-10 px-6 py-7">
+          {menu.groups.map((group) => (
+            <Group key={group.heading} group={group} onNavigate={onNavigate} />
+          ))}
         </div>
-      ))}
-    </>
+      </div>
+    </div>
+  );
+}
+
+function TopLink({ label, href }: { label: string; href: string }) {
+  return (
+    <TezzeractText as="span" className={`${LINK} hidden md:inline`}>
+      <Link href={href}>{label}</Link>
+    </TezzeractText>
   );
 }
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<NavMenu["id"] | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const hovering = useRef(false);
+  const [mobileSection, setMobileSection] = useState<NavMenu["id"] | null>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   const closeAll = () => {
-    setSolutionsOpen(false);
+    setOpenMenu(null);
     setMobileOpen(false);
   };
 
   useEffect(closeAll, [pathname]);
 
   useEffect(() => {
-    if (!solutionsOpen && !mobileOpen) return;
+    if (!openMenu && !mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (solutionsOpen) triggerRef.current?.focus();
+      if (openMenu) navRef.current?.querySelector<HTMLButtonElement>(`[data-menu="${openMenu}"] button`)?.focus();
       closeAll();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [solutionsOpen, mobileOpen]);
+  }, [openMenu, mobileOpen]);
+
+  const desktopMenu = (menu: NavMenu) => (
+    <DesktopMenu
+      key={menu.id}
+      menu={menu}
+      open={openMenu === menu.id}
+      setOpen={(open) => setOpenMenu((current) => (open ? menu.id : current === menu.id ? null : current))}
+      onNavigate={closeAll}
+    />
+  );
+  const [product, solutions] = NAV_MENUS;
 
   return (
-    <nav aria-label="Main" className="relative z-50 flex items-center justify-between px-6 py-4">
+    <nav ref={navRef} aria-label="Main" className="relative z-50 flex items-center justify-between px-6 py-4">
       <Link href="/">
-        <TezzeractText as="span" className="font-semibold cursor-pointer">
-          Tote
+        <TezzeractText as="span" className="cursor-pointer font-semibold">
+          ToteDrive
         </TezzeractText>
       </Link>
 
       <div className="flex items-center gap-4 text-sm md:gap-6">
-        <TezzeractText as="span" className={`${LINK} hidden md:inline`}>
-          <Link href="/">Home</Link>
-        </TezzeractText>
-
-        {/* Opens on hover with a mouse, and on click or Enter otherwise. The negative margin makes the
-            hover area reach the panel, so it does not close on the way down. */}
-        <div
-          className="-my-4 hidden py-4 md:block"
-          onPointerEnter={(e) => {
-            if (e.pointerType !== "mouse") return;
-            hovering.current = true;
-            setSolutionsOpen(true);
-          }}
-          onPointerLeave={(e) => {
-            if (e.pointerType !== "mouse") return;
-            hovering.current = false;
-            setSolutionsOpen(false);
-          }}
-          onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget)) setSolutionsOpen(false);
-          }}
-        >
-          <button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={solutionsOpen}
-            aria-controls="solutions-menu"
-            // A mouse click must not close what hovering has just opened.
-            onClick={(e) => setSolutionsOpen((open) => (e.detail > 0 && hovering.current ? true : !open))}
-            className={`flex cursor-pointer items-center gap-1 text-base tracking-[-0.03em] text-white ${LINK}`}
-          >
-            Solutions
-            <ChevronDown
-              aria-hidden
-              className={`h-4 w-4 transition-transform duration-300 ${solutionsOpen ? "rotate-180" : ""}`}
-            />
-          </button>
-
-          {/* Always in the page (only hidden), so search engines can follow the links. */}
-          <div
-            id="solutions-menu"
-            className={`absolute inset-x-0 top-full border-y border-white/10 bg-[#111111]/95 shadow-2xl shadow-black/60 backdrop-blur-xl transition-all duration-200 ${
-              solutionsOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
-            }`}
-          >
-            <div className="mx-auto grid max-w-2xl grid-cols-2 gap-10 px-6 pt-7">
-              <SolutionLinks onNavigate={closeAll} />
-            </div>
-            <div className="mx-auto max-w-2xl px-6 pb-6 pt-4">
-              <Link
-                href="/features"
-                onClick={closeAll}
-                className="text-sm font-medium text-white transition-colors hover:text-[#B6E6FA]"
-              >
-                Features →
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <TezzeractText as="span" className={`${LINK} hidden md:inline`}>
-          <Link href="/features">Features</Link>
-        </TezzeractText>
-        <TezzeractText as="span" className={`${LINK} hidden md:inline`}>
-          <Link href="/company">Company</Link>
-        </TezzeractText>
-        <TezzeractText as="span" className={`${LINK} hidden md:inline`}>
-          <Link href="/contact">Contact</Link>
-        </TezzeractText>
+        {NAV_LINKS.before.map((link) => (
+          <TopLink key={link.href} {...link} />
+        ))}
+        {desktopMenu(product)}
+        {NAV_LINKS.between.map((link) => (
+          <TopLink key={link.href} {...link} />
+        ))}
+        {desktopMenu(solutions)}
+        {NAV_LINKS.after.map((link) => (
+          <TopLink key={link.href} {...link} />
+        ))}
         <ThemeToggle />
         <a href="#get-started">
           <TezzeractButton className="h-9 max-h-9 px-4 py-2 text-[13px]">Join the waitlist</TezzeractButton>
@@ -156,26 +193,56 @@ export default function Navbar() {
         </button>
       </div>
 
+      {/* Phone menu: the plain links, with Product and Solutions as sections that expand in place. */}
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100svh-72px)] overflow-y-auto border-y border-white/10 bg-[#111111] px-6 py-5 shadow-2xl shadow-black/60 md:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100svh-72px)] overflow-y-auto border-y border-white/10 bg-[#111111] px-6 py-3 shadow-2xl shadow-black/60 md:hidden"
         >
-          <div className="space-y-5">
-            <SolutionLinks onNavigate={closeAll} />
-          </div>
-          <ul className="mt-5 border-t border-white/10 pt-3">
-            {[
-              { label: "Home", href: "/" },
-              { label: "Features", href: "/features" },
-              { label: "Company", href: "/company" },
-              { label: "Contact", href: "/contact" },
-            ].map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} onClick={closeAll} className="block py-2 text-base text-white">
-                  {link.label}
-                </Link>
-              </li>
+          <ul>
+            {[NAV_LINKS.before, [product], NAV_LINKS.between, [solutions], NAV_LINKS.after].map((part, i) => (
+              <Fragment key={i}>
+                {part.map((entry) =>
+                  "groups" in entry ? (
+                    <li key={entry.id} className="border-b border-white/10">
+                      <div className="flex items-center justify-between text-base text-white">
+                        {entry.href && (
+                          <Link href={entry.href} onClick={closeAll} className="flex-1 py-3">
+                            {entry.label}
+                          </Link>
+                        )}
+                        <button
+                          type="button"
+                          aria-expanded={mobileSection === entry.id}
+                          aria-controls={`mobile-${entry.id}`}
+                          aria-label={entry.href ? `${entry.label} menu` : undefined}
+                          onClick={() => setMobileSection((s) => (s === entry.id ? null : entry.id))}
+                          className={`flex cursor-pointer items-center py-3 ${entry.href ? "pl-6" : "w-full justify-between"}`}
+                        >
+                          {!entry.href && entry.label}
+                          <ChevronDown
+                            aria-hidden
+                            className={`h-4 w-4 transition-transform duration-300 ${mobileSection === entry.id ? "rotate-180" : ""}`}
+                          />
+                        </button>
+                      </div>
+                      {mobileSection === entry.id && (
+                        <div id={`mobile-${entry.id}`} className="space-y-5 pb-5 pl-1">
+                          {entry.groups.map((group) => (
+                            <Group key={group.heading} group={group} onNavigate={closeAll} />
+                          ))}
+                        </div>
+                      )}
+                    </li>
+                  ) : (
+                    <li key={entry.href} className="border-b border-white/10">
+                      <Link href={entry.href} onClick={closeAll} className="block py-3 text-base text-white">
+                        {entry.label}
+                      </Link>
+                    </li>
+                  ),
+                )}
+              </Fragment>
             ))}
           </ul>
         </div>

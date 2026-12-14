@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 px-6 pt-10 text-center md:flex-row md:justify-between md:text-left">
         <Link href="/">
           <TezzeractText as="span" className="font-semibold cursor-pointer">
-            Tote
+            ToteDrive
           </TezzeractText>
         </Link>
 
@@ -32,9 +32,19 @@ export default function Footer() {
           ))}
         </nav>
 
-        <TezzeractText as="p" className="text-sm opacity-50">
-          © {new Date().getFullYear()} Tezzeract. All rights reserved.
-        </TezzeractText>
+        <div className="flex flex-col items-center gap-2 text-sm md:items-end">
+          <TezzeractText as="p" className="opacity-50">
+            © {new Date().getFullYear()} Tezzeract. All rights reserved.
+          </TezzeractText>
+          <nav aria-label="Legal" className="flex gap-4 text-white/45">
+            <Link href="/privacy" className="transition-colors hover:text-white">
+              Privacy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-white">
+              Terms
+            </Link>
+          </nav>
+        </div>
       </div>
 
       <nav
@@ -58,10 +68,10 @@ export default function Footer() {
         />
         <p
           aria-hidden
-          className="relative -mb-[0.24em] select-none whitespace-nowrap bg-[linear-gradient(180deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.03)_85%)] bg-clip-text text-center text-[20vw] font-semibold leading-none tracking-tight text-transparent"
+          className="relative -mb-[0.24em] select-none whitespace-nowrap bg-[linear-gradient(180deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.03)_85%)] bg-clip-text text-center text-[21vw] font-semibold leading-none tracking-tight text-transparent"
           style={{ fontFamily: "var(--font-manrope)" }}
         >
-          Tote
+          ToteDrive
         </p>
       </div>
     </footer>

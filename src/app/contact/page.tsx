@@ -23,7 +23,7 @@ const SOCIAL_ICONS = {
 };
 
 export const metadata: Metadata = {
-  title: "Contact — Tote",
+  title: "Contact — ToteDrive",
   description: "Questions about pay-as-you-go storage? Write to the Tezzeract team.",
 };
 

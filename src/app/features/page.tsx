@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import Cta from "@/components/landing/Cta";
+import ProductFeatures from "@/components/landing/ProductFeatures";
 import ComparisonTable, {
   ComparisonHero,
   ComparisonLinks,
@@ -12,9 +13,9 @@ import { TezzeractButtonLight } from "@/components/ui/TezzeractButtonLight";
 import { COMPETITORS } from "@/lib/comparison";
 import { SITE_NAME } from "@/lib/site";
 
-const title = "Features — Tote vs other cloud drives";
+const title = "Features — ToteDrive vs other cloud drives";
 const description =
-  "How Tote compares to tier-based cloud drives: pay per GB for what you store, a lower rate for files you rarely open, and no plan to outgrow.";
+  "How ToteDrive compares to tier-based cloud drives: pay per GB for what you store, a lower rate for files you rarely open, and no plan to outgrow.";
 
 export const metadata: Metadata = {
   title,
@@ -29,7 +30,7 @@ export default function FeaturesPage() {
       <Navbar />
 
       <ComparisonHero
-        title="Tote vs other cloud drives"
+        title="ToteDrive vs other cloud drives"
         intro="The everyday features are much the same. The difference is what you pay for: the space your files use, not the size of a plan."
         secondary={
           <Link href="/pricing">
@@ -37,6 +38,8 @@ export default function FeaturesPage() {
           </Link>
         }
       />
+
+      <ProductFeatures />
 
       {/* Comparison table, then one link per one-to-one comparison page */}
       <section className="px-4 py-12 sm:px-6 lg:px-8">

@@ -29,7 +29,7 @@ const STEPS: Step[] = [
   },
   {
     title: "Upload your files",
-    description: "Drag and drop from your browser, desktop app, or mobile device.",
+    description: "Drag files or whole folders straight into your browser.",
     art: <UploadArt />,
     image: { src: "/images/how-it-works/upload.webp", alt: "Upload folder and files" },
   },

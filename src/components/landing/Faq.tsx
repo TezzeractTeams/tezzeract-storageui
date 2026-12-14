@@ -23,11 +23,19 @@ const FAQS = [
   },
   {
     q: "How is my data kept secure?",
-    a: "Files are encrypted in transit and at rest, and only you and the people you share with can open them. You stay in control of who has access.",
+    a: "Files are encrypted in transit and at rest. You decide who they are shared with, and can take that access back at any time.",
   },
   {
-    q: "Which devices can I sync across?",
-    a: "Your browser, laptop, tablet and phone. Changes on one device show up on the others, so your folders always match.",
+    q: "Which devices can I use?",
+    a: "Any with a web browser: computer, tablet or phone. There is nothing to install, and every device opens the same files.",
+  },
+  {
+    q: "Do I have to choose which files go to cheaper storage?",
+    a: "No. Files you stop opening move to colder storage on their own, at a lower rate.",
+  },
+  {
+    q: "Can I get a deleted file back?",
+    a: "Yes. Deleted files and folders go to the trash, where you can restore them.",
   },
   {
     q: "Where can I see what I'm going to pay?",

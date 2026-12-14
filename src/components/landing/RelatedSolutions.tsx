@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import FloatingImage from "@/components/landing/FloatingImage";
-import { solutionPath, type Solution } from "@/lib/solutions";
+import { pagePath, type Solution } from "@/lib/solutions";
 
 // Expanding panels: the hovered (or keyboard-focused) panel opens wider and shows its text and
 // button; the others narrow to their name and image. Stacked and fully open on phones.
@@ -23,7 +23,7 @@ export default function RelatedSolutions({ items }: { items: Solution[] }) {
             }`}
           >
             <Link
-              href={solutionPath(item.slug)}
+              href={pagePath(item)}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               className={`relative block h-[320px] overflow-hidden rounded-[28px] border bg-[linear-gradient(135deg,#131313_0%,#00245a_100%)] text-left shadow-2xl shadow-black/60 transition-colors duration-500 sm:rounded-[36px] md:h-[360px] lg:rounded-[40px] ${

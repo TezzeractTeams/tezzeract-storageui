@@ -10,6 +10,87 @@ export interface SolutionGuide {
 }
 
 export const SOLUTION_GUIDES: Record<string, SolutionGuide> = {
+  "share-files": {
+    title: "How sharing works, step by step",
+    sections: [
+      {
+        heading: "Sharing with someone you know",
+        paragraphs: [
+          "Open the file or folder, choose Share, and type the person's email address. Pick Viewer or Editor and send the invitation. They receive an email, and what you shared appears in their Shared with me section. If you change your mind about their role, you can switch it at any time.",
+        ],
+      },
+      {
+        heading: "Sharing with a link",
+        paragraphs: [
+          "Copy a link and send it any way you like. Whoever opens it can browse what you shared, choose the files they need, or download everything as a ZIP, and they don't need an account. If a link has been turned off or has expired, the person sees a message saying so, and you can turn a link off whenever you want.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I see who I've shared something with?",
+        a: "Yes. The Share window lists the people who have access and their roles, and lets you remove any of them.",
+      },
+      {
+        q: "Can I choose which files someone downloads?",
+        a: "They can. Anyone opening a shared folder can pick the files they need, or download all of it.",
+      },
+    ],
+  },
+  collaborate: {
+    title: "Working together without passing copies around",
+    sections: [
+      {
+        heading: "Roles in plain words",
+        paragraphs: [
+          "Each person in a shared folder is an owner, an editor or a viewer. Viewers can open and download. Editors can also change files and upload new ones. The owner decides who else is invited, and can change anyone's role or remove them later.",
+        ],
+      },
+      {
+        heading: "Keeping a busy team organised",
+        paragraphs: [
+          "Give each project its own folder and share it with the people working on it. When someone moves on, remove their access and the files stay exactly where they were. Everything other people have shared with you appears in the Shared with me section, so it's never mixed in with your own work.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Where do I find folders other people shared with me?",
+        a: "In the Shared with me section in the sidebar.",
+      },
+      {
+        q: "Can I change someone's role after inviting them?",
+        a: "Yes, at any time, and you can remove them completely too.",
+      },
+    ],
+  },
+  organize: {
+    title: "Keeping a large drive easy to use",
+    sections: [
+      {
+        heading: "Make folders recognisable",
+        paragraphs: [
+          "Give important folders their own colour so they stand out in a long list, rename them as projects change, and drag files between folders to tidy up. Switch between a grid and a list, and sort by name or size, with folders on top or mixed in with the files.",
+        ],
+      },
+      {
+        heading: "Find it, preview it, recover it",
+        paragraphs: [
+          "Search by name and narrow the results by type, date or owner. Open images and videos in a preview instead of downloading them. If something is deleted by mistake, it waits in the trash until you restore it or empty the trash. Remember that files in the trash are still stored until then.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I search inside one type of file?",
+        a: "You can filter results by type: folders, documents, spreadsheets, presentations, PDFs, images or videos.",
+      },
+      {
+        q: "Can I get a deleted folder back?",
+        a: "Yes. Folders and files both go to the trash and can be restored from there.",
+      },
+    ],
+  },
   "send-large-files": {
     title: "Getting a big delivery there in one go",
     sections: [
@@ -52,7 +133,7 @@ export const SOLUTION_GUIDES: Record<string, SolutionGuide> = {
         heading: "Archive or backup?",
         paragraphs: [
           "They sound alike but do different jobs. A backup is a spare copy of what you're working on now, so you can recover from a mistake or a dead laptop. An archive is where finished work goes to live: you keep it because you might need it, not because you open it.",
-          "Tote is built for the second job. For anything you truly can't replace, it's still wise to keep one more copy somewhere else, such as a drive stored away from the office.",
+          "ToteDrive is built for the second job. For anything you truly can't replace, it's still wise to keep one more copy somewhere else, such as a drive stored away from the office.",
         ],
       },
       {
@@ -107,7 +188,7 @@ export const SOLUTION_GUIDES: Record<string, SolutionGuide> = {
     faqs: [
       {
         q: "Will it handle RAW photos and 4K footage?",
-        a: "Store your project files and sync them through the desktop and mobile apps. You pay for the space they take.",
+        a: "Upload your project files to shared folders and open them from any browser. Each file can be up to 5 GB, and you pay for the space they take.",
       },
       {
         q: "How do I keep costs down between shoots?",
@@ -145,7 +226,7 @@ export const SOLUTION_GUIDES: Record<string, SolutionGuide> = {
       },
       {
         q: "Can the team work from phones as well as computers?",
-        a: "Yes. There are desktop and mobile apps, plus access from the browser.",
+        a: "Yes. ToteDrive runs in the browser on computers and phones, so there's nothing to install.",
       },
     ],
   },
@@ -213,7 +294,7 @@ export const SOLUTION_GUIDES: Record<string, SolutionGuide> = {
       },
       {
         q: "Can the site team get drawings without coming to the office?",
-        a: "Yes. Shared folders open in the mobile apps and the browser.",
+        a: "Yes. Shared folders open in the browser on a phone or a computer.",
       },
     ],
   },
@@ -236,7 +317,7 @@ export const SOLUTION_GUIDES: Record<string, SolutionGuide> = {
       {
         heading: "Decide what's active and what's archive",
         paragraphs: [
-          "Before migrating, sort data into what teams open regularly and what they only keep. Retention rules differ by country, industry and contract, so involve legal or compliance before deleting records, and choose the storage region your rules require. Then archive what you must keep, and clear out duplicates and old exports instead of paying to move them.",
+          "Before migrating, sort data into what teams open regularly and what they only keep. Retention rules differ by country, industry and contract, so involve legal or compliance before deleting records, and check where your data will be stored against your rules. Then archive what you must keep, and clear out duplicates and old exports instead of paying to move them.",
         ],
       },
     ],

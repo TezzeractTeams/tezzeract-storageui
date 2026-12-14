@@ -1,6 +1,6 @@
 # Image prompts for the solution pages
 
-12 renders: one large hero per page, plus six smaller ones shared by the "How Tote helps" rows.
+12 renders: one large hero per page, plus six smaller ones shared by the "How ToteDrive helps" rows.
 
 ## Style block (paste at the end of every prompt)
 

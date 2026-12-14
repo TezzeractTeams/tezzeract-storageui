@@ -10,7 +10,8 @@ import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractButtonLight } from "@/components/ui/TezzeractButtonLight";
 import { TezzeractText } from "@/components/ui/TezzeractText";
 import { SITE_URL } from "@/lib/site";
-import { getSolution, solutionPath, type Solution } from "@/lib/solutions";
+import { pagePath, type Solution } from "@/lib/solutions";
+import { findPage } from "@/lib/product";
 import { SOLUTION_GUIDES } from "@/lib/solutionGuides";
 
 // The one template every /solutions/<slug> page uses; all of its words come from lib/solutions.
@@ -21,12 +22,18 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Tells search engines where the page sits: Home > Solutions > this page. */
+/** The middle step of the trail: product pages sit under Product, the rest under Solutions. */
+const parentOf = (solution: Solution) =>
+  solution.section === "product"
+    ? { name: "Product", path: "/features" }
+    : { name: "Solutions", path: "/solutions" };
+
+/** Tells search engines where the page sits: Home > Solutions (or Product) > this page. */
 function breadcrumbJson(solution: Solution) {
   const trail = [
     { name: "Home", path: "/" },
-    { name: "Solutions", path: "/solutions" },
-    { name: solution.name, path: solutionPath(solution.slug) },
+    parentOf(solution),
+    { name: solution.name, path: pagePath(solution) },
   ];
   return JSON.stringify({
     "@context": "https://schema.org",
@@ -42,7 +49,8 @@ function breadcrumbJson(solution: Solution) {
 
 export default function SolutionPage({ solution }: { solution: Solution }) {
   const guide = SOLUTION_GUIDES[solution.slug];
-  const related = solution.related.map(getSolution).filter((s): s is Solution => Boolean(s));
+  const parent = parentOf(solution);
+  const related = solution.related.map(findPage).filter((s): s is Solution => Boolean(s));
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -64,8 +72,8 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
               </li>
               <li aria-hidden>/</li>
               <li>
-                <Link href="/solutions" className="transition-colors hover:text-white">
-                  Solutions
+                <Link href={parent.path} className="transition-colors hover:text-white">
+                  {parent.name}
                 </Link>
               </li>
               <li aria-hidden>/</li>

@@ -27,9 +27,9 @@ const FEATURES = [
       "Send a link, set permissions, done. Share a single file or a whole folder with anyone, instantly.",
   },
   {
-    heading: "Sync across devices",
+    heading: "Open it on any device",
     description:
-      "Your files stay up to date on every device automatically, so you're never searching for the latest version.",
+      "ToteDrive runs in your browser, so your laptop, tablet and phone all open the same latest version. Nothing to install.",
   },
   {
     heading: "Built-in security",

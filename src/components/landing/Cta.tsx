@@ -26,7 +26,7 @@ export default function Cta({ calculatorHref = "#calculator" }: { calculatorHref
             Stop paying for storage you don&apos;t use
           </h2>
           <TezzeractText as="p" className="mx-auto mt-4 max-w-md opacity-70 md:mx-0">
-            Create your free Tote account and only pay for the
+            Create your free ToteDrive account and only pay for the
             space you fill.
           </TezzeractText>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">

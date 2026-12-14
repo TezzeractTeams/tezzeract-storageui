@@ -77,6 +77,10 @@ html.tz-light body {
   --tw-backdrop-brightness: brightness(1);
 }
 
+.tz-light .tz-folder-edge {
+  stroke: rgb(0 55 138 / 0.18);
+}
+
 /* Theme toggle icon: the sun shows in dark mode (switch to light), the moon in light mode. */
 .tz-theme-moon { display: none; }
 .tz-light .tz-theme-moon { display: block; }

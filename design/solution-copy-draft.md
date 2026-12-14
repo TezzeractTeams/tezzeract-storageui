@@ -4,7 +4,7 @@ The hero on each page stays exactly as it is. Everything below the hero is rewri
 
 **What changes in the build**
 
-- The section titles "Sound familiar?" and "How Tote helps" become a different title on each
+- The section titles "Sound familiar?" and "How ToteDrive helps" become a different title on each
   page (new fields `problemsHeading` and `helpsHeading`).
 - The FAQ intro line gets its own wording on each page (new field `faqIntro`).
 - The calculator, related solutions, CTA and footer stay as they are.
@@ -63,7 +63,7 @@ The hero on each page stays exactly as it is. Everything below the hero is rewri
 **Guide title:** Turning a drawer of old drives into an archive you trust
 
 - **Archive or backup?** They sound alike but do different jobs. A backup is a spare copy of what you're working on now, so you can recover from a mistake or a dead laptop. An archive is where finished work goes to live: you keep it because you might need it, not because you open it.
-  Tote is built for the second job. For anything you truly can't replace, it's still wise to keep one more copy somewhere else, such as a drive stored away from the office.
+  ToteDrive is built for the second job. For anything you truly can't replace, it's still wise to keep one more copy somewhere else, such as a drive stored away from the office.
 - **What's worth keeping.** Final deliverables, signed agreements, source files you couldn't recreate, and records you're required to hold. Retention rules vary by country and industry, so check what applies to you before deleting financial or legal documents.
   Leave out duplicates, exports you can make again and temporary files. Every gigabyte you leave behind is one you stop paying for.
 - **Make it findable in five years.** Sort by year, then by client or project, and use the same pattern every time. Start file names with the date, year first (2026-03-14), so they line up in order. Drop a short note in each project folder saying what's inside and why you kept it. Future you will be grateful.
@@ -210,7 +210,7 @@ New page, so it needs a hero as well. It goes in the menu under "Who it's for", 
 
 **Menu and cards summary:** Storage for large organisations: one admin panel, your choice of region, billed on real usage.
 
-**Search title:** Enterprise Cloud Storage, Pay As You Go | Tote
+**Search title:** Enterprise Cloud Storage, Pay As You Go | ToteDrive
 
 **Search description:** Cloud storage for large organisations, billed on real usage instead of seat bundles and tiers. Single sign-on, an admin panel, your choice of data region and an uptime SLA.
 

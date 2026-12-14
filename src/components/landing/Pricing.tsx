@@ -230,7 +230,7 @@ export default function Pricing() {
       <div className="mx-auto mt-12 grid w-full max-w-5xl xl:max-w-6xl gap-8 md:grid-cols-2 md:gap-8">
         <div>
           <span className="inline-flex rounded-full border border-[#00A9EE]/40 bg-[#00A9EE]/10 px-4 py-1.5 text-sm">
-            The <strong className="mx-1 font-semibold">Tote</strong> way
+            The <strong className="mx-1 font-semibold">ToteDrive</strong> way
           </span>
           <PillCard
             pills={OURS}

@@ -14,9 +14,9 @@ const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Tote — Pay-as-you-go file storage",
+  title: "ToteDrive — Pay-as-you-go file storage",
   description:
-    "Store and share your files with Tote. No subscriptions, no tiers — just pay for the space you actually use.",
+    "Store and share your files with ToteDrive. No subscriptions, no tiers — just pay for the space you actually use.",
 };
 
 const THEME_SCRIPT = `try{if(localStorage.getItem("tz-theme")==="light")document.documentElement.classList.add("tz-light")}catch(e){}`;

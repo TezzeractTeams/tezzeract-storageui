@@ -4,13 +4,13 @@
 
 export const STORY = {
   heading: "Our story",
-  // PLACEHOLDER: three or four short paragraphs in the founders' own words.
+  // Source: tezzeract.com (About us and home page).
   paragraphs: [
-    "[Placeholder] How Tezzeract started: who founded it, when, and what you set out to do.",
-    "[Placeholder] The moment that led to Tote. For example, the month you realised you were paying for storage you'd never fill.",
-    "[Placeholder] What you're building now, and who you're building it for.",
+    "Tezzeract is on a mission to make teaming up feel effortless, no matter where you're based. We help startups and growing businesses across North America, Europe, the Middle East and Asia-Pacific build scalable teams without the friction of traditional hiring.",
+    "Our teams of vetted professionals work across technology, growth and creative functions: more than 250 people in 12+ countries, with 120+ projects completed across 20+ industries.",
+    "ToteDrive is our own storage product, made by the same team that builds software, brands and websites for clients around the world.",
   ],
-  signature: "[Placeholder] Founder names",
+  signature: "The team at Tezzeract",
 };
 
 // PLACEHOLDER: replace each value with a real figure.
@@ -44,7 +44,7 @@ export const GALLERY = [
   { focus: "22% 55%", zoom: 2.4 },
 ].map((crop) => ({ src: OFFICE, alt: "", ...crop }));
 
-// Promises Tote really keeps; each one matches a confirmed feature.
+// Promises ToteDrive really keeps; each one matches a confirmed feature.
 export const VALUES = [
   {
     title: "Pay for what you use",
@@ -57,8 +57,8 @@ export const VALUES = [
     image: "/images/contact/chat.webp",
   },
   {
-    title: "Your data, your region",
-    body: "Choose where your files live. They're encrypted in transit and at rest.",
+    title: "Old files cost less",
+    body: "Files you stop opening move to cheaper storage on their own. Everything is encrypted in transit and at rest.",
     image: "/images/security/shield.webp",
   },
   {
@@ -68,21 +68,32 @@ export const VALUES = [
   },
 ];
 
-// PLACEHOLDER: client names, each with a small square logo (shown in a circle) in
+// Client names from tezzeract.com. Each with a small square logo (shown in a circle) in
 // public/images/clients/. Without a logo the pill shows the client's initials. Only list a client
 // with their permission. About 20–28 names fill the four sliding rows well.
-export const CLIENTS: { name: string; logo?: string }[] = Array.from({ length: 24 }, (_, i) => ({
-  name: `Client ${i + 1}`,
-}));
+export const CLIENTS: { name: string; logo?: string }[] = [
+  { name: "Beentouch" },
+  { name: "DMS" },
+  { name: "Heifer International" },
+  { name: "Panomatics" },
+  { name: "Uncamino" },
+  { name: "WorkParadise" },
+];
 
 // PLACEHOLDER: real, approved quotes only.
-export const TESTIMONIALS: { quote: string; name: string; role: string; handle?: string; photo?: string }[] =
-  Array.from({ length: 3 }, (_, i) => ({
-    quote: `[Placeholder ${i + 1}] A real quote from a client, in their own words, about working with Tezzeract or using Tote.`,
-    name: "Client name",
-    role: "Role, Company",
-    handle: "@handle",
-  }));
+// Quotes as published on tezzeract.com.
+export const TESTIMONIALS: { quote: string; name: string; role: string; handle?: string; photo?: string }[] = [
+  {
+    quote: "Tezzeract teams works with us just as our own existing team and it was very easy to collaborate.",
+    name: "Gabriele Mirabile",
+    role: "Chief Marketing Officer, Beentouch",
+  },
+  {
+    quote: "Working with Tezzeract on our regional communications strategy in Asia has been an exceptional experience.",
+    name: "Gurpreet Bhatia",
+    role: "Regional Communications Director - Asia, Heifer International",
+  },
+];
 
 // PLACEHOLDER: short client stories.
 export const CASES = Array.from({ length: 3 }, () => ({

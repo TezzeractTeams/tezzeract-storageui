@@ -9,14 +9,15 @@ import Testimonials from "@/components/landing/Testimonials";
 import ClientPills from "@/components/landing/ClientPills";
 import BehindTheScenes from "@/components/landing/BehindTheScenes";
 import ValuesRow from "@/components/landing/ValuesRow";
+import PatternCard from "@/components/landing/PatternCard";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractText } from "@/components/ui/TezzeractText";
 import { SITE_NAME } from "@/lib/site";
 import { TEAM } from "@/lib/team";
-import { CASES, CLIENTS, GALLERY, GALLERY_HERO, STATS, STORY, TESTIMONIALS, VALUES } from "@/lib/company";
+import { CASES, CLIENTS, GALLERY, GALLERY_HERO, STORY, TESTIMONIALS, VALUES } from "@/lib/company";
 
-const title = "Company — Tote";
-const description = "Meet the Tezzeract team behind Tote, pay-as-you-go cloud storage.";
+const title = "Company — ToteDrive";
+const description = "Meet the Tezzeract team behind ToteDrive, pay-as-you-go cloud storage.";
 
 export const metadata: Metadata = {
   title,
@@ -40,6 +41,8 @@ function SectionHeading({ children, intro }: { children: ReactNode; intro?: stri
     </div>
   );
 }
+
+const SHOW_CLIENT_SECTIONS: boolean = false;
 
 export default function CompanyPage() {
   return (
@@ -68,13 +71,13 @@ export default function CompanyPage() {
         />
         <div className="relative mx-auto max-w-3xl">
           <h1 className="tz-heading text-4xl font-light leading-[1.12] tracking-tight sm:text-5xl md:text-6xl">
-            The people behind Tote
+            The people behind ToteDrive
           </h1>
           <TezzeractText
             as="p"
             className="mx-auto mt-5 max-w-xl text-base font-light leading-relaxed opacity-75 sm:text-lg"
           >
-            Tote is made by the team at Tezzeract. These are the people who design it, build it, and
+            ToteDrive is made by the team at Tezzeract. These are the people who design it, build it, and
             read the messages you send us.
           </TezzeractText>
         </div>
@@ -83,7 +86,17 @@ export default function CompanyPage() {
       {/* Our story: the founders' own words, heading on the left on wide screens. */}
       <section className="px-6 py-16">
         <div className={`${WIDE} grid gap-8 md:grid-cols-[1fr_2fr] md:gap-14`}>
-          <h2 className="tz-heading text-3xl md:text-[40px] md:leading-[1.15]">{STORY.heading}</h2>
+          {/* The Tezzeract wordmark stands in for the "Our story" text; the words stay for screen readers. */}
+          <h2>
+            <span className="sr-only">{STORY.heading}: Tezzeract</span>
+            <Image
+              src="/images/brand/tezzeract-wordmark.png"
+              alt=""
+              width={645}
+              height={89}
+              className="h-auto w-[210px] md:w-[min(100%,260px)]"
+            />
+          </h2>
           <div className="space-y-5 text-base font-light leading-relaxed text-white/75 sm:text-lg">
             {STORY.paragraphs.map((p) => (
               <p key={p}>{p}</p>
@@ -93,28 +106,24 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* At a glance */}
-      <section className="px-4 py-10 sm:px-6 lg:px-8">
-        <dl className={`${WIDE} grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4`}>
-          {STATS.map((stat) => (
-            <div key={stat.label} className={`${CARD} flex flex-col-reverse p-6 text-center sm:p-8`}>
-              <dt className="mt-2 text-sm text-white/60">{stat.label}</dt>
-              <dd className="tz-heading text-4xl font-light tracking-tight sm:text-5xl">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
+      {/* Values */}
+      <section>
+        <ValuesRow
+          values={VALUES}
+          heading={<SectionHeading intro="Four promises we hold ourselves to.">What we believe</SectionHeading>}
+        />
       </section>
 
       {/* Team wall: portrait cards; each one's personal line rises in on hover or focus. On touch
           screens, which cannot hover, the line is always shown under the name. */}
       <section className="px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading intro="The faces behind every folder, invoice and reply.">Meet the team</SectionHeading>
-        <ul aria-label="Our team" className={`${WIDE} mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4`}>
+        <ul aria-label="Our team" className={`${WIDE} mt-10 flex flex-wrap justify-center gap-3 sm:gap-4`}>
           {TEAM.map((person, i) => (
             <li
               key={`${person.name}-${i}`}
               tabIndex={0}
-              className="group relative aspect-[2/3] overflow-hidden rounded-[24px] border border-transparent outline-none transition-[border-color] duration-500 hover:border-[#00A9EE]/50 focus-visible:border-[#00A9EE] focus-visible:ring-2 focus-visible:ring-[#00A9EE] motion-reduce:transition-none sm:rounded-[28px]"
+              className="group relative aspect-[2/3] w-[calc((100%-0.75rem)/2)] overflow-hidden sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] rounded-[24px] border border-transparent outline-none transition-[border-color] duration-500 hover:border-[#00A9EE]/50 focus-visible:border-[#00A9EE] focus-visible:ring-2 focus-visible:ring-[#00A9EE] motion-reduce:transition-none sm:rounded-[28px]"
             >
               {/* Spotlight behind the person; shows through photos with the background removed. */}
               <span
@@ -153,9 +162,11 @@ export default function CompanyPage() {
               <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(135deg,#00000000_0%,#00000000_100%)] p-4 text-left sm:p-5">
                 <p className="text-base font-medium leading-tight text-white sm:text-lg">{person.name}</p>
                 <p className="mt-0.5 text-xs text-white/60 sm:text-sm">{person.role}</p>
-                <p className="mt-2 text-xs font-light leading-relaxed text-white/80 sm:text-sm [@media(hover:hover)]:max-h-0 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:transition-all [@media(hover:hover)]:duration-500 [@media(hover:hover)]:group-hover:max-h-24 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:max-h-24 [@media(hover:hover)]:group-focus-visible:translate-y-0 [@media(hover:hover)]:group-focus-visible:opacity-100">
-                  “{person.line}”
-                </p>
+                {person.line && (
+                  <p className="mt-2 text-xs font-light leading-relaxed text-white/80 sm:text-sm [@media(hover:hover)]:max-h-0 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:transition-all [@media(hover:hover)]:duration-500 [@media(hover:hover)]:group-hover:max-h-24 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:max-h-24 [@media(hover:hover)]:group-focus-visible:translate-y-0 [@media(hover:hover)]:group-focus-visible:opacity-100">
+                    “{person.line}”
+                  </p>
+                )}
               </div>
             </li>
           ))}
@@ -165,70 +176,68 @@ export default function CompanyPage() {
       {/* Behind the scenes: candid photos in a loose grid. */}
       <section className="pt-16">
         <div className="px-4">
-          <SectionHeading intro="A look at the days that go into Tote.">Behind the scenes</SectionHeading>
+          <SectionHeading intro="A look at the days that go into ToteDrive.">Behind the scenes</SectionHeading>
         </div>
         <BehindTheScenes hero={GALLERY_HERO} photos={GALLERY} />
       </section>
 
-      {/* Values */}
-      <section>
-        <ValuesRow
-          values={VALUES}
-          heading={<SectionHeading intro="Four promises we hold ourselves to.">What we believe</SectionHeading>}
-        />
-      </section>
+      {/* Hidden for now: client logos, testimonials and client stories. Set SHOW_CLIENT_SECTIONS
+          to true to bring them back. */}
+      {SHOW_CLIENT_SECTIONS && (
+        <>
+          {/* Client logos */}
+          <section className="px-4 py-16 sm:px-6 lg:px-8">
+            <SectionHeading>Trusted by our clients</SectionHeading>
+            <ClientPills clients={CLIENTS} />
+          </section>
 
-      {/* Client logos */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <SectionHeading>Trusted by our clients</SectionHeading>
-        <ClientPills clients={CLIENTS} />
-      </section>
+          {/* Testimonials */}
+          <section className="px-4 py-16 sm:px-6 lg:px-8">
+            <SectionHeading>What our clients say</SectionHeading>
+            <Testimonials items={TESTIMONIALS} />
+          </section>
 
-      {/* Testimonials */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <SectionHeading>What our clients say</SectionHeading>
-        <Testimonials items={TESTIMONIALS} />
-      </section>
-
-      {/* Client stories */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <SectionHeading intro="A few of the teams we've worked with, and what changed for them.">
-          Client stories
-        </SectionHeading>
-        <ul className={`${WIDE} mt-10 grid gap-3 sm:gap-4 md:grid-cols-3`}>
-          {CASES.map((story, i) => (
-            <li key={`${story.client}-${i}`} className={`${CARD} flex flex-col p-6 sm:p-8`}>
-              <p className="text-lg font-medium text-white">{story.client}</p>
-              <dl className="mt-5 space-y-4 text-sm leading-relaxed">
-                <div>
-                  <dt className="text-xs font-medium text-white/40">The need</dt>
-                  <dd className="mt-1 font-light text-white/75">{story.need}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-white/40">What we did</dt>
-                  <dd className="mt-1 font-light text-white/75">{story.did}</dd>
-                </div>
-              </dl>
-              <div className="mt-auto pt-6">
-                <p className="border-t border-dashed border-white/15 pt-5 text-xl font-light tracking-tight text-[#B6E6FA]">
-                  {story.result}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+          {/* Client stories */}
+          <section className="px-4 py-16 sm:px-6 lg:px-8">
+            <SectionHeading intro="A few of the teams we've worked with, and what changed for them.">
+              Client stories
+            </SectionHeading>
+            <ul className={`${WIDE} mt-10 grid gap-3 sm:gap-4 md:grid-cols-3`}>
+              {CASES.map((story, i) => (
+                <li key={`${story.client}-${i}`} className={`${CARD} flex flex-col p-6 sm:p-8`}>
+                  <p className="text-lg font-medium text-white">{story.client}</p>
+                  <dl className="mt-5 space-y-4 text-sm leading-relaxed">
+                    <div>
+                      <dt className="text-xs font-medium text-white/40">The need</dt>
+                      <dd className="mt-1 font-light text-white/75">{story.need}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-medium text-white/40">What we did</dt>
+                      <dd className="mt-1 font-light text-white/75">{story.did}</dd>
+                    </div>
+                  </dl>
+                  <div className="mt-auto pt-6">
+                    <p className="border-t border-dashed border-white/15 pt-5 text-xl font-light tracking-tight text-[#B6E6FA]">
+                      {story.result}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      )}
 
       <section className="px-4 pb-24 pt-8 sm:px-6 lg:px-8">
-        <div className={`${WIDE} rounded-[28px] border border-white/10 bg-[linear-gradient(135deg,#131313_0%,#00245a_100%)] px-6 py-12 text-center shadow-2xl shadow-black/60 sm:rounded-[36px] sm:px-10 lg:rounded-[40px]`}>
+        <PatternCard className={`${WIDE} flex min-h-[40svh] flex-col items-center justify-center rounded-[28px] border border-white/10 bg-[linear-gradient(135deg,#131313_0%,#00245a_100%)] px-6 py-12 text-center shadow-2xl shadow-black/60 sm:rounded-[36px] sm:px-10 lg:rounded-[40px]`}>
           <h2 className="tz-heading text-3xl md:text-[40px] md:leading-[1.15]">Come say hello</h2>
           <TezzeractText as="p" className="mx-auto mt-3 max-w-md opacity-70">
-            A question, an idea, or feedback on Tote. It lands with one of us, and we reply within a day.
+            A question, an idea, or feedback on ToteDrive. It lands with one of us, and we reply within a day.
           </TezzeractText>
           <Link href="/contact" className="mt-8 inline-block">
             <TezzeractButton>Talk to the team</TezzeractButton>
           </Link>
-        </div>
+        </PatternCard>
       </section>
 
       <Footer />

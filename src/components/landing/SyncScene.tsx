@@ -9,6 +9,7 @@ import {
   deviceUnit,
   type SyncDevice,
 } from "@/components/landing/heroSceneMath";
+import { FOLDER_FRONT_PATH } from "@/components/landing/folderShape";
 
 // "Sync across devices" scene: three devices, each showing the folder, line up
 // under the docked folder and beams of light connect them. Rendered inside the
@@ -30,7 +31,9 @@ function MiniFolder({ className = "" }: { className?: string }) {
         <span className="h-[3px] w-3/5 rounded-full bg-neutral-300" />
         <span className="h-[2px] w-full rounded-full bg-neutral-200" />
       </span>
-      <span className="absolute inset-x-0 bottom-0 h-[25px] rounded-md border border-white/10 bg-neutral-800" />
+      <svg className="absolute inset-x-0 bottom-0 h-[25px] w-full" viewBox="0 0 180 112" preserveAspectRatio="none">
+        <path d={FOLDER_FRONT_PATH} fill="#262626" />
+      </svg>
     </span>
   );
 }

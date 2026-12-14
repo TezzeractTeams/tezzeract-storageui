@@ -11,6 +11,18 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import {
+  File,
+  FileArchive,
+  FileAudio,
+  FileCode,
+  FileSpreadsheet,
+  FileText,
+  FileVideo,
+  Folder,
+  Image as ImageIcon,
+  MoreHorizontal,
+} from "lucide-react";
 import { ChevronDown } from "lucide-react";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractButtonLight } from "@/components/ui/TezzeractButtonLight";
@@ -88,12 +100,6 @@ const sizeToGb = (size: string) => {
 // Monthly rate for the "sometimes" access tier, the same one the calculator starts on.
 const READOUT_RATE = TIERS.find((t) => t.id === "sometimes")!.rate;
 
-const SKELETON_BARS = [
-  ["w-full", "w-4/5", "w-full", "w-3/5"],
-  ["w-3/5", "w-full", "w-full", "w-4/5"],
-  ["w-full", "w-full", "w-4/5", "w-full"],
-];
-
 /** Fade-up entrance: each block fades in while rising 24px, staggered by `order`. */
 function Reveal({
   order,
@@ -141,7 +147,7 @@ function HeroCopy({
 
       <Reveal order={2} animate={animate}>
         <TezzeractText as="p" className="mx-auto mt-6 max-w-xl text-lg opacity-70">
-          No subscriptions. No tiers you don&apos;t need. Tote
+          No subscriptions. No tiers you don&apos;t need. ToteDrive
           charges you for the space you actually fill — nothing more.
         </TezzeractText>
       </Reveal>
@@ -298,53 +304,67 @@ function FileCard({
         className="absolute inset-0 rounded-xl bg-white shadow-[0_6px_24px_-6px_rgba(0,0,0,0.7)]"
         style={{ opacity: solid }}
       >
-        <CardFace name={file.name} size={file.size} index={index} />
+        <CardFace name={file.name} size={file.size} />
       </motion.div>
       <motion.div
         className="absolute inset-0 rounded-xl border border-white/15 bg-[linear-gradient(60deg,rgba(0,169,238,0.16)_0%,rgba(255,255,255,0.06)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md"
         style={{ opacity: glass }}
       >
-        <CardFace name={file.name} size={file.size} index={index} glass />
+        <CardFace name={file.name} size={file.size} glass />
       </motion.div>
     </motion.div>
   );
 }
 
-/** Contents of a file card: icon, name, size and placeholder lines. */
-function CardFace({
-  name,
-  size,
-  index,
-  glass = false,
-}: {
-  name: string;
-  size: string;
-  index: number;
-  glass?: boolean;
-}) {
+/** Icon and colour per file type, as in ToteDrive's FileIcon. */
+function fileKind(name: string) {
+  if (name.endsWith("/")) return { Icon: Folder, color: "text-[#00a9ee]", label: "folder" };
+  const label = name.split(".").pop()!.toLowerCase();
+  const kinds = [
+    { types: ["jpg", "jpeg", "png", "gif", "webp", "svg"], Icon: ImageIcon, color: "text-[#00a9ee]" },
+    { types: ["pdf", "doc", "docx", "txt", "md"], Icon: FileText, color: "text-red-500" },
+    { types: ["xls", "xlsx", "csv"], Icon: FileSpreadsheet, color: "text-green-600" },
+    { types: ["zip", "rar", "7z", "gz"], Icon: FileArchive, color: "text-amber-600" },
+    { types: ["mp4", "mov", "webm"], Icon: FileVideo, color: "text-purple-500" },
+    { types: ["mp3", "wav", "flac"], Icon: FileAudio, color: "text-pink-500" },
+    { types: ["js", "ts", "html", "css", "json"], Icon: FileCode, color: "text-indigo-500" },
+  ];
+  const kind = kinds.find((k) => k.types.includes(label));
+  return { Icon: kind?.Icon ?? File, color: kind?.color ?? "text-gray-500", label };
+}
+
+/** Contents of a file card, laid out like a ToteDrive file: icon, menu, name, size, type. */
+function CardFace({ name, size, glass = false }: { name: string; size: string; glass?: boolean }) {
+  const { Icon, color, label } = fileKind(name);
   return (
-    <div className="flex h-full flex-col gap-1.5 p-3">
-      <div className="flex items-center gap-2">
-        <span className={`h-5 w-5 shrink-0 rounded-full ${glass ? "bg-white/20" : "bg-neutral-200"}`} />
-        <div className="min-w-0">
-          <p
-            className={`truncate text-[9px] font-semibold leading-tight ${
-              glass ? "text-white/90" : "text-neutral-700"
-            }`}
-          >
-            {name}
-          </p>
-          <p className={`text-[8px] leading-tight ${glass ? "text-white/50" : "text-neutral-400"}`}>
-            {size}
-          </p>
-        </div>
-      </div>
-      {SKELETON_BARS[index % SKELETON_BARS.length].map((width, j) => (
+    <div className="flex h-full flex-col p-2.5 text-left">
+      <div className="flex items-start justify-between">
         <span
-          key={j}
-          className={`h-1.5 rounded-full ${glass ? "bg-white/15" : "bg-neutral-200"} ${width}`}
-        />
-      ))}
+          className={`flex h-6 w-6 items-center justify-center rounded-[7px] ${
+            glass ? "bg-white/15" : "bg-black/[0.06]"
+          }`}
+        >
+          <Icon className={`h-3.5 w-3.5 ${glass ? "text-gray-500" : color}`} />
+        </span>
+        <MoreHorizontal className={`h-3 w-3 ${glass ? "text-white/50" : "text-[#565b68]"}`} />
+      </div>
+      <div className="mt-auto">
+        <p
+          className={`truncate text-[10px] leading-tight ${
+            glass ? "font-light text-white/90" : "font-bold text-[#111827]"
+          }`}
+        >
+          {name.replace("/", "")}
+        </p>
+        <p className={`text-[8px] leading-tight ${glass ? "text-white/50" : "text-[#565b68]"}`}>{size}</p>
+        <span
+          className={`mt-1 inline-flex rounded-full border px-1.5 text-[6.5px] font-medium uppercase leading-[11px] ${
+            glass ? "border-white/20 bg-white/10 text-white/70" : "border-gray-200 bg-gray-100 text-gray-600"
+          }`}
+        >
+          {label}
+        </span>
+      </div>
     </div>
   );
 }

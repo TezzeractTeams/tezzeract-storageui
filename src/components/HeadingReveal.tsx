@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 // The words of each h2 come in one after another, from a soft blur and a few pixels low, the first
-// time the heading is scrolled into view.
+// time the heading is scrolled up to 30% of the screen's height above the bottom edge.
+const TRIGGER_FROM_BOTTOM = "30%";
 const KEYFRAMES = [
   { opacity: 0, filter: "blur(5px)", translate: "0 6px" },
   { opacity: 1, filter: "blur(0px)", translate: "0 0" },
@@ -106,11 +107,12 @@ export default function HeadingReveal() {
           running.push(reveal(target as HTMLElement));
         }
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: `0px 0px -${TRIGGER_FROM_BOTTOM} 0px` },
     );
 
     const watch = () => {
-      document.querySelectorAll<HTMLElement>("h2").forEach((heading) => {
+      // data-no-reveal opts a heading out (used on the legal pages, which should read instantly).
+      document.querySelectorAll<HTMLElement>("h2:not([data-no-reveal])").forEach((heading) => {
         // Headings with their own scroll animation set these inline; leave them alone.
         if (seen.has(heading) || heading.style.opacity || heading.style.transform) return;
         seen.add(heading);
@@ -121,12 +123,26 @@ export default function HeadingReveal() {
     };
     watch();
 
+    // A heading in the last stretch of a page can never rise to the trigger line, so once the
+    // page is scrolled to its end, any heading on screen is revealed.
+    const onScroll = () => {
+      if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 2) return;
+      document.querySelectorAll<HTMLElement>("h2[data-reveal='pending']").forEach((heading) => {
+        const box = heading.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > window.innerHeight) return;
+        observer.unobserve(heading);
+        running.push(reveal(heading));
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     // Pages can add headings after this runs, for example when moving between pages.
     const added = new MutationObserver(watch);
     added.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       added.disconnect();
+      window.removeEventListener("scroll", onScroll);
       observer.disconnect();
       running.forEach((finish) => finish());
       document.querySelectorAll<HTMLElement>("h2[data-reveal]").forEach((heading) => {

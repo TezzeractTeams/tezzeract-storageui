@@ -8,7 +8,10 @@ export type SolutionGroup = "Use cases" | "Who it's for";
 
 export interface Solution {
   slug: string;
-  group: SolutionGroup;
+  /** Which group of the Solutions hub it appears in. Product pages have none. */
+  group?: SolutionGroup;
+  /** Set on /product pages, which share this template but live under /product. */
+  section?: "product";
   /** Short name used in menus, breadcrumbs and cards. */
   name: string;
   /** One line shown on the hub page and related-solution cards. */
@@ -49,7 +52,7 @@ export const SOLUTIONS: Solution[] = [
     group: "Use cases",
     name: "Send large files",
     summary: "Share big files and folders with a link instead of an attachment.",
-    metaTitle: "Send Large Files Online | Tote",
+    metaTitle: "Send Large Files Online | ToteDrive",
     metaDescription:
       "Share large files with a link instead of an attachment. No plan to buy first: pay only for the space your files use.",
     heading: "Send large files without the attachment limit",
@@ -102,7 +105,7 @@ export const SOLUTIONS: Solution[] = [
     group: "Use cases",
     name: "File archive",
     summary: "Keep finished work and old records within reach at a low rate.",
-    metaTitle: "Pay-As-You-Go Archive Storage | Tote",
+    metaTitle: "Pay-As-You-Go Archive Storage | ToteDrive",
     metaDescription:
       "Keep finished projects and old records online without a big plan. Pay per GB for what you keep, encrypted in transit and at rest.",
     heading: "Keep old files without paying for empty space",
@@ -156,7 +159,7 @@ export const SOLUTIONS: Solution[] = [
     group: "Who it's for",
     name: "Creative studios",
     summary: "For photo, video and design teams whose storage swings with each project.",
-    metaTitle: "Cloud Storage for Creative Studios | Tote",
+    metaTitle: "Cloud Storage for Creative Studios | ToteDrive",
     metaDescription:
       "Storage for photo, video and design teams. Shoot big, deliver by link, and let the bill shrink when a project wraps.",
     heading: "Storage that swells for the shoot and shrinks after wrap",
@@ -181,8 +184,8 @@ export const SOLUTIONS: Solution[] = [
         image: ART.at,
       },
       {
-        title: "Edit suite, laptop and phone in step",
-        body: "The desktop and mobile apps keep your files in sync, so you can check a frame on set or pull selects on the train home.",
+        title: "Check a frame from anywhere",
+        body: "ToteDrive runs in the browser, so you can check a frame on set or pull selects on the train home, with nothing to install.",
         image: ART.upload,
       },
     ],
@@ -263,7 +266,7 @@ export const SOLUTIONS: Solution[] = [
     group: "Who it's for",
     name: "Freelancers",
     summary: "Client work stored and shared, with no subscription in quiet months.",
-    metaTitle: "Cloud Storage for Freelancers | Tote",
+    metaTitle: "Cloud Storage for Freelancers | ToteDrive",
     metaDescription:
       "Store client work and share it by link. No subscription: quiet months cost less than busy ones.",
     heading: "Your quiet months should cost less",
@@ -284,7 +287,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         title: "Your office is wherever you are",
-        body: "Start on the laptop at the café, check a file on your phone between meetings. The desktop and mobile apps keep it all in step.",
+        body: "Start on the laptop at the café, check a file on your phone between meetings. ToteDrive runs in the browser, so it's the same folder on both, with nothing to install.",
         image: ART.chat,
       },
       {
@@ -317,7 +320,7 @@ export const SOLUTIONS: Solution[] = [
     group: "Who it's for",
     name: "Architecture & construction",
     summary: "Drawings, models and site photos from tender to handover and after.",
-    metaTitle: "Cloud Storage for Architects & Builders | Tote",
+    metaTitle: "Cloud Storage for Architects & Builders | ToteDrive",
     metaDescription:
       "Keep drawings, models and site photos in one shared place, from tender to handover to archive. Pay for what each stage uses.",
     heading: "From first sketch to handover, in one place",
@@ -333,7 +336,7 @@ export const SOLUTIONS: Solution[] = [
     helps: [
       {
         title: "Office and site on the same drawings",
-        body: "Shared project folders stay in step through the desktop and mobile apps, so site opens the drawing you issued this morning, not last month.",
+        body: "Shared project folders live online, so site opens the drawing you issued this morning in the browser, not last month's copy.",
         image: ART.upload,
       },
       {
@@ -352,7 +355,7 @@ export const SOLUTIONS: Solution[] = [
     faqs: [
       {
         q: "Can site staff use their phones?",
-        a: "Yes. There are mobile apps as well as desktop apps.",
+        a: "Yes. ToteDrive runs in the phone's browser, so there's nothing to install.",
       },
       {
         q: "Can a consultant see just one project?",
@@ -370,10 +373,10 @@ export const SOLUTIONS: Solution[] = [
     slug: "enterprise",
     group: "Who it's for",
     name: "Enterprise",
-    summary: "Storage for large organisations: one admin panel, your choice of region, billed on real usage.",
-    metaTitle: "Enterprise Cloud Storage, Pay As You Go | Tote",
+    summary: "Storage for large organisations: single sign-on, clear access control, billed on real usage.",
+    metaTitle: "Enterprise Cloud Storage, Pay As You Go | ToteDrive",
     metaDescription:
-      "Cloud storage for large organisations, billed on real usage instead of seat bundles and tiers. Single sign-on, an admin panel, your choice of data region and an uptime SLA.",
+      "Cloud storage for large organisations, billed on real usage instead of seat bundles and tiers. Single sign-on, role-based access and an uptime SLA.",
     heading: "Enterprise storage, billed on what you actually use",
     intro:
       "Your data grows by the terabyte, not by the seat. Pay for what each team stores and opens, not for the headroom a contract made you buy.",
@@ -382,7 +385,7 @@ export const SOLUTIONS: Solution[] = [
     problems: [
       "Your contract was sized for growth three years ago. Half that capacity has never been used, and it renews next quarter.",
       "Every department picked its own tool, so finance pays four storage vendors and IT can't say where the company's files actually are.",
-      "Someone asks who opened or shared the old project folders, and the answer takes a week and three spreadsheets.",
+      "Someone asks who can still open the old project folders, and the answer takes a week and three spreadsheets.",
     ],
     helpsHeading: "Storage that answers to the business, not the other way round",
     helps: [
@@ -392,13 +395,13 @@ export const SOLUTIONS: Solution[] = [
         image: ART.pay,
       },
       {
-        title: "One admin panel for every team",
-        body: "Team accounts give each department shared folders, and people sign in once with Tezzeract SSO. From the admin panel you manage who can open what and see who opened, shared or deleted each file.",
+        title: "One sign-in, clear access",
+        body: "Departments get shared folders, and people sign in once with Tezzeract SSO. Organisation-wide roles and folder permissions decide who can view or edit what.",
         image: ART.signup,
       },
       {
-        title: "Your data where you need it",
-        body: "Choose the country or region your data is stored in. Files are encrypted in transit and at rest, and you get an uptime SLA and a named contact with agreed response times.",
+        title: "Old records cost less",
+        body: "Files your teams stop opening move to cheaper storage on their own. Everything is encrypted in transit and at rest, and you get an uptime SLA and a named contact with agreed response times.",
         image: ART.shield,
       },
     ],
@@ -414,12 +417,8 @@ export const SOLUTIONS: Solution[] = [
         a: "Yes. Your people sign in once with Tezzeract SSO.",
       },
       {
-        q: "Can admins see who opened, shared or deleted a file?",
-        a: "Yes. The admin panel shows file activity and lets you manage who can open what.",
-      },
-      {
-        q: "Can we choose where our data is stored?",
-        a: "Yes. You choose the country or region.",
+        q: "Can admins control who sees what?",
+        a: "Yes. Organisation-wide roles set who can view or edit, and folder access can be taken back at any time.",
       },
       {
         q: "Is there an uptime SLA?",
@@ -432,5 +431,9 @@ export const SOLUTIONS: Solution[] = [
 ];
 
 export const solutionPath = (slug: string) => `/solutions/${slug}`;
+
+/** Where a page lives: /product/<slug> for product pages, /solutions/<slug> for the rest. */
+export const pagePath = (page: Pick<Solution, "slug" | "section">) =>
+  page.section === "product" ? `/product/${page.slug}` : solutionPath(page.slug);
 
 export const getSolution = (slug: string) => SOLUTIONS.find((s) => s.slug === slug);

@@ -65,12 +65,12 @@ export function ComparisonHero({
   );
 }
 
-/** "Where Tote is different": three numbered cards. */
+/** "Where ToteDrive is different": three numbered cards. */
 export function Differences() {
   return (
     <section className="px-4 py-16 sm:px-6 lg:px-8">
       <h2 className="tz-heading text-center text-3xl md:text-[40px] md:leading-[1.15]">
-        Where Tote is different
+        Where ToteDrive is different
       </h2>
       <ul className="mx-auto mt-10 grid max-w-5xl gap-3 sm:gap-4 md:grid-cols-3 xl:max-w-6xl">
         {DIFFERENCES.map((item, i) => (
@@ -110,7 +110,7 @@ const names = (list: readonly Competitor[]) =>
     ? list[0]!.name
     : `${list.slice(0, -1).map((c) => c.name).join(", ")} and ${list[list.length - 1]!.name}`;
 
-/** Tote against one or more competitors. Several columns scroll sideways on phones, with the
+/** ToteDrive against one or more competitors. Several columns scroll sideways on phones, with the
  *  feature names pinned on the left. */
 export default function ComparisonTable({ competitors }: { competitors: readonly Competitor[] }) {
   const wide = competitors.length > 1;
@@ -124,7 +124,7 @@ export default function ComparisonTable({ competitors }: { competitors: readonly
         <table
           className={`w-full table-fixed border-collapse text-left text-sm sm:text-base ${wide ? "min-w-[760px]" : ""}`}
         >
-          <caption className="sr-only">Tote compared with {names(competitors)}</caption>
+          <caption className="sr-only">ToteDrive compared with {names(competitors)}</caption>
           <colgroup>
             <col style={{ width: `${featureWidth}%` }} />
             {Array.from({ length: competitors.length + 1 }, (_, i) => (
@@ -137,7 +137,7 @@ export default function ComparisonTable({ competitors }: { competitors: readonly
                 Feature
               </th>
               <th scope="col" className="bg-[#00A9EE]/10 p-4 text-center text-base font-medium text-white sm:p-6 sm:text-lg">
-                Tote
+                ToteDrive
               </th>
               {competitors.map((c) => (
                 <th key={c.key} scope="col" className="p-4 text-center text-xs font-medium text-white/60 sm:p-6 sm:text-sm">
@@ -179,7 +179,7 @@ export function ComparisonLinks({ exclude }: { exclude?: string }) {
   const list = COMPETITORS.filter((c) => c.key !== exclude);
   return (
     <ul
-      className={`mx-auto mt-10 grid max-w-5xl gap-3 sm:gap-4 xl:max-w-6xl ${list.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}
+      className={`mx-auto mt-10 grid max-w-5xl gap-3 sm:gap-4 xl:max-w-6xl ${list.length === 3 || list.length === 5 ? "md:grid-cols-3" : "md:grid-cols-2"}`}
     >
       {list.map((c) => (
         <li key={c.key}>
@@ -188,7 +188,7 @@ export function ComparisonLinks({ exclude }: { exclude?: string }) {
             className="group flex items-center justify-between gap-4 rounded-[24px] border border-white/10 bg-white/[0.03] px-6 py-6 transition-colors hover:border-[#00A9EE]/50 hover:bg-white/[0.06] sm:rounded-[28px] sm:px-8"
           >
             <span className="text-xl font-light tracking-tight text-white sm:text-2xl">
-              Tote <span className="text-white/40">vs.</span> {c.name}
+              ToteDrive <span className="text-white/40">vs.</span> {c.name}
             </span>
             <ArrowRight
               aria-hidden

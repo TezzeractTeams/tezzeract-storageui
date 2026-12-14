@@ -25,8 +25,8 @@ const find = (slug: string) => COMPETITORS.find((c) => c.slug === slug);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const competitor = find((await params).slug);
   if (!competitor) return {};
-  const title = `Tote vs. ${competitor.name} — pay for what you store`;
-  const description = `How Tote compares with ${competitor.name}: pay per GB for the space you use, a lower rate for files you rarely open, and no plan to outgrow.`;
+  const title = `ToteDrive vs. ${competitor.name} — pay for what you store`;
+  const description = `How ToteDrive compares with ${competitor.name}: pay per GB for the space you use, a lower rate for files you rarely open, and no plan to outgrow.`;
   const url = comparisonPath(competitor.slug);
   return {
     title,
@@ -47,7 +47,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
       <ComparisonHero
         title={
           <>
-            Tote <span className="opacity-50">vs.</span> {competitor.name}
+            ToteDrive <span className="opacity-50">vs.</span> {competitor.name}
           </>
         }
         intro={competitor.intro}

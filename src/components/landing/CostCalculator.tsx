@@ -142,7 +142,7 @@ interface CostCalculatorProps {
 export default function CostCalculator({
   initialGb,
   initialTier = "sometimes",
-  intro = "Slide to the space you need and tell us how often you open your files.",
+  intro = "Slide to the space you need and tell us how often you open your files. ToteDrive moves them to the right rate on its own.",
 }: CostCalculatorProps) {
   const [position, setPosition] = useState(initialGb ? gbToSlider(initialGb) : 35);
   const [tierId, setTierId] = useState<TierId>(initialTier);
