@@ -183,11 +183,12 @@ function HeroCopy({
 // static glow was: strongest around the top centre of the stage.
 const GLOW_MASK = "radial-gradient(ellipse 70% 65% at 50% 22%, #000 30%, transparent 100%)";
 
-function Glow() {
+/** `lowered` moves it down with the pinned hero copy (see the stage below). */
+function Glow({ lowered = false }: { lowered?: boolean }) {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[85%] opacity-80"
+      className={`pointer-events-none absolute inset-x-0 -z-10 h-[85%] opacity-80 ${lowered ? "top-16 md:top-[60px]" : "top-0"}`}
       style={{ maskImage: GLOW_MASK, WebkitMaskImage: GLOW_MASK }}
     >
       <AuroraBackground />
@@ -262,7 +263,10 @@ function FileCard({
     if (!start.at) return 0;
     const s = folderScale(w);
     const bob = Math.sin(now / 900 + index * 1.7) * 6 * (1 - seg(t, 0, 0.15));
-    const startY = start.at[1] * h + 50 * start.scale - h + bob;
+    // The floating navbar covers the top of the stage, so the cards start lower. The shift is
+    // largest for the top row and fades to nothing at the bottom, keeping the layout balanced.
+    const belowNav = (w < MOBILE_MAX ? 70 : 60) * (1 - start.at[1]);
+    const startY = start.at[1] * h + belowNav + 50 * start.scale - h + bob;
     const endY = folder.y - CARD_REST * folder.scale;
     const aboveY = endY - 72 * s;
     const flight =
@@ -559,10 +563,10 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
       className={`relative ${withSharing ? "mb-[calc(180px-50svh)] h-[885vh] md:mb-[calc(222px-50svh)] md:h-[1200vh]" : "h-[200vh] md:h-[240vh]"}`}
     >
       <div ref={stageRef} className="pointer-events-none sticky top-0 h-[100svh] overflow-hidden">
-        <Glow />
+        <Glow lowered />
 
         <motion.div
-          className="relative z-30 mx-auto flex h-full max-w-3xl flex-col items-center justify-center px-6 pb-[68px] text-center"
+          className="relative z-30 mx-auto flex h-full max-w-3xl flex-col items-center justify-center px-6 pb-[68px] pt-[128px] text-center md:pt-[120px]"
           style={{ opacity: copyOpacity, y: copyY, pointerEvents: copyPointerEvents }}
         >
           <HeroCopy animate lineOpacity={lineOpacity} lineY={lineY} />

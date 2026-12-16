@@ -8,11 +8,10 @@ import { TezzeractText } from "@/components/ui/TezzeractText";
 import SlidingNumber from "@/components/landing/SlidingNumber";
 import { TIERS, formatGb, type TierId } from "@/lib/pricing";
 
-// Stand-in renders for the access cards; swap for dedicated ones later.
 const TIER_ART: Record<TierId, string> = {
-  rarely: "/images/security/shield.webp",
-  sometimes: "/images/how-it-works/upload.webp",
-  often: "/images/contact/at.webp",
+  rarely: "/images/calculator/rarely.webp",
+  sometimes: "/images/calculator/sometimes.webp",
+  often: "/images/calculator/often.webp",
 };
 
 /** Access-card render with the same hover as the "How it works" step images: it floats, glows
@@ -73,7 +72,7 @@ function useTierArt({ src, active, index }: { src: string; active: boolean; inde
               fill
               sizes="180px"
               className={`object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.45)] transition-all duration-500 ${
-                active ? "scale-100 opacity-100" : "scale-90 opacity-45"
+                active ? "scale-[1.3] opacity-100" : "scale-[1.17] opacity-45"
               }`}
             />
           </motion.span>
@@ -137,12 +136,15 @@ interface CostCalculatorProps {
   initialGb?: number;
   initialTier?: TierId;
   intro?: string;
+  /** Leave out the heading and intro, for a page whose hero already introduces the calculator. */
+  bare?: boolean;
 }
 
 export default function CostCalculator({
   initialGb,
   initialTier = "sometimes",
   intro = "Slide to the space you need and tell us how often you open your files. ToteDrive moves them to the right rate on its own.",
+  bare = false,
 }: CostCalculatorProps) {
   const [position, setPosition] = useState(initialGb ? gbToSlider(initialGb) : 35);
   const [tierId, setTierId] = useState<TierId>(initialTier);
@@ -153,15 +155,21 @@ export default function CostCalculator({
   const totalText = total.toFixed(2);
 
   return (
-    <section id="calculator" className="px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl text-center">
-        <h2 className="tz-heading text-3xl md:text-[40px] md:leading-[1.15]">Estimate your monthly cost</h2>
-        <TezzeractText as="p" className="mx-auto mt-3 max-w-md opacity-70">
-          {intro}
-        </TezzeractText>
-      </div>
+    <section
+      id="calculator"
+      aria-label={bare ? "Estimate your monthly cost" : undefined}
+      className={`relative px-4 sm:px-6 lg:px-8 ${bare ? "pb-16" : "py-16"}`}
+    >
+      {!bare && (
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="tz-heading text-3xl md:text-[40px] md:leading-[1.15]">Estimate your monthly cost</h2>
+          <TezzeractText as="p" className="mx-auto mt-3 max-w-md opacity-70">
+            {intro}
+          </TezzeractText>
+        </div>
+      )}
 
-      <div className="mx-auto mt-10 grid max-w-5xl gap-px overflow-hidden rounded-[28px] border border-white/10 bg-white/10 sm:rounded-[36px] md:grid-cols-[1.2fr_1fr] lg:rounded-[40px] xl:max-w-6xl">
+      <div className={`mx-auto ${bare ? "" : "mt-10"} grid max-w-5xl gap-px overflow-hidden rounded-[28px] border border-white/10 bg-white/10 sm:rounded-[36px] md:grid-cols-[1.2fr_1fr] lg:rounded-[40px] xl:max-w-6xl`}>
         <div className="flex flex-col bg-[#161616] p-6 sm:p-8">
           <div className="flex items-baseline justify-between">
             <label htmlFor="storage-size" className="text-sm font-medium opacity-80">

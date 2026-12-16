@@ -18,7 +18,7 @@ export const INDUSTRIES: TeamPage[] = [
     metaTitle: "Cloud Storage for Technology Companies | ToteDrive",
     metaDescription:
       "File storage for software and tech companies: company-wide roles, single sign-on, client and contractor sharing you can revoke, and a bill that follows usage.",
-    heading: "File storage for tech companies that grow faster than their folders",
+    heading: "File storage for tech companies that keep growing",
     intro:
       "New hires every month, contractors on every project, clients who need files today. ToteDrive keeps company files in order while everything around them changes, and bills only for the space they take.",
     answer:
@@ -29,6 +29,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Monday",
         moment: "Four new starters across three teams, and each needs different folders on day one.",
+        usual: "Give everyone access to everything and tidy it later",
         feature: "Roles and folders, set in minutes",
         body: "Set each person's company-wide role, then share the folders their team works in. It all appears under Shared with me.",
         icon: "roles",
@@ -36,6 +37,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "A contractor joins for six weeks. They should see one project, and never upload anywhere else.",
+        usual: "Give them staff access and keep an eye on it",
         feature: "One folder, nothing more",
         body: "Invite them to that project folder only, as viewer or editor. The rest of the company's files stay out of sight.",
         icon: "users",
@@ -43,6 +45,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "A customer's security team asks for your policies and certificates before they sign.",
+        usual: "Attach the PDFs to a long email thread",
         feature: "A link they can open",
         body: "Send a view-only link. They open and download it without an account, and you turn it off after signing.",
         icon: "link",
@@ -50,6 +53,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Thursday",
         moment: "The board pack, the demo video and the release build all need to go out today.",
+        usual: "Three tools, three different upload limits",
         feature: "Big files, one link each",
         body: "Files up to 5 GB each, and whole folders download as a ZIP of up to 20 GB.",
         icon: "zip",
@@ -57,6 +61,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Friday",
         moment: "The contractor's six weeks are up, and finance wants next quarter's storage cost.",
+        usual: "Remember to remove access, then guess the bill",
         feature: "Access back, costs forecast",
         body: "Remove the contractor in a click. Use the calculator to forecast storage, billed per GB used.",
         icon: "shield",
@@ -132,7 +137,7 @@ export const INDUSTRIES: TeamPage[] = [
     metaTitle: "Cloud Storage for Media Companies & Publishers | ToteDrive",
     metaDescription:
       "Storage for publishers, newsrooms and podcast teams: freelancers upload to one folder, partners download by link, and the back catalogue gets cheaper to keep.",
-    heading: "Storage for media teams where the deadline is always today",
+    heading: "Storage for media teams with a deadline every day",
     intro:
       "Photos from the field, video from three time zones and an archive that goes back years. ToteDrive gets contributions in, content out to partners, and keeps the back catalogue for less.",
     answer:
@@ -143,6 +148,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Monday",
         moment: "The photographer files 300 images from the field. The picture desk needs them in an hour.",
+        usual: "Wait for an email with a dozen attachments",
         feature: "Contributors upload straight in",
         body: "Invite freelancers as editors on one folder. They upload there, and see nothing else.",
         icon: "upload",
@@ -150,6 +156,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The picture editor has to choose six shots without downloading 300.",
+        usual: "Download all 300 and look through them",
         feature: "Previews in the browser",
         body: "Images and videos open in a preview, so choosing takes minutes, not a download.",
         icon: "eye",
@@ -157,6 +164,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "A partner outlet licenses the story with photos and video.",
+        usual: "Send the photos and the video as separate transfers",
         feature: "One link for the package",
         body: "Share the package by link. They download it as one ZIP, no account needed.",
         icon: "link",
@@ -164,6 +172,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Someone needs a photo from a story that ran three years ago.",
+        usual: "Search old email and hope the file's still there",
         feature: "Search with date and type filters",
         body: "Search by name and filter to images from the right period.",
         icon: "search",
@@ -171,6 +180,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Friday",
         moment: "Ten years of archive, and nobody can say what it costs to keep.",
+        usual: "Keep paying the top rate for all of it",
         feature: "The archive gets cheaper",
         body: "Files nobody opens move to colder storage on their own. Keep the archive in the Vault.",
         icon: "archive",
@@ -248,7 +258,7 @@ export const INDUSTRIES: TeamPage[] = [
     metaTitle: "Cloud Storage for AV & Event Production Companies | ToteDrive",
     metaDescription:
       "Storage for AV and event production: show files and footage in one place, crew access per event, client delivery by link, and cheaper storage after the show.",
-    heading: "Every show file, every crew member, every delivery, in one place",
+    heading: "Every show file, crew member and delivery in one place",
     intro:
       "Show files, stage plans, playback content and the footage you capture on the day. ToteDrive gets it all to the right crew before the event, to the client after it, and keeps it for less once the show is over.",
     answer:
@@ -259,6 +269,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Monday",
         moment: "The client sends final playback content, three days late and twelve gigabytes big.",
+        usual: "Wait for the transfer, and hope it hasn't expired",
         feature: "Big files, straight in",
         body: "Upload files up to 5 GB each, or drag in the whole folder and keep its structure.",
         icon: "upload",
@@ -266,6 +277,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "Freelance crew need the stage plans and run sheet, but only for this event.",
+        usual: "Add them to the shared drive and remember to remove them",
         feature: "Access for one event",
         body: "Share the event folder with each crew member as view-only. Nothing else in the drive is visible.",
         icon: "users",
@@ -273,6 +285,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "Load-in. The technician needs the latest stage plan on their phone, at the venue.",
+        usual: "Print it, and hope nothing changes",
         feature: "Open it in any browser",
         body: "ToteDrive runs in the browser, so crew open files on a phone without installing anything.",
         icon: "browser",
@@ -280,6 +293,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Show day is done. The client wants the recordings and photos by Monday.",
+        usual: "Copy everything onto a drive and post it",
         feature: "Delivery by link",
         body: "Share the delivery folder by link. The client downloads it as one ZIP, no account needed.",
         icon: "link",
@@ -287,6 +301,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Friday",
         moment: "The freelancers move on to the next job. The footage has to be kept.",
+        usual: "Keep paying for access and storage nobody is using",
         feature: "Access back, costs down",
         body: "Remove the crew from the folder. Footage nobody opens moves to colder storage on its own.",
         icon: "snowflake",
@@ -364,7 +379,7 @@ export const INDUSTRIES: TeamPage[] = [
     metaTitle: "Cloud Storage for Professional Services Firms | ToteDrive",
     metaDescription:
       "Secure file storage for consulting, accounting and legal firms: a folder per client, sharing you can take back, records kept in the Vault for less.",
-    heading: "Client files kept carefully, shared carefully, and kept for years",
+    heading: "Client files, shared carefully and kept for years",
     intro:
       "Every client trusts you with their documents. ToteDrive keeps each client's files in their own folder, shares them only with the people who should see them, and holds finished engagements for years for less.",
     answer:
@@ -375,6 +390,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Monday",
         moment: "A new client signs. Their documents can't sit next to anyone else's.",
+        usual: "One big shared drive, and careful folder names",
         feature: "A folder per client",
         body: "Create the client's folder, colour it, and share it only with the people on the engagement.",
         icon: "palette",
@@ -382,6 +398,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The client needs to send you their records, and email attachments won't do.",
+        usual: "Accept twenty email attachments",
         feature: "Invite them to their folder",
         body: "Invite the client's contact by email as an editor on their folder. They upload there, and see nothing else.",
         icon: "users",
@@ -389,6 +406,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "A partner asks for every document from last year's engagement, before a meeting at 3.",
+        usual: "Search inboxes and old drives",
         feature: "Search with date and type filters",
         body: "Filter to PDFs, spreadsheets or documents from the last year. Done before lunch.",
         icon: "search",
@@ -396,6 +414,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Thursday",
         moment: "The final report goes to the client's board, who are spread across three companies.",
+        usual: "Email the PDF and lose track of where it goes",
         feature: "A view-only link",
         body: "Send a view-only link. They open and download it without an account, and you can turn it off later.",
         icon: "link",
@@ -403,6 +422,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Friday",
         moment: "The engagement closes. The records have to be kept, but nobody needs access.",
+        usual: "Leave access open, because removing it is a job",
         feature: "Close access, keep the record",
         body: "Remove the client's access and move the folder to the Vault, where rarely opened files cost less.",
         icon: "archive",
@@ -480,7 +500,7 @@ export const INDUSTRIES: TeamPage[] = [
     metaTitle: "Cloud Storage for Schools, Colleges & Training Providers | ToteDrive",
     metaDescription:
       "Share course materials and lecture recordings view-only, keep staff files separate, and keep past terms for less. Pay per GB, nothing to install.",
-    heading: "Course materials out to learners, staff files kept apart, past terms kept for less",
+    heading: "Course materials for learners, staff files kept apart",
     intro:
       "Slides, readings, recordings and the paperwork behind every course. ToteDrive gets materials to learners without letting them change anything, keeps staff files to staff, and holds past terms for less.",
     answer:
@@ -491,6 +511,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Monday",
         moment: "Term starts. Two hundred learners need this week's slides and readings, and nobody should be able to change them.",
+        usual: "Upload to a shared drive and hope nobody edits anything",
         feature: "View-only, by design",
         body: "Share the course folder view-only. Learners can open and download, never edit or delete.",
         icon: "eye",
@@ -498,6 +519,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "Yesterday's lecture recording is 3 GB, and learners want to watch it on the bus.",
+        usual: "Tell them to download it on campus Wi-Fi",
         feature: "Watch in the browser",
         body: "Upload recordings up to 5 GB each. Learners watch them in the browser, on any device.",
         icon: "upload",
@@ -505,6 +527,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "The teaching team is writing next week's assessment. It must stay out of learners' sight.",
+        usual: "Keep it in someone's personal drive",
         feature: "Staff folders stay with staff",
         body: "Share the assessment folder only with the teaching team, as editors.",
         icon: "shield",
@@ -512,6 +535,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Thursday",
         moment: "A visiting tutor needs this term's materials for two weeks only.",
+        usual: "Give them a staff account and remember to close it",
         feature: "Access that ends",
         body: "Invite them to the course folder, and remove them when their two weeks are up.",
         icon: "users",
@@ -519,6 +543,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Friday",
         moment: "Last year's courses still have to be kept, but nobody's opened them in months.",
+        usual: "Keep paying full price for every past term",
         feature: "Past terms cost less",
         body: "Files nobody opens move to colder storage on their own. Keep past courses in the Vault.",
         icon: "snowflake",

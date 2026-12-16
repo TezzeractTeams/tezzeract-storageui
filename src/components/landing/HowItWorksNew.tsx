@@ -276,11 +276,11 @@ export default function HowItWorksNew() {
     // track ends, then everything on it scrolls away together.
     <section
       ref={trackRef}
-      className="relative [--stack-top:18vh] sm:[--stack-top:calc(6vh+108px)] lg:[--stack-top:calc(7vh+98px)]"
+      className="relative [--stack-top:calc(18vh+80px)] sm:[--stack-top:calc(6vh+156px)] lg:[--stack-top:calc(7vh+146px)]"
       style={{ height: `${(1 + PINNED) * 100}vh` }}
     >
       <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-start">
-        <div className="mx-auto max-w-5xl px-6 pt-[3.5vh] sm:pt-[7vh] text-center">
+        <div className="mx-auto max-w-5xl px-6 pt-[calc(3.5vh+80px)] sm:pt-[calc(7vh+48px)] text-center">
           <h2 className="tz-heading text-2xl sm:text-4xl md:text-5xl font-light tracking-tight">
             Up and running in three steps
           </h2>

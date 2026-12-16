@@ -1,10 +1,12 @@
 import Link from "next/link";
 import Navbar from "@/components/landing/Navbar";
+import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
 import Cta from "@/components/landing/Cta";
 import CostCalculator from "@/components/landing/CostCalculator";
 import Faq from "@/components/landing/Faq";
 import FloatingImage from "@/components/landing/FloatingImage";
+import SlideIn from "@/components/landing/SlideIn";
 import RelatedSolutions from "@/components/landing/RelatedSolutions";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractButtonLight } from "@/components/ui/TezzeractButtonLight";
@@ -57,11 +59,8 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJson(solution) }} />
       <Navbar />
 
-      <section className="relative overflow-hidden px-6 pt-12 pb-20 text-center md:pt-16">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#00A9EE_0%,#00378A_55%,transparent_75%)] opacity-20 blur-3xl"
-        />
+      <section className="relative overflow-hidden px-6 pt-32 pb-20 text-center md:pt-36">
+        <HeaderGlow />
         <div className="relative mx-auto max-w-3xl">
           <nav aria-label="Breadcrumb" className="text-xs text-white/45">
             <ol className="flex flex-wrap items-center justify-center gap-2">
@@ -132,7 +131,8 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
         </ul>
       </section>
 
-      <section className="px-6 py-16">
+      {/* overflow-x-clip hides the image cards while they wait off to the side. */}
+      <section className="overflow-x-clip px-6 py-16">
         <SectionHeading>{solution.helpsHeading}</SectionHeading>
         <div className="mx-auto mt-12 max-w-5xl space-y-6 md:space-y-10 xl:max-w-6xl">
           {solution.helps.map((help, i) => (
@@ -145,6 +145,8 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
                   {help.body}
                 </p>
               </div>
+              {/* Each card slides in from the side it sits on: right on even rows, left on odd ones. */}
+              <SlideIn from={i % 2 ? "left" : "right"}>
               <div className="relative h-[240px] overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(135deg,#131313_0%,#00245a_100%)] shadow-2xl shadow-black/60 sm:h-[300px] lg:h-[340px] lg:rounded-[40px]">
                 <FloatingImage
                   src={help.image}
@@ -154,6 +156,7 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
                   className="inset-[10%] z-auto"
                 />
               </div>
+              </SlideIn>
             </div>
           ))}
         </div>
@@ -193,10 +196,13 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
         intro={solution.faqIntro}
       />
 
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
+      <section className="overflow-x-clip px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading>Related solutions</SectionHeading>
         {/* Keyed so the first panel is the open one again on each page. */}
-        <RelatedSolutions key={solution.slug} items={related} />
+        <RelatedSolutions
+          key={solution.slug}
+          items={related.map((s) => ({ slug: s.slug, name: s.name, summary: s.summary, href: pagePath(s), image: s.image }))}
+        />
       </section>
 
       <Cta />

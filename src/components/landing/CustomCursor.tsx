@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Custom "magnetic circle" cursor in brand colours, after the idea in Codrops' Custom Cursors
-// demo 3: a small dot sits on the pointer and a thin ring trails it. Over a small link or button
-// the ring snaps to it, grows around it and its edge starts to wobble. Only used with a real
+// Custom "magnetic circle" cursor in brand colours, after Codrops' Custom Cursors demo 4
+// (tympanus.net/Tutorials/CustomCursors/index4.html): a small dot sits on the pointer and a thin
+// ring trails it. Over a small link or button the ring snaps to its centre, grows to a fixed
+// 75px circle and its edge starts to wobble. Only used with a real
 // mouse and when motion is allowed; otherwise the normal cursor stays.
 
 const INTERACTIVE = "a[href], button, [role='button'], label, summary";
@@ -12,6 +13,7 @@ const INTERACTIVE = "a[href], button, [role='button'], label, summary";
 const NATIVE = "input:not([type='range']):not([type='radio']), textarea, select";
 
 const REST_RADIUS = 15;
+const SNAP_RADIUS = 37.5; // the demo's stuck size: one 75px circle, whatever the target's size
 const WIDE_RADIUS = 24; // over big targets (FAQ rows, cards), where snapping would look odd
 const SNAP_MAX = { width: 220, height: 80 };
 const POINTS = 8;
@@ -113,7 +115,7 @@ export default function CustomCursor() {
           snapped = true;
           goalX = rect.left + rect.width / 2;
           goalY = rect.top + rect.height / 2;
-          goalRadius = Math.min(HALF - 12, Math.max(rect.width, rect.height) / 2 + 10);
+          goalRadius = SNAP_RADIUS;
         } else {
           goalRadius = WIDE_RADIUS;
         }

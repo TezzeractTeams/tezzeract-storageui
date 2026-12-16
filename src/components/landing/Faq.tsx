@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
+import { CornerArrow } from "@/components/ui/CornerArrow";
 import { motion, useReducedMotion } from "motion/react";
 import { TezzeractText } from "@/components/ui/TezzeractText";
 
@@ -148,9 +149,9 @@ export default function Faq({
           </p>
           <Link
             href="/contact"
-            className="shrink-0 text-sm font-medium text-white transition-colors hover:text-[#B6E6FA] sm:text-base"
+            className="group inline-flex shrink-0 items-center gap-2.5 text-sm font-thin text-white transition-colors hover:text-[#B6E6FA] sm:text-base"
           >
-            Write to our team →
+            Write to our team <CornerArrow />
           </Link>
         </div>
       </div>

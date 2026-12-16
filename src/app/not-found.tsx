@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CornerArrow } from "@/components/ui/CornerArrow";
 import Navbar from "@/components/landing/Navbar";
+import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
 import EmptyFolder from "@/components/landing/EmptyFolder";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
@@ -25,11 +27,8 @@ export default function NotFound() {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <section className="relative overflow-hidden px-6 pt-14 pb-20 text-center md:pt-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#00A9EE_0%,#00378A_55%,transparent_75%)] opacity-20 blur-3xl"
-        />
+      <section className="relative overflow-hidden px-6 pt-28 pb-20 text-center md:pt-32">
+        <HeaderGlow />
         <div className="relative mx-auto max-w-2xl">
           <EmptyFolder />
 
@@ -59,12 +58,12 @@ export default function NotFound() {
             <li key={s.href}>
               <Link
                 href={s.href}
-                className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-[#00A9EE]/60 hover:bg-white/[0.06]"
+                className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-[#00A9EE]/60 hover:bg-white/[0.06]"
               >
                 <span className="text-base font-light text-white">{s.label}</span>
                 <span className="mt-1 text-sm font-light text-white/55">{s.desc}</span>
-                <span aria-hidden className="mt-auto pt-3 text-sm font-medium text-[#B6E6FA]">
-                  Go →
+                <span aria-hidden className="mt-auto flex w-fit items-center gap-2.5 pt-3 text-sm font-thin text-[#B6E6FA]">
+                  Go <CornerArrow />
                 </span>
               </Link>
             </li>

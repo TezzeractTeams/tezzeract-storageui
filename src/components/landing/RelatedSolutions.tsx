@@ -3,17 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import FloatingImage from "@/components/landing/FloatingImage";
-import { pagePath, type Solution } from "@/lib/solutions";
+import SlideIn from "@/components/landing/SlideIn";
+import { CornerArrow } from "@/components/ui/CornerArrow";
+
+export type RelatedItem = { slug: string; name: string; summary: string; href: string; image: string };
 
 // Expanding panels: the hovered (or keyboard-focused) panel opens wider and shows its text and
 // button; the others narrow to their name and image. Stacked and fully open on phones.
 
-export default function RelatedSolutions({ items }: { items: Solution[] }) {
+export default function RelatedSolutions({ items }: { items: RelatedItem[] }) {
   const [active, setActive] = useState(0);
 
   return (
     <ul className="mx-auto mt-10 flex max-w-5xl flex-col gap-4 md:flex-row xl:max-w-6xl">
-      {items.map((item, i) => {
+      {items.slice(0, 2).map((item, i) => {
         const open = active === i;
         return (
           <li
@@ -22,11 +25,13 @@ export default function RelatedSolutions({ items }: { items: Solution[] }) {
               open ? "md:grow-[2.4]" : "md:grow"
             }`}
           >
+            {/* The first panel glides in from the left, the second from the right. */}
+            <SlideIn from={i === 0 ? "left" : "right"}>
             <Link
-              href={pagePath(item)}
+              href={item.href}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className={`relative block h-[320px] overflow-hidden rounded-[28px] border bg-[linear-gradient(135deg,#131313_0%,#00245a_100%)] text-left shadow-2xl shadow-black/60 transition-colors duration-500 sm:rounded-[36px] md:h-[360px] lg:rounded-[40px] ${
+              className={`group relative block h-[320px] overflow-hidden rounded-[28px] border bg-[linear-gradient(135deg,#131313_0%,#00245a_100%)] text-left shadow-2xl shadow-black/60 transition-colors duration-500 sm:rounded-[36px] md:h-[360px] lg:rounded-[40px] ${
                 open ? "border-[#00A9EE]/50" : "border-white/10"
               }`}
             >
@@ -36,7 +41,7 @@ export default function RelatedSolutions({ items }: { items: Solution[] }) {
                 }`}
               >
                 <FloatingImage
-                  src={item.helps[0].image}
+                  src={item.image}
                   alt=""
                   index={i}
                   sizes="(min-width: 768px) 300px, 60vw"
@@ -55,11 +60,12 @@ export default function RelatedSolutions({ items }: { items: Solution[] }) {
                 >
                   {item.summary}
                 </span>
-                <span aria-hidden className="mt-4 block text-sm font-medium text-[#B6E6FA]">
-                  Learn more →
+                <span aria-hidden className="mt-4 flex w-fit items-center gap-2.5 text-sm font-thin text-[#B6E6FA]">
+                  Learn more <CornerArrow />
                 </span>
               </span>
             </Link>
+            </SlideIn>
           </li>
         );
       })}

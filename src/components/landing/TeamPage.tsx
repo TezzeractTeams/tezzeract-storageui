@@ -1,10 +1,15 @@
 import Link from "next/link";
+import { CornerArrow } from "@/components/ui/CornerArrow";
+import FloatingImage from "@/components/landing/FloatingImage";
+import RelatedSolutions from "@/components/landing/RelatedSolutions";
 import Navbar from "@/components/landing/Navbar";
+import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
 import Cta from "@/components/landing/Cta";
 import CostCalculator from "@/components/landing/CostCalculator";
 import Faq from "@/components/landing/Faq";
 import TeamWeek from "@/components/landing/TeamWeek";
+import InShort from "@/components/landing/InShort";
 import { TEAM_ICONS } from "@/components/landing/teamIcons";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractButtonLight } from "@/components/ui/TezzeractButtonLight";
@@ -86,6 +91,26 @@ function structuredData(team: Team) {
   ]);
 }
 
+const ART = [
+  "/images/how-it-works/upload.webp",
+  "/images/how-it-works/signup.webp",
+  "/images/how-it-works/pay.webp",
+  "/images/security/shield.webp",
+  "/images/contact/chat.webp",
+  "/images/contact/at.webp",
+];
+/** A stable picture per page, so the same team always shows the same art. */
+/** Pages that have their own render, as "<folder>/<slug>" for public/images/<folder>/<slug>.webp. Add
+ *  an entry when a render is saved; every other page keeps a stand-in until then. */
+const OWN_RENDER = new Set<string>(["industries/education"]);
+const ownRender = (page: Team) => {
+  const key = `${isIndustry(page) ? "industries" : "teams"}/${page.slug}`;
+  return OWN_RENDER.has(key) ? `/images/${key}.webp` : undefined;
+};
+
+const artFor = (slug: string, offset = 0) =>
+  ART[([...slug].reduce((n, c) => n + c.charCodeAt(0), 0) + offset) % ART.length]!;
+
 export default function TeamPage({ team }: { team: Team }) {
   const group = groupOf(team);
   const siblings = isIndustry(team) ? INDUSTRIES : TEAMS;
@@ -98,11 +123,8 @@ export default function TeamPage({ team }: { team: Team }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(team) }} />
       <Navbar />
 
-      <section className="relative overflow-hidden px-6 pt-12 pb-16 text-center md:pt-16">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#00A9EE_0%,#00378A_55%,transparent_75%)] opacity-20 blur-3xl"
-        />
+      <section className="relative overflow-hidden px-6 pt-32 pb-20 text-center md:pt-36">
+        <HeaderGlow />
         <div className="relative mx-auto max-w-3xl">
           <nav aria-label="Breadcrumb" className="text-xs text-white/45">
             <ol className="flex flex-wrap items-center justify-center gap-2">
@@ -130,10 +152,7 @@ export default function TeamPage({ team }: { team: Team }) {
             </ol>
           </nav>
 
-          <p className="mt-8 inline-flex rounded-full border border-[#00A9EE]/30 bg-[#00A9EE]/10 px-3 py-1 text-xs font-medium text-[#B6E6FA]">
-            For {team.audience}
-          </p>
-          <h1 className="tz-heading mt-5 text-balance text-4xl font-light leading-[1.12] tracking-tight sm:text-5xl md:text-6xl">
+          <h1 className="tz-heading mt-8 text-balance text-4xl font-light leading-[1.12] tracking-tight sm:text-5xl md:text-6xl">
             {team.heading}
           </h1>
           <TezzeractText
@@ -152,22 +171,24 @@ export default function TeamPage({ team }: { team: Team }) {
           </div>
         </div>
 
-        {/* The short answer: what a search engine or assistant would quote for "storage for <team>". */}
-        <div className="relative mx-auto mt-14 max-w-3xl rounded-[28px] border border-white/10 bg-[linear-gradient(135deg,#131313_0%,#00245a_100%)] p-6 text-left shadow-2xl shadow-black/60 sm:p-8">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#00A9EE]">In short</p>
-          <p className="mt-3 text-base font-light leading-relaxed text-white/85 sm:text-lg">{team.answer}</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {team.facts.map((fact) => (
-              <li
-                key={fact}
-                className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-light text-white/80"
-              >
-                {fact}
-              </li>
-            ))}
-          </ul>
+        {/* Centred stage, as on the solution pages: one large floating visual. */}
+        <div className="relative mx-auto mt-12 h-[260px] max-w-3xl sm:h-[360px] md:h-[420px]">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[12%] bottom-[8%] top-[18%] rounded-full bg-[radial-gradient(ellipse,#1A5AFF_0%,#00378A_45%,transparent_72%)] opacity-40 blur-3xl"
+          />
+          <FloatingImage
+            src={ownRender(team) ?? artFor(team.slug, 3)}
+            alt=""
+            priority
+            sizes="(min-width: 768px) 420px, 80vw"
+            className="inset-0 z-auto"
+          />
         </div>
       </section>
+
+      {/* The short answer: what a search engine or assistant would quote for "storage for <team>". */}
+      <InShort answer={team.answer} facts={team.facts} />
 
       <section className="px-6 py-16">
         <SectionHeading sub="Five moments from a real week, and what ToteDrive does about each one.">
@@ -194,9 +215,9 @@ export default function TeamPage({ team }: { team: Team }) {
                 {link && (
                   <Link
                     href={link.href}
-                    className="mt-auto pt-4 text-sm font-medium text-[#B6E6FA] transition-colors hover:text-white"
+                    className="group mt-auto flex w-fit items-center gap-2.5 pt-4 text-sm font-thin text-[#B6E6FA] transition-colors hover:text-white"
                   >
-                    {link.label} →
+                    {link.label} <CornerArrow />
                   </Link>
                 )}
               </li>
@@ -215,24 +236,12 @@ export default function TeamPage({ team }: { team: Team }) {
 
       <Faq items={team.faqs} intro={team.faqIntro} />
 
-      <section className="px-6 py-16">
+      <section className="overflow-x-clip px-6 py-16">
         <SectionHeading>{isIndustry(team) ? "Other industries on ToteDrive" : "Other teams on ToteDrive"}</SectionHeading>
-        <ul className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3 xl:max-w-6xl">
-          {related.map((t) => (
-            <li key={t.slug}>
-              <Link
-                href={pathOf(t)}
-                className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-left transition-colors duration-300 hover:border-[#00A9EE]/60 hover:bg-white/[0.06]"
-              >
-                <span className="text-lg font-light text-white">{t.name}</span>
-                <span className="mt-2 text-sm font-light leading-relaxed text-white/60">{t.summary}</span>
-                <span aria-hidden className="mt-auto pt-4 text-sm font-medium text-[#B6E6FA]">
-                  Learn more →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <RelatedSolutions
+          key={team.slug}
+          items={related.slice(0, 2).map((t, i) => ({ slug: t.slug, name: t.name, summary: t.summary, href: pathOf(t), image: ownRender(t) ?? artFor(team.slug, i) }))}
+        />
       </section>
 
       <Cta />

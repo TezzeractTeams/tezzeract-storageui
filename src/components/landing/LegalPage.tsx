@@ -1,6 +1,8 @@
 import { Fragment } from "react";
 import Link from "next/link";
+import { CornerArrow } from "@/components/ui/CornerArrow";
 import Navbar from "@/components/landing/Navbar";
+import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
 import { TezzeractText } from "@/components/ui/TezzeractText";
 import { LEGAL_DOCS, LEGAL_DRAFT, type LegalDoc } from "@/lib/legal";
@@ -32,11 +34,8 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <section className="relative overflow-hidden px-6 pt-16 pb-10 text-center md:pt-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[320px] w-[560px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#00A9EE_0%,#00378A_55%,transparent_75%)] opacity-15 blur-3xl"
-        />
+      <section className="relative overflow-hidden px-6 pt-32 pb-10 text-center md:pt-36">
+        <HeaderGlow />
         <div className="relative mx-auto max-w-3xl">
           <h1 className="tz-heading text-4xl font-light leading-[1.12] tracking-tight sm:text-5xl md:text-6xl">
             {doc.title}
@@ -79,9 +78,9 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
           </ol>
           <Link
             href={`/${other.slug}`}
-            className="mt-6 inline-block text-sm font-medium text-[#B6E6FA] transition-colors hover:text-white"
+            className="group mt-6 inline-flex items-center gap-2.5 text-sm font-thin text-[#B6E6FA] transition-colors hover:text-white"
           >
-            {other.title} →
+            {other.title} <CornerArrow />
           </Link>
         </nav>
 

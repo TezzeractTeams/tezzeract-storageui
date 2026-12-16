@@ -63,7 +63,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
         <ComparisonLinks exclude={competitor.key} />
       </section>
 
-      <Differences />
+      <Differences items={competitor.differences} />
 
       <Cta calculatorHref="/#calculator" />
       <Footer />

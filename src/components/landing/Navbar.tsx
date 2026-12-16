@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractText } from "@/components/ui/TezzeractText";
-import ThemeToggle from "@/components/landing/ThemeToggle";
 import { NAV_LINKS, NAV_MENUS, type NavGroup, type NavMenu } from "@/lib/navigation";
 
 const LINK = "opacity-80 transition-opacity hover:opacity-100";
@@ -99,7 +98,7 @@ function DesktopMenu({
       {/* Always in the page (only hidden), so search engines can follow the links. */}
       <div
         id={panelId}
-        className={`absolute inset-x-0 top-full border-y border-white/10 bg-[#111111]/95 shadow-2xl shadow-black/60 backdrop-blur-xl transition-all duration-200 ${
+        className={`absolute inset-x-0 top-full mt-2 rounded-[15px] border border-white/10 bg-[rgba(17,17,17,0.95)] shadow-[0_16px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-[10px] transition-all duration-200 before:absolute before:inset-x-0 before:-top-2 before:h-2 before:content-[''] ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
@@ -196,7 +195,7 @@ export default function Navbar() {
         borderColor: `rgba(255, 255, 255, ${lerp(0, 0.1)})`,
         boxShadow: `0 16px 48px rgba(0, 0, 0, ${lerp(0, 0.5)}), 0 1px 0 rgba(255, 255, 255, ${lerp(0, 0.08)}) inset`,
       }}
-      className="fixed left-1/2 z-50 flex gap-6 -translate-x-1/2 items-center justify-between border border-solid [--pw0:94%] [--pw:94%] lg:[--pw0:80%] lg:[--pw:56%]"
+      className="fixed left-1/2 z-50 flex gap-6 -translate-x-1/2 items-center justify-between border border-solid [--pw0:94%] [--pw:94%] lg:[--pw0:max(80%,770px)] lg:[--pw:max(56%,770px)]"
     >
       <Link href="/">
         <TezzeractText as="span" className="cursor-pointer font-semibold">
@@ -216,7 +215,6 @@ export default function Navbar() {
         {NAV_LINKS.after.map((link) => (
           <TopLink key={link.href} {...link} />
         ))}
-        <ThemeToggle />
         <a href="#get-started">
           <TezzeractButton className="h-9 max-h-9 px-4 py-2 text-[13px] before:rounded-[inherit]" style={{ borderRadius: lerp(12, 15) }}>Join the waitlist</TezzeractButton>
         </a>
@@ -236,7 +234,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100svh-72px)] overflow-y-auto border-y border-white/10 bg-[#111111] px-6 py-3 shadow-2xl shadow-black/60 md:hidden"
+          className="absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-96px)] overflow-y-auto rounded-[15px] border border-white/10 bg-[rgba(17,17,17,0.95)] shadow-[0_16px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-[10px] px-5 py-3 md:hidden"
         >
           <ul>
             {[NAV_LINKS.before, [product], NAV_LINKS.between, [solutions], NAV_LINKS.after].map((part, i) => (

@@ -42,7 +42,7 @@ export interface TeamPage {
   /** Three short facts shown under the answer. */
   facts: string[];
   weekHeading: string;
-  week: { day: string; moment: string; feature: string; body: string; icon: TeamIcon }[];
+  week: { day: string; moment: string; usual: string; feature: string; body: string; icon: TeamIcon }[];
   featuresHeading: string;
   features: { icon: TeamIcon; title: string; body: string; link?: { label: string; href: string } }[];
   example: { gb: number; tier: TierId; scenario: string };
@@ -64,7 +64,7 @@ export const TEAMS: TeamPage[] = [
     metaTitle: "Cloud Storage for Marketing Teams | ToteDrive",
     metaDescription:
       "One home for campaign assets, brand files and agency deliveries. Share with agencies by link or email, choose who can edit, and pay only for the space you use.",
-    heading: "Cloud storage for marketing teams that never stop launching",
+    heading: "Storage for marketing teams that never stop launching",
     intro:
       "Campaign assets, brand files, agency deliveries and last year's launches, all in one place the whole team can find. Share with partners in a click, and pay only for the space it all takes.",
     answer:
@@ -75,6 +75,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Monday",
         moment: "The agency's final assets arrive: three folders, forty files, and a launch on Thursday.",
+        usual: "Forward the agency's transfer links and hope nobody misses one",
         feature: "Whole folders in one go",
         body: "Drag the agency's folders straight in. They keep their structure, with files up to 5 GB each.",
         icon: "upload",
@@ -82,6 +83,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "Sales asks for \"the latest logo\". For the third time this month.",
+        usual: "Dig it out of your downloads and email it again",
         feature: "One brand folder, view-only",
         body: "Share the brand folder once as view-only. Everyone downloads the same files, so last year's logo stays retired.",
         icon: "eye",
@@ -89,6 +91,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "The freelance copywriter needs to work in the campaign folder, and nowhere else.",
+        usual: "Give them the whole shared drive and trust them",
         feature: "Editor access to one folder",
         body: "Invite them as an editor on that folder only. The rest of the drive stays out of sight.",
         icon: "users",
@@ -96,6 +99,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Launch day. The press kit has to reach twenty journalists before noon.",
+        usual: "Attach what fits, and send the rest in a second email",
         feature: "One link, one ZIP",
         body: "Send one link. Journalists open it without an account and download the whole kit as a ZIP.",
         icon: "link",
@@ -103,6 +107,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "The campaign is live, and the freelancer's contract ended yesterday.",
+        usual: "Remember to remove them, sometime next month",
         feature: "Take access back",
         body: "Remove them from the folder in a click. The files stay exactly where they are, and still yours.",
         icon: "shield",
@@ -190,6 +195,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Monday",
         moment: "Kick-off. Six hundred photos from the shoot need to be where the whole team can reach them.",
+        usual: "Copy it onto a hard drive and pass it round the studio",
         feature: "Drop in the whole shoot",
         body: "Drag the folder in and its structure comes with it. Anyone can check a shot in the preview without downloading it.",
         icon: "upload",
@@ -197,6 +203,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The brand manager wants to see the concepts, but shouldn't be anywhere near the working files.",
+        usual: "Add them to the shared drive and hope nothing moves",
         feature: "View-only for reviewers",
         body: "Share the concepts folder as view-only. They can see and download everything, and change nothing.",
         icon: "eye",
@@ -204,6 +211,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "Someone needs the hero image from the spring project. Nobody remembers what it was called.",
+        usual: "Scroll through folders called \"final\" until something looks right",
         feature: "Search with filters",
         body: "Search by name, filter to images, narrow it to the last year. Found.",
         icon: "search",
@@ -211,6 +219,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Final files go to the printer, the web team and the social team, each in a different format.",
+        usual: "Export three versions and send three emails",
         feature: "One link, every format",
         body: "Send one link. Each team picks the files they need, or downloads the whole folder as a ZIP.",
         icon: "link",
@@ -218,6 +227,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "The project's closed. Nobody will open it for months, but it can't be deleted either.",
+        usual: "Keep paying full price for it, just in case",
         feature: "It gets cheaper by itself",
         body: "Files you stop opening move to colder storage at a lower rate. The Vault holds what you keep for the long run.",
         icon: "snowflake",
@@ -293,7 +303,7 @@ export const TEAMS: TeamPage[] = [
     metaTitle: "Cloud Storage for Video & Production Teams | ToteDrive",
     metaDescription:
       "Store footage, rushes and deliverables, hand them to clients by link, and let wrapped projects get cheaper. Files up to 5 GB, folder downloads up to 20 GB.",
-    heading: "Storage that keeps up with the shoot, then shrinks after wrap",
+    heading: "Storage that keeps up with the shoot, then shrinks",
     intro:
       "Footage piles up fast and has to be kept for years. Keep rushes, edits and deliverables together, send them by link, and stop paying top price for projects you've already delivered.",
     answer:
@@ -304,6 +314,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Monday",
         moment: "Shoot day two. The cards are full and the editor is in another city.",
+        usual: "Courier the drives overnight",
         feature: "Upload the day's folders",
         body: "Drag the card folders in, structure and all. The editor can start as soon as they've uploaded.",
         icon: "upload",
@@ -311,6 +322,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The editor needs to work with the rushes. The producer only needs to watch them.",
+        usual: "Give everyone the same access and hope nothing gets moved",
         feature: "Editor for one, viewer for the other",
         body: "Give each person the role they need on the project folder. Nobody overwrites anybody.",
         icon: "roles",
@@ -318,6 +330,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "The client wants to see the first cut today, and they don't want another login.",
+        usual: "Ask them to make an account on yet another platform",
         feature: "A link with no sign-up",
         body: "Share the cut as view-only. The client opens the link and downloads it, no account needed.",
         icon: "link",
@@ -325,6 +338,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Delivery: masters, subtitles and stills, all in one go.",
+        usual: "Send masters, subtitles and stills as separate transfers",
         feature: "One link, one ZIP",
         body: "Send the delivery folder. The client downloads all of it as a ZIP of up to 20 GB.",
         icon: "zip",
@@ -332,6 +346,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "It's a wrap. The footage has to be kept, but nobody will open it again for a while.",
+        usual: "Leave it on the big plan, or on a drive on a shelf",
         feature: "Wrapped projects cost less",
         body: "Footage nobody opens moves to colder storage by itself, at a lower rate. Keep the masters in the Vault.",
         icon: "snowflake",
@@ -406,7 +421,7 @@ export const TEAMS: TeamPage[] = [
     metaTitle: "Cloud Storage for Operations Teams | ToteDrive",
     metaDescription:
       "Keep contracts, procedures and supplier records organised, share them with the right people, and store years of records for less. Pay per GB.",
-    heading: "One organised home for the documents that keep the business running",
+    heading: "One home for the documents that run the business",
     intro:
       "Procedures, contracts, supplier paperwork and the records you have to keep. ToteDrive keeps them organised, shared with the right people, and cheaper to hold the older they get.",
     answer:
@@ -417,6 +432,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Monday",
         moment: "A supplier sends new contracts. The old ones have to be kept, but out of the way.",
+        usual: "Keep the old ones next to the new ones and hope nobody mixes them up",
         feature: "A Vault for the old ones",
         body: "Move the old contracts into the Vault, where files you keep but rarely open cost less.",
         icon: "archive",
@@ -424,6 +440,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "Two sites are following two different versions of the same procedure.",
+        usual: "Email the new version and ask everyone to delete the old one",
         feature: "One copy, view-only",
         body: "Share the procedures folder as view-only. Everybody reads the same copy, and only your team can change it.",
         icon: "eye",
@@ -431,6 +448,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "Finance needs last year's supplier invoices by the end of the day.",
+        usual: "Scroll through a year of email attachments",
         feature: "Search with date and type filters",
         body: "Filter to PDFs from the last year and they're on one screen.",
         icon: "search",
@@ -438,6 +456,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "A new coordinator starts and needs the right folders on day one.",
+        usual: "Forward them a dozen files over their first week",
         feature: "Share what they need",
         body: "Invite them by email to the folders they need. Everything appears under Shared with me.",
         icon: "users",
@@ -445,6 +464,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "A folder of signed agreements has disappeared. Someone deleted it by mistake.",
+        usual: "Ask around, then rebuild it from people's inboxes",
         feature: "Restore from the trash",
         body: "Deleted folders go to the trash first. Restore it in a click, with everything inside.",
         icon: "trash",
@@ -520,7 +540,7 @@ export const TEAMS: TeamPage[] = [
     metaTitle: "Cloud Storage for Sales Teams | ToteDrive",
     metaDescription:
       "Keep decks, proposals and case studies in one place, send them to prospects by link, and turn the link off when a deal closes. Pay per GB.",
-    heading: "Send the right deck every time, and stay in control after you hit send",
+    heading: "Send the right deck, then stay in control of it",
     intro:
       "Proposals, decks and case studies, kept where every rep can find the latest version. Share with prospects by link, and take access back once the deal is done.",
     answer:
@@ -531,6 +551,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Monday",
         moment: "Pipeline review. Three reps are pitching from three different versions of the deck.",
+        usual: "Email the deck again, with FINAL in the name",
         feature: "One library, view-only",
         body: "Marketing keeps the deck library in one folder and shares it view-only. Reps always pull the current one.",
         icon: "eye",
@@ -538,6 +559,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "A prospect asks for case studies from their industry. Before their 2 pm call.",
+        usual: "Message marketing and wait",
         feature: "Search with filters",
         body: "Search the library and filter to PDFs or presentations. Send them before lunch.",
         icon: "search",
@@ -545,6 +567,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "The proposal goes out: a contract, a deck and a security questionnaire.",
+        usual: "Attach three files and hope nothing bounces",
         feature: "One link for the whole pack",
         body: "Put the pack in a folder and send one link. They can download it all as a ZIP.",
         icon: "zip",
@@ -552,6 +575,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "The prospect's legal team wants to review the contract. Nobody wants to set up another login.",
+        usual: "Set them up with an account on your system",
         feature: "No account needed",
         body: "Anyone with the link can open and download what you shared.",
         icon: "link",
@@ -559,6 +583,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "The deal is lost. The prospect still has your pricing.",
+        usual: "Ask them nicely to delete it",
         feature: "Turn the link off",
         body: "Turn the link off and anyone who opens it sees that it's no longer available.",
         icon: "shield",
@@ -645,6 +670,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Monday",
         moment: "Research week. Ten interview recordings need a home everyone can watch.",
+        usual: "Drop them in someone's personal drive",
         feature: "Upload and preview video",
         body: "Upload the recordings and anyone you share them with can watch in the browser.",
         icon: "eye",
@@ -652,6 +678,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The designer exports the final screens. Engineering should use them, not change them.",
+        usual: "Share the design files and hope nobody edits them",
         feature: "Editor for design, viewer for engineering",
         body: "Give the designer edit access to the folder and share it view-only with engineering.",
         icon: "roles",
@@ -659,6 +686,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "Sales needs the demo video for a customer call in an hour.",
+        usual: "Hunt for the latest cut and try a 2 GB attachment",
         feature: "A link anyone can open",
         body: "Send a view-only link. The customer doesn't need an account to watch or download it.",
         icon: "link",
@@ -666,6 +694,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Release day. The build and its notes need to reach a partner.",
+        usual: "Split the build into parts to get under the size limit",
         feature: "Big files, one ZIP",
         body: "Files up to 5 GB each. Share the release folder and the partner downloads it as a ZIP.",
         icon: "zip",
@@ -673,6 +702,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "Last quarter's research is finished, but nobody is willing to delete it.",
+        usual: "Keep it on the same plan as this week's work",
         feature: "Old research costs less",
         body: "Files nobody opens move to colder storage by themselves, at a lower rate.",
         icon: "snowflake",
@@ -759,6 +789,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Monday",
         moment: "Two new starters, one contractor. The contractor must never upload or change anything.",
+        usual: "Give everyone the same access and fix it later",
         feature: "Roles from one Members page",
         body: "Set each person's company-wide role in Settings. A view-only account can open files but never change them.",
         icon: "roles",
@@ -766,6 +797,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The third password reset ticket of the morning.",
+        usual: "Reset it, again, and wait for the next one",
         feature: "Single sign-on",
         body: "People sign in once with Tezzeract SSO. One less password to reset.",
         icon: "key",
@@ -773,6 +805,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "Someone has left. Their project folders mustn't leave with them.",
+        usual: "Chase their files before the account is switched off",
         feature: "Nothing gets locked away",
         body: "Super admins can reach every folder, and owners remove access in a click. The files stay put.",
         icon: "shield",
@@ -780,6 +813,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Finance asks why the storage bill went up, and what it'll be next quarter.",
+        usual: "Make a guess, and add a buffer",
         feature: "A bill that follows usage",
         body: "You pay per GB stored, and files nobody opens move to cheaper storage by themselves. Forecast it with the calculator.",
         icon: "snowflake",
@@ -787,6 +821,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "\"I deleted the shared project folder.\" Ticket priority: urgent.",
+        usual: "Restore last night's backup, if there is one",
         feature: "Restore from the trash",
         body: "Deleted folders go to the trash first. Restore it, contents and all, and close the ticket.",
         icon: "trash",
@@ -861,7 +896,7 @@ export const TEAMS: TeamPage[] = [
     metaTitle: "Cloud Storage for HR Teams | ToteDrive",
     metaDescription:
       "Share handbooks and onboarding packs, keep personnel files limited to the right people, and keep records for years for less. Encrypted in transit and at rest.",
-    heading: "People files, shared carefully and kept for as long as you need",
+    heading: "People files, shared carefully and kept for years",
     intro:
       "Handbooks everyone should read, personnel files only a few should see, and records you must keep for years. ToteDrive handles all three, without the worry.",
     answer:
@@ -872,6 +907,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Monday",
         moment: "A new hire starts and needs the handbook, the policies and their onboarding pack.",
+        usual: "Email a stack of PDFs and hope they find the right one",
         feature: "Share it, view-only",
         body: "Invite them by email. Everything appears under Shared with me, ready on their first morning.",
         icon: "users",
@@ -879,6 +915,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The leave policy changed. People must read the new one, not a copy saved months ago.",
+        usual: "Email the new policy and hope nobody keeps the old one",
         feature: "One copy for everyone",
         body: "Keep policies in one view-only folder. Update it once and everyone sees the new version.",
         icon: "eye",
@@ -886,6 +923,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "A manager needs one employee's file for a review, and nothing else.",
+        usual: "Give the manager access to the whole HR drive",
         feature: "Share one folder, then take it back",
         body: "Share just that folder, view-only. Remove their access when the review is done.",
         icon: "shield",
@@ -893,6 +931,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "The training videos for next month's intake need to be ready.",
+        usual: "Split the videos up so they'll send",
         feature: "Video previews",
         body: "Upload training videos up to 5 GB each. New starters watch them in the browser.",
         icon: "upload",
@@ -900,6 +939,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "Records for people who left years ago still have to be kept.",
+        usual: "Keep them on the same plan as everything else",
         feature: "A Vault for records",
         body: "Keep them in the Vault, where files you rarely open cost less.",
         icon: "archive",

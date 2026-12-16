@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/landing/Navbar";
+import HeaderGlow from "@/components/landing/HeaderGlow";
 import FloatingImage from "@/components/landing/FloatingImage";
 import Footer from "@/components/landing/Footer";
 import Testimonials from "@/components/landing/Testimonials";
@@ -49,11 +50,8 @@ export default function CompanyPage() {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <section className="relative overflow-x-clip px-6 pt-20 pb-10 text-center md:pt-28">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#00A9EE_0%,#00378A_55%,transparent_75%)] opacity-20 blur-3xl"
-        />
+      <section className="relative overflow-x-clip px-6 pt-32 pb-10 text-center md:pt-36">
+        <HeaderGlow />
 
         {/* Decorative renders beside the headline, as on the contact page; hidden on small screens. */}
         <FloatingImage
@@ -118,12 +116,14 @@ export default function CompanyPage() {
           screens, which cannot hover, the line is always shown under the name. */}
       <section className="px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading intro="The faces behind every folder, invoice and reply.">Meet the team</SectionHeading>
-        <ul aria-label="Our team" className={`${WIDE} mt-10 flex flex-wrap justify-center gap-3 sm:gap-4`}>
+        {/* Three to a row from tablet up; a little narrower than the page so the portraits stay a sensible height. */}
+        <ul aria-label="Our team" className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-3 sm:gap-4">
+
           {TEAM.map((person, i) => (
             <li
               key={`${person.name}-${i}`}
               tabIndex={0}
-              className="group relative aspect-[2/3] w-[calc((100%-0.75rem)/2)] overflow-hidden sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] rounded-[24px] border border-transparent outline-none transition-[border-color] duration-500 hover:border-[#00A9EE]/50 focus-visible:border-[#00A9EE] focus-visible:ring-2 focus-visible:ring-[#00A9EE] motion-reduce:transition-none sm:rounded-[28px]"
+              className="group relative aspect-[2/3] w-[calc((100%-0.75rem)/2)] overflow-hidden sm:w-[calc((100%-2rem)/3)] rounded-[24px] border border-transparent outline-none transition-[border-color] duration-500 hover:border-[#00A9EE]/50 focus-visible:border-[#00A9EE] focus-visible:ring-2 focus-visible:ring-[#00A9EE] motion-reduce:transition-none sm:rounded-[28px]"
             >
               {/* Spotlight behind the person; shows through photos with the background removed. */}
               <span
