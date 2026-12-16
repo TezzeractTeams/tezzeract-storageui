@@ -1,12 +1,12 @@
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { FolderOpen } from "lucide-react";
-import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import BackToTop from "@/components/landing/BackToTop";
 import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 import { PRODUCT_PAGES } from "@/lib/product";
 
 // Layout after bloop.wtf's footer, in dark: a big two-line headline with an icon tile set into it,
-// link columns beside a short intro and button, a slim legal row, then the giant ToteDrive wordmark.
+// three link columns spread across the width, a slim legal row, then the giant ToteDrive wordmark.
 
 const COLUMNS = [
   {
@@ -57,14 +57,18 @@ export default function Footer() {
           </span>
         </h2>
 
-        {/* Link columns and intro */}
-        <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:mt-24 lg:grid-cols-[1fr_1.15fr_1fr_1.6fr] lg:gap-x-10">
-          {COLUMNS.map((col) => (
+        {/* Link columns: spread across the full width, lined up with the legal row below (left, centre, right). */}
+        <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:mt-24">
+          {COLUMNS.map((col, i) => (
             <nav
               key={col.heading}
               aria-label={col.heading}
               // On phones the long Solutions list spans two rows, so Company tucks in under Product.
-              className={col.heading === "Solutions" ? "row-span-2 sm:row-span-1" : undefined}
+              className={cn(
+                col.heading === "Solutions" && "row-span-2 sm:row-span-1",
+                i === 1 && "sm:justify-self-center",
+                i === 2 && "sm:justify-self-end",
+              )}
             >
               <h3 className="text-[15px] text-white/40">{col.heading}</h3>
               <ul className="mt-4 space-y-2.5">
@@ -79,15 +83,6 @@ export default function Footer() {
             </nav>
           ))}
 
-          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <p className="max-w-sm text-xl leading-snug font-light tracking-tight text-white/85 md:text-[22px]">
-              ToteDrive is pay-as-you-go file storage from Tezzeract. Share, sort and keep your files, and pay only for
-              the space they use.
-            </p>
-            <a href="#get-started" className="mt-6 inline-block">
-              <TezzeractButton>Join the waitlist</TezzeractButton>
-            </a>
-          </div>
         </div>
 
         {/* Legal row */}
