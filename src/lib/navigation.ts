@@ -1,8 +1,36 @@
 // The main navigation's two menus. Each item is its own link: when a page is built for an item,
 // change its href here and the navbar (desktop panel and phone menu) follows.
 
+import {
+  Archive,
+  Briefcase,
+  Building2,
+  Clapperboard,
+  CodeXml,
+  Cpu,
+  DraftingCompass,
+  FolderTree,
+  Globe,
+  GraduationCap,
+  HardDriveUpload,
+  Laptop,
+  Megaphone,
+  Newspaper,
+  Palette,
+  Settings2,
+  Share2,
+  Sparkles,
+  Store,
+  TrendingUp,
+  UserRound,
+  Users,
+  Video,
+  type LucideIcon,
+} from "lucide-react";
+
 export interface NavItem {
   label: string;
+  icon?: LucideIcon;
   href: string;
   /** Shows a "Soon" tag: the feature is planned but not in the product yet. */
   soon?: boolean;
@@ -33,18 +61,18 @@ export const NAV_MENUS: NavMenu[] = [
       {
         heading: "Use cases",
         items: [
-          { label: "Store large files", href: "/solutions/send-large-files" },
-          { label: "Share files", href: "/product/share-files" },
-          { label: "Archive old files", href: "/solutions/file-archive-storage" },
+          { label: "Store large files", icon: HardDriveUpload, href: "/solutions/send-large-files" },
+          { label: "Share files", icon: Share2, href: "/product/share-files" },
+          { label: "Archive old files", icon: Archive, href: "/solutions/file-archive-storage" },
         ],
       },
       {
         heading: "Features",
         items: [
-          { label: "AI Search", href: CONTACT, soon: true },
-          { label: "Store in a selected region", href: CONTACT, soon: true },
-          { label: "Collaborate", href: "/product/collaborate" },
-          { label: "Organize", href: "/product/organize" },
+          { label: "AI Search", icon: Sparkles, href: CONTACT, soon: true },
+          { label: "Store in a selected region", icon: Globe, href: CONTACT, soon: true },
+          { label: "Collaborate", icon: Users, href: "/product/collaborate" },
+          { label: "Organize", icon: FolderTree, href: "/product/organize" },
         ],
       },
       {
@@ -66,34 +94,34 @@ export const NAV_MENUS: NavMenu[] = [
       {
         heading: "Teams",
         items: [
-          { label: "Creative", href: "/solutions/teams/creative" },
-          { label: "Production", href: "/solutions/teams/production" },
-          { label: "Marketing", href: "/solutions/teams/marketing" },
-          { label: "Operations", href: "/solutions/teams/operations" },
-          { label: "Sales", href: "/solutions/teams/sales" },
-          { label: "Technology", href: "/solutions/teams/technology" },
-          { label: "Development / IT", href: "/solutions/teams/it" },
-          { label: "HR", href: "/solutions/teams/hr" },
+          { label: "Creative", icon: Palette, href: "/solutions/teams/creative" },
+          { label: "Production", icon: Clapperboard, href: "/solutions/teams/production" },
+          { label: "Marketing", icon: Megaphone, href: "/solutions/teams/marketing" },
+          { label: "Operations", icon: Settings2, href: "/solutions/teams/operations" },
+          { label: "Sales", icon: TrendingUp, href: "/solutions/teams/sales" },
+          { label: "Technology", icon: Cpu, href: "/solutions/teams/technology" },
+          { label: "Development / IT", icon: CodeXml, href: "/solutions/teams/it" },
+          { label: "HR", icon: UserRound, href: "/solutions/teams/hr" },
         ],
       },
       {
         heading: "Industries",
         items: [
-          { label: "Technology", href: "/solutions/industries/technology" },
-          { label: "Creative", href: "/solutions/creative-studios" },
-          { label: "Media", href: "/solutions/industries/media" },
-          { label: "AV Production", href: "/solutions/industries/av-production" },
-          { label: "Professional Services", href: "/solutions/industries/professional-services" },
-          { label: "Education", href: "/solutions/industries/education" },
-          { label: "Construction / Architecture", href: "/solutions/architecture-construction" },
+          { label: "Technology", icon: Cpu, href: "/solutions/industries/technology" },
+          { label: "Creative", icon: Palette, href: "/solutions/creative-studios" },
+          { label: "Media", icon: Newspaper, href: "/solutions/industries/media" },
+          { label: "AV Production", icon: Video, href: "/solutions/industries/av-production" },
+          { label: "Professional Services", icon: Briefcase, href: "/solutions/industries/professional-services" },
+          { label: "Education", icon: GraduationCap, href: "/solutions/industries/education" },
+          { label: "Construction / Architecture", icon: DraftingCompass, href: "/solutions/architecture-construction" },
         ],
       },
       {
         heading: "Who it's for",
         items: [
-          { label: "Small business", href: "/solutions/small-business" },
-          { label: "Freelancers", href: "/solutions/freelancers" },
-          { label: "Enterprise", href: "/solutions/enterprise" },
+          { label: "Small business", icon: Store, href: "/solutions/small-business" },
+          { label: "Freelancers", icon: Laptop, href: "/solutions/freelancers" },
+          { label: "Enterprise", icon: Building2, href: "/solutions/enterprise" },
         ],
       },
     ],

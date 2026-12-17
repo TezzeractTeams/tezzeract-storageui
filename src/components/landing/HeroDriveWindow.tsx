@@ -100,7 +100,7 @@ export default function HeroDriveWindow({
               <i className="size-2.5 rounded-full bg-[#febc2e]" />
               <i className="size-2.5 rounded-full bg-[#28c840]" />
             </span>
-            <span className="ml-1 text-sm font-bold tracking-tight md:ml-3">ToteDrive</span>
+            <img src="/images/brand/totedrive-full-gradient.svg" alt="ToteDrive" width={103} height={16} className="ml-1 h-4 w-auto md:ml-3" />
             <span className="mx-auto hidden w-[38%] items-center gap-2 rounded-full bg-[#f2f2f2] px-3 py-1.5 text-xs text-[#6b7280] sm:flex">
               <Search className="size-3.5" /> Search files
             </span>

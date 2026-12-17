@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { FolderOpen } from "lucide-react";
 import BackToTop from "@/components/landing/BackToTop";
 import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 import { PRODUCT_PAGES } from "@/lib/product";
@@ -49,9 +48,9 @@ export default function Footer() {
           <span className="flex items-center justify-center gap-[0.18em]">
             <span
               aria-hidden
-              className="relative inline-grid size-[0.95em] shrink-0 place-items-center rounded-[28%] bg-[linear-gradient(135deg,#00A9EE_0%,#1A5AFF_100%)] text-white shadow-[0_0.12em_0.4em_-0.1em_rgba(26,90,255,0.65),inset_0_1px_0_rgba(255,255,255,0.35)]"
+              className="relative inline-grid size-[0.95em] shrink-0 place-items-center rounded-[28%] bg-[linear-gradient(135deg,#00A8EE_0%,#00378A_100%)] text-white shadow-[0_0.12em_0.4em_-0.1em_rgba(26,90,255,0.65),inset_0_1px_0_rgba(255,255,255,0.35)]"
             >
-              <FolderOpen className="size-[48%]" strokeWidth={1.75} />
+              <img src="/images/brand/totedrive-icon-white.svg" alt="" width={266} height={229} className="h-auto w-[56%]" />
             </span>
             <span>your files</span>
           </span>
@@ -107,13 +106,10 @@ export default function Footer() {
           aria-hidden
           className="pointer-events-none absolute bottom-0 left-1/2 h-[60%] w-[70%] -translate-x-1/2 translate-y-1/2 rounded-full bg-[radial-gradient(circle,#00A9EE_0%,#00378A_60%,transparent_85%)] opacity-30 blur-3xl"
         />
-        <p
-          aria-hidden
-          className="relative -mb-[0.24em] select-none whitespace-nowrap bg-[linear-gradient(180deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.03)_85%)] bg-clip-text text-center text-[21vw] font-semibold leading-none tracking-tight text-transparent"
-          style={{ fontFamily: "var(--font-manrope)" }}
-        >
-          ToteDrive
-        </p>
+        <div aria-hidden className="pointer-events-none relative mx-auto w-[88%] max-w-[1400px] select-none pb-6">
+          <img src="/images/brand/totedrive-wordmark-white.svg" alt="" width={1182} height={219} className="tz-logo-dark h-auto w-full opacity-15" />
+          <img src="/images/brand/totedrive-wordmark-gradient.svg" alt="" width={1182} height={219} className="tz-logo-light h-auto w-full opacity-20" />
+        </div>
       </div>
     </footer>
   );
