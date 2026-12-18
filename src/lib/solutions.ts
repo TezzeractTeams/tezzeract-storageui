@@ -2,7 +2,6 @@
 // ranking is the writing here: keep it specific to its reader, never a copy with the label swapped.
 // Only claim features the product really has.
 
-import type { TierId } from "@/lib/pricing";
 
 export type SolutionGroup = "Use cases" | "Who it's for";
 
@@ -26,7 +25,7 @@ export interface Solution {
   problems: string[];
   helpsHeading: string;
   helps: { title: string; body: string; image: string }[];
-  example: { gb: number; tier: TierId; scenario: string };
+  example: { gb: number; scenario: string };
   faqIntro: string;
   faqs: { q: string; a: string }[];
   related: string[];
@@ -68,20 +67,20 @@ export const SOLUTIONS: Solution[] = [
       {
         title: "One link for the whole thing",
         body: "Drop the folder in, copy the link, paste it into your email. Fifteen files or fifteen hundred, they get one link.",
-        image: ART.at,
+        image: "/images/rows/row-link.webp",
       },
       {
         title: "You decide who gets in",
         body: "Sent it to the wrong person, or the project changed hands? Take their access away in a click.",
-        image: ART.shield,
+        image: "/images/rows/row-access.webp",
       },
       {
         title: "Pay for the delivery, not for the year",
         body: "Once the files have landed, delete them and that space stops counting. There's no plan to remember to cancel.",
-        image: ART.pay,
+        image: "/images/rows/row-bill.webp",
       },
     ],
-    example: { gb: 50, tier: "often", scenario: "50 GB of delivery files, opened often" },
+    example: { gb: 50, scenario: "50 GB of delivery files, opened often" },
     faqIntro: "Before you send your next big one.",
     faqs: [
       {
@@ -98,7 +97,7 @@ export const SOLUTIONS: Solution[] = [
       },
     ],
     related: ["creative-studios", "freelancers"],
-    image: "/images/how-it-works/upload.webp",
+    image: "/images/solutions/hero-send-large-files.webp",
   },
   {
     slug: "file-archive-storage",
@@ -117,25 +116,25 @@ export const SOLUTIONS: Solution[] = [
       "Your laptop warns you it's almost full every week, and every week you scroll past folders you know you'll need one day.",
       "You moved up a whole plan for 50 extra gigabytes, and now you're paying for a terabyte of nothing.",
     ],
-    helpsHeading: "A home for finished work, priced like it's resting",
+    helpsHeading: "A home for finished work, priced by its size",
     helps: [
       {
-        title: "Quiet files, quiet rate",
-        body: "Work you rarely open is charged at our lowest rate, so your archive costs what an archive should.",
-        image: ART.pay,
+        title: "No plan to grow into",
+        body: "Your archive is charged for the space it takes. Add another year of work and the bill grows by that much, not by a whole plan.",
+        image: "/images/rows/row-bill.webp",
       },
       {
         title: "Found in a minute, not a weekend",
         body: "When a client from three years ago calls, open the file from your browser, computer or phone instead of digging through drives.",
-        image: ART.upload,
+        image: "/images/rows/row-search.webp",
       },
       {
         title: "It shrinks when you do",
         body: "Clear out what you no longer need and the bill drops with it. No plan to downgrade, no form to fill in.",
-        image: ART.shield,
+        image: "/images/rows/row-shrink.webp",
       },
     ],
-    example: { gb: 1000, tier: "rarely", scenario: "1 TB kept, rarely opened" },
+    example: { gb: 1000, scenario: "1 TB of finished work" },
     faqIntro: "What people ask before moving their old work over.",
     faqs: [
       {
@@ -152,7 +151,7 @@ export const SOLUTIONS: Solution[] = [
       },
     ],
     related: ["architecture-construction", "small-business"],
-    image: "/images/security/shield.webp",
+    image: "/images/solutions/hero-file-archive.webp",
   },
   {
     slug: "creative-studios",
@@ -176,20 +175,20 @@ export const SOLUTIONS: Solution[] = [
       {
         title: "One folder per job, for the whole team",
         body: "Shooters, editors and designers work from the same project folder, so the latest version is the one everyone sees.",
-        image: ART.signup,
+        image: "/images/rows/row-folders.webp",
       },
       {
         title: "Deliver from where the work lives",
         body: "Share the delivery folder with the client by link. Once they've signed off, end their access. No second tool, no second bill.",
-        image: ART.at,
+        image: "/images/rows/row-link.webp",
       },
       {
         title: "Check a frame from anywhere",
         body: "ToteDrive runs in the browser, so you can check a frame on set or pull selects on the train home, with nothing to install.",
-        image: ART.upload,
+        image: "/images/rows/row-devices.webp",
       },
     ],
-    example: { gb: 2000, tier: "often", scenario: "2 TB of active project files" },
+    example: { gb: 2000, scenario: "2 TB of active project files" },
     faqIntro: "What studios ask us before the next big shoot.",
     faqs: [
       {
@@ -202,11 +201,11 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: "Do finished jobs cost less to keep?",
-        a: "Yes. Files you rarely open are charged at a lower rate than active project files.",
+        a: "They're charged like any other file: there's one price list, based on how much you store. Archive what matters, delete the rest, and the bill comes down.",
       },
     ],
     related: ["send-large-files", "file-archive-storage"],
-    image: "/images/how-it-works/upload.webp",
+    image: "/images/solutions/hero-creative-studios.webp",
   },
   {
     slug: "small-business",
@@ -229,20 +228,20 @@ export const SOLUTIONS: Solution[] = [
       {
         title: "Files that belong to the business",
         body: "A team account keeps quotes, contracts and invoices in shared folders, so nothing walks out the door with one person.",
-        image: ART.signup,
+        image: "/images/rows/row-folders.webp",
       },
       {
         title: "Access you can keep track of",
         body: "Give people the folders their job needs. When a role changes or someone leaves, remove their access that same day.",
-        image: ART.shield,
+        image: "/images/rows/row-access.webp",
       },
       {
         title: "A bill nobody has to decode",
-        body: "You pay for how much you store and how often you open it. No tiers, no guessing next year.",
-        image: ART.pay,
+        body: "You pay for how much you store. No tiers, no guessing next year.",
+        image: "/images/rows/row-bill.webp",
       },
     ],
-    example: { gb: 500, tier: "sometimes", scenario: "500 GB of everyday documents" },
+    example: { gb: 500, scenario: "500 GB of everyday documents" },
     faqIntro: "What owners and office managers ask us first.",
     faqs: [
       {
@@ -251,7 +250,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: "Can we estimate the bill before signing up?",
-        a: "Yes. The calculator on this page works it out from your storage size and how often you open files.",
+        a: "Yes. The calculator on this page works it out from how much you store.",
       },
       {
         q: "What if we suddenly need a lot more space?",
@@ -259,7 +258,7 @@ export const SOLUTIONS: Solution[] = [
       },
     ],
     related: ["file-archive-storage", "architecture-construction"],
-    image: "/images/how-it-works/signup.webp",
+    image: "/images/solutions/hero-small-business.webp",
   },
   {
     slug: "freelancers",
@@ -283,20 +282,20 @@ export const SOLUTIONS: Solution[] = [
       {
         title: "A folder for every client",
         body: "Share just that folder. They see their work and nothing else: not your other clients, not your rates, not your life.",
-        image: ART.upload,
+        image: "/images/rows/row-folders.webp",
       },
       {
         title: "Your office is wherever you are",
         body: "Start on the laptop at the café, check a file on your phone between meetings. ToteDrive runs in the browser, so it's the same folder on both, with nothing to install.",
-        image: ART.chat,
+        image: "/images/rows/row-devices.webp",
       },
       {
         title: "Invoice paid, folder cleared, smaller bill",
         body: "When a job's done and paid, clear out what you don't need and next month costs less.",
-        image: ART.pay,
+        image: "/images/rows/row-shrink.webp",
       },
     ],
-    example: { gb: 100, tier: "sometimes", scenario: "100 GB of client work" },
+    example: { gb: 100, scenario: "100 GB of client work" },
     faqIntro: "What freelancers ask before switching.",
     faqs: [
       {
@@ -313,7 +312,7 @@ export const SOLUTIONS: Solution[] = [
       },
     ],
     related: ["send-large-files", "creative-studios"],
-    image: "/images/how-it-works/pay.webp",
+    image: "/images/solutions/hero-freelancers.webp",
   },
   {
     slug: "architecture-construction",
@@ -337,20 +336,20 @@ export const SOLUTIONS: Solution[] = [
       {
         title: "Office and site on the same drawings",
         body: "Shared project folders live online, so site opens the drawing you issued this morning in the browser, not last month's copy.",
-        image: ART.upload,
+        image: "/images/rows/row-devices.webp",
       },
       {
         title: "Hand over in one link",
         body: "Send the whole pack, drawings, certificates and photos, as a single link the client downloads when they're ready.",
-        image: ART.at,
+        image: "/images/rows/row-link.webp",
       },
       {
-        title: "Closed jobs, kept cheaply",
-        body: "Finished projects sit at our rate for rarely opened files, ready when a defect, an extension or a dispute brings them back.",
-        image: ART.pay,
+        title: "Closed jobs, kept within reach",
+        body: "Finished projects stay in your drive and cost only the space they take, ready when a defect, an extension or a dispute brings them back.",
+        image: "/images/rows/row-bill.webp",
       },
     ],
-    example: { gb: 3000, tier: "rarely", scenario: "3 TB, mostly closed projects" },
+    example: { gb: 3000, scenario: "3 TB, mostly closed projects" },
     faqIntro: "What practices and contractors ask us.",
     faqs: [
       {
@@ -363,11 +362,11 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: "What happens to the cost after a project closes?",
-        a: "You pay for what you keep, at a lower rate once the files are rarely opened.",
+        a: "You pay for the space they take, the same way as active projects. Clear out what you don't have to keep and the bill comes down.",
       },
     ],
     related: ["file-archive-storage", "send-large-files"],
-    image: "/images/how-it-works/signup.webp",
+    image: "/images/solutions/hero-architecture.webp",
   },
   {
     slug: "enterprise",
@@ -391,26 +390,26 @@ export const SOLUTIONS: Solution[] = [
     helps: [
       {
         title: "A bill that matches reality",
-        body: "You pay per GB for what's stored, at a lower rate for data your teams rarely open. When usage drops, the invoice drops with it. Invoicing and billing terms are set up to suit how your organisation pays.",
-        image: ART.pay,
+        body: "You pay per GB for what's stored. When usage drops, the invoice drops with it. Invoicing and billing terms are set up to suit how your organisation pays.",
+        image: "/images/rows/row-bill.webp",
       },
       {
         title: "One sign-in, clear access",
         body: "Departments get shared folders, and people sign in once with Tezzeract SSO. Organisation-wide roles and folder permissions decide who can view or edit what.",
-        image: ART.signup,
+        image: "/images/rows/row-access.webp",
       },
       {
-        title: "Old records cost less",
-        body: "Files your teams stop opening move to cheaper storage on their own. Everything is encrypted in transit and at rest, and you get an uptime SLA and a named contact with agreed response times.",
-        image: ART.shield,
+        title: "Protected, with people to call",
+        body: "Everything is encrypted in transit and at rest, and you get an uptime SLA and a named contact with agreed response times.",
+        image: "/images/rows/row-roles.webp",
       },
     ],
-    example: { gb: 10000, tier: "rarely", scenario: "10 TB of company records, mostly rarely opened" },
+    example: { gb: 10000, scenario: "10 TB of company records" },
     faqIntro: "What IT and finance leaders ask us first.",
     faqs: [
       {
         q: "Is there a minimum commitment?",
-        a: "No. There are no tiers or lock-in. The bill follows what you store and how often you open it.",
+        a: "No. There are no tiers or lock-in. The bill follows what you store.",
       },
       {
         q: "Do you support single sign-on?",
@@ -426,7 +425,7 @@ export const SOLUTIONS: Solution[] = [
       },
     ],
     related: ["small-business", "file-archive-storage"],
-    image: "/images/security/shield.webp",
+    image: "/images/solutions/hero-enterprise.webp",
   },
 ];
 

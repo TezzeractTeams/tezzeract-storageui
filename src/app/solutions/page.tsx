@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/landing/Navbar";
+import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
 import Cta from "@/components/landing/Cta";
 import SolutionCard from "@/components/landing/SolutionCard";
@@ -9,6 +10,7 @@ import { SOLUTIONS, SOLUTION_GROUPS } from "@/lib/solutions";
 import { TEAMS, teamPath, type TeamPage } from "@/lib/teams";
 import { INDUSTRIES, industryPath } from "@/lib/industries";
 import Link from "next/link";
+import { CornerArrow } from "@/components/ui/CornerArrow";
 
 const title = "Cloud Storage Solutions | ToteDrive";
 const description =
@@ -32,11 +34,8 @@ export default function SolutionsPage() {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <section className="relative overflow-hidden px-6 pt-20 pb-8 text-center md:pt-28">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#00A9EE_0%,#00378A_55%,transparent_75%)] opacity-20 blur-3xl"
-        />
+      <section className="relative overflow-hidden px-6 pt-32 pb-8 text-center md:pt-36">
+        <HeaderGlow />
         <div className="relative mx-auto max-w-3xl">
           <h1 className="tz-heading text-4xl font-light leading-[1.12] tracking-tight sm:text-5xl md:text-6xl">
             Storage that fits how you work
@@ -87,7 +86,7 @@ export default function SolutionsPage() {
               <li key={team.slug}>
                 <Link
                   href={list.path(team.slug)}
-                  className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-left transition-colors duration-300 hover:border-[#00A9EE]/60 hover:bg-white/[0.06]"
+                  className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-left transition-colors duration-300 hover:border-[#00A9EE]/60 hover:bg-white/[0.06]"
                 >
                   <span className="text-lg font-light text-white">
                     {team.name}
@@ -97,9 +96,9 @@ export default function SolutionsPage() {
                   </span>
                   <span
                     aria-hidden
-                    className="mt-auto pt-4 text-sm font-medium text-[#B6E6FA]"
+                    className="mt-auto flex w-fit items-center gap-2.5 pt-4 text-sm font-thin text-[#B6E6FA]"
                   >
-                    Learn more →
+                    Learn more <CornerArrow />
                   </span>
                 </Link>
               </li>

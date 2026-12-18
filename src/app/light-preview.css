@@ -59,10 +59,10 @@ html.tz-light body {
   background: linear-gradient(90deg, #00a9ee 0%, #00378a var(--fill, 0%), rgb(17 17 17 / 0.12) var(--fill, 0%));
 }
 
-/* Footer wordmark */
-.tz-light footer [class*="bg-[linear-gradient(180deg,rgba(255,255,255"] {
-  background-image: linear-gradient(180deg, rgb(0 55 138 / 0.22) 0%, rgb(0 55 138 / 0.03) 85%);
-}
+/* Logo: white on dark, brand gradient on light. */
+.tz-logo-light { display: none; }
+.tz-light .tz-logo-dark { display: none; }
+.tz-light .tz-logo-light { display: block; }
 
 /* Hero folder: pale blue back and frosted white front instead of charcoal. */
 .tz-light [class*="bg-neutral-900/80"] {
@@ -85,3 +85,8 @@ html.tz-light body {
 .tz-theme-moon { display: none; }
 .tz-light .tz-theme-moon { display: block; }
 .tz-light .tz-theme-sun { display: none; }
+
+/* Menu panels: light frosted glass, so the dark menu text stays readable. */
+.tz-light .tz-menu-panel { background: rgb(255 255 255 / 0.78); }
+.tz-light .tz-menu-panel [class*="text-[#B6E6FA]"] { color: #00378a; }
+.tz-light .tz-menu-panel a:hover [aria-hidden] { color: #111111; }

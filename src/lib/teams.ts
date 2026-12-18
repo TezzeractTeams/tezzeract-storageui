@@ -3,7 +3,6 @@
 // claim them): real-time co-editing, comments, version history, apps or sync, integrations, upload links
 // for outsiders, link passwords or expiry dates you set, a visible access log, per-seat prices.
 
-import type { TierId } from "@/lib/pricing";
 
 /** Icons the template knows how to draw (see TeamPage.tsx). */
 export type TeamIcon =
@@ -12,7 +11,7 @@ export type TeamIcon =
   | "users"
   | "search"
   | "palette"
-  | "snowflake"
+  | "bill"
   | "archive"
   | "trash"
   | "upload"
@@ -42,10 +41,10 @@ export interface TeamPage {
   /** Three short facts shown under the answer. */
   facts: string[];
   weekHeading: string;
-  week: { day: string; moment: string; feature: string; body: string; icon: TeamIcon }[];
+  week: { day: string; moment: string; usual: string; feature: string; body: string; icon: TeamIcon }[];
   featuresHeading: string;
   features: { icon: TeamIcon; title: string; body: string; link?: { label: string; href: string } }[];
-  example: { gb: number; tier: TierId; scenario: string };
+  example: { gb: number; scenario: string };
   faqIntro: string;
   faqs: { q: string; a: string }[];
   related: string[];
@@ -64,17 +63,18 @@ export const TEAMS: TeamPage[] = [
     metaTitle: "Cloud Storage for Marketing Teams | ToteDrive",
     metaDescription:
       "One home for campaign assets, brand files and agency deliveries. Share with agencies by link or email, choose who can edit, and pay only for the space you use.",
-    heading: "Cloud storage for marketing teams that never stop launching",
+    heading: "Storage for marketing teams that never stop launching",
     intro:
       "Campaign assets, brand files, agency deliveries and last year's launches, all in one place the whole team can find. Share with partners in a click, and pay only for the space it all takes.",
     answer:
-      "ToteDrive gives marketing teams one shared place for campaign and brand files. Invite agencies and freelancers by email or send a link, choose whether they can view or edit, and take access back when the campaign ends. Campaigns nobody opens any more move to cheaper storage on their own, so the archive doesn't cost what live work does.",
-    facts: ["Share by email or link", "Files up to 5 GB each", "Old campaigns cost less"],
+      "ToteDrive gives marketing teams one shared place for campaign and brand files. Invite agencies and freelancers by email or send a link, choose whether they can view or edit, and take access back when the campaign ends. You pay for the space your files take, so clearing out a finished campaign brings the bill down.",
+    facts: ["Share by email or link", "Files up to 5 GB each", "Pay only for what you keep"],
     weekHeading: "A launch week on the marketing team",
     week: [
       {
         day: "Monday",
         moment: "The agency's final assets arrive: three folders, forty files, and a launch on Thursday.",
+        usual: "Forward the agency's transfer links and hope nobody misses one",
         feature: "Whole folders in one go",
         body: "Drag the agency's folders straight in. They keep their structure, with files up to 5 GB each.",
         icon: "upload",
@@ -82,6 +82,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "Sales asks for \"the latest logo\". For the third time this month.",
+        usual: "Dig it out of your downloads and email it again",
         feature: "One brand folder, view-only",
         body: "Share the brand folder once as view-only. Everyone downloads the same files, so last year's logo stays retired.",
         icon: "eye",
@@ -89,6 +90,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "The freelance copywriter needs to work in the campaign folder, and nowhere else.",
+        usual: "Give them the whole shared drive and trust them",
         feature: "Editor access to one folder",
         body: "Invite them as an editor on that folder only. The rest of the drive stays out of sight.",
         icon: "users",
@@ -96,6 +98,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Launch day. The press kit has to reach twenty journalists before noon.",
+        usual: "Attach what fits, and send the rest in a second email",
         feature: "One link, one ZIP",
         body: "Send one link. Journalists open it without an account and download the whole kit as a ZIP.",
         icon: "link",
@@ -103,6 +106,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "The campaign is live, and the freelancer's contract ended yesterday.",
+        usual: "Remember to remove them, sometime next month",
         feature: "Take access back",
         body: "Remove them from the folder in a click. The files stay exactly where they are, and still yours.",
         icon: "shield",
@@ -128,9 +132,9 @@ export const TEAMS: TeamPage[] = [
         body: "Search by name, then filter to images, videos, PDFs or presentations, or by date. Preview images and videos without downloading them.",
       },
       {
-        icon: "snowflake",
-        title: "Last year's campaigns cost less",
-        body: "Files nobody opens move to colder storage by themselves, at a lower rate. No sorting needed.",
+        icon: "bill",
+        title: "Finished campaign, smaller bill",
+        body: "Delete the drafts and exports you no longer need, and the space stops costing you.",
       },
       {
         icon: "users",
@@ -144,7 +148,7 @@ export const TEAMS: TeamPage[] = [
         body: "Deleted files and folders wait in the trash, so a launch never depends on someone's backup.",
       },
     ],
-    example: { gb: 300, tier: "often", scenario: "300 GB of campaign and brand assets" },
+    example: { gb: 300, scenario: "300 GB of campaign and brand assets" },
     faqIntro: "Straight answers to what marketing teams ask us.",
     faqs: [
       {
@@ -160,8 +164,8 @@ export const TEAMS: TeamPage[] = [
         a: "Yes. Each file can be up to 5 GB, and a shared folder can be downloaded as a ZIP of up to 20 GB.",
       },
       {
-        q: "Why do old campaigns cost less to keep?",
-        a: "ToteDrive notices which files nobody opens and moves them to colder storage at a lower rate. Downloading a file from cold storage again has a retrieval cost, and ToteDrive tells you before you download.",
+        q: "What do old campaigns cost to keep?",
+        a: "You pay for the space they take, the same way as live ones. Keep the finals, delete the drafts, and the bill comes down.",
       },
       {
         q: "Can I check an image or video without downloading it?",
@@ -175,21 +179,22 @@ export const TEAMS: TeamPage[] = [
     slug: "creative",
     name: "Creative",
     audience: "creative teams",
-    summary: "Heavy design files, shoots and motion work, easy to hand over and cheap to keep.",
+    summary: "Heavy design files, shoots and motion work, easy to hand over and easy to find again.",
     metaTitle: "Cloud Storage for Creative & Design Teams | ToteDrive",
     metaDescription:
-      "Store large design files and photo shoots, share work with reviewers as view-only, and let finished projects get cheaper on their own. Pay per GB.",
+      "Store large design files and photo shoots, share work with reviewers as view-only, and keep finished projects in the Vault. Pay per GB.",
     heading: "Storage for creative teams whose files are never small",
     intro:
-      "Layered design files, photo shoots and motion work, kept together and easy to hand over. Share with reviewers in a click, and let finished projects get cheaper all by themselves.",
+      "Layered design files, photo shoots and motion work, kept together and easy to hand over. Share with reviewers in a click, and pay only for the space your files take.",
     answer:
-      "ToteDrive is pay-as-you-go cloud storage for in-house creative and design teams. Upload whole project folders with files up to 5 GB each, share them by email or link as view-only or editable, and preview images and videos in the browser. Projects nobody opens any more move to colder, cheaper storage by themselves.",
-    facts: ["Files up to 5 GB each", "Image and video previews", "Finished work costs less"],
+      "ToteDrive is pay-as-you-go cloud storage for in-house creative and design teams. Upload whole project folders with files up to 5 GB each, share them by email or link as view-only or editable, and preview images and videos in the browser. Finished projects can move to the Vault, a separate space for work you keep.",
+    facts: ["Files up to 5 GB each", "Image and video previews", "A Vault for finished work"],
     weekHeading: "A week in the studio",
     week: [
       {
         day: "Monday",
         moment: "Kick-off. Six hundred photos from the shoot need to be where the whole team can reach them.",
+        usual: "Copy it onto a hard drive and pass it round the studio",
         feature: "Drop in the whole shoot",
         body: "Drag the folder in and its structure comes with it. Anyone can check a shot in the preview without downloading it.",
         icon: "upload",
@@ -197,6 +202,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The brand manager wants to see the concepts, but shouldn't be anywhere near the working files.",
+        usual: "Add them to the shared drive and hope nothing moves",
         feature: "View-only for reviewers",
         body: "Share the concepts folder as view-only. They can see and download everything, and change nothing.",
         icon: "eye",
@@ -204,6 +210,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "Someone needs the hero image from the spring project. Nobody remembers what it was called.",
+        usual: "Scroll through folders called \"final\" until something looks right",
         feature: "Search with filters",
         body: "Search by name, filter to images, narrow it to the last year. Found.",
         icon: "search",
@@ -211,6 +218,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Final files go to the printer, the web team and the social team, each in a different format.",
+        usual: "Export three versions and send three emails",
         feature: "One link, every format",
         body: "Send one link. Each team picks the files they need, or downloads the whole folder as a ZIP.",
         icon: "link",
@@ -218,9 +226,10 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "The project's closed. Nobody will open it for months, but it can't be deleted either.",
-        feature: "It gets cheaper by itself",
-        body: "Files you stop opening move to colder storage at a lower rate. The Vault holds what you keep for the long run.",
-        icon: "snowflake",
+        usual: "Keep paying full price for it, just in case",
+        feature: "A Vault for finished work",
+        body: "Move it to the Vault, the space for work you keep for the long run, and out of this week's way.",
+        icon: "archive",
       },
     ],
     featuresHeading: "Features creative teams use most",
@@ -248,22 +257,22 @@ export const TEAMS: TeamPage[] = [
         link: ORGANIZE,
       },
       {
-        icon: "snowflake",
-        title: "Finished work costs less",
-        body: "Projects nobody opens move to colder storage by themselves, at a lower rate.",
+        icon: "bill",
+        title: "A bill that follows usage",
+        body: "Delete old drafts and exports, and the space stops costing you.",
       },
       {
         icon: "archive",
         title: "A Vault for the archive",
-        body: "A separate space for finished work you must keep but rarely open, priced for exactly that.",
+        body: "A separate space for finished work you must keep but rarely open.",
       },
     ],
-    example: { gb: 1000, tier: "sometimes", scenario: "1 TB of design and photo projects" },
+    example: { gb: 1000, scenario: "1 TB of design and photo projects" },
     faqIntro: "What creative and design teams ask before they move in.",
     faqs: [
       {
         q: "What's the best cloud storage for a design team with large files?",
-        a: "One that handles big files and doesn't charge full price for old work. ToteDrive takes files up to 5 GB each, and projects nobody opens move to cheaper storage on their own.",
+        a: "One that handles big files and doesn't make you buy space ahead of time. ToteDrive takes files up to 5 GB each, and you pay only for what you store.",
       },
       {
         q: "Can managers or clients review work without editing it?",
@@ -275,7 +284,7 @@ export const TEAMS: TeamPage[] = [
       },
       {
         q: "What happens when we need an old project back?",
-        a: "It's still in your drive, where you left it. If it has moved to cold storage, ToteDrive tells you a retrieval cost applies before you download.",
+        a: "It's still in your drive, where you left it. Search for it, preview it in the browser and download it again.",
       },
       {
         q: "Is our unreleased work secure?",
@@ -289,21 +298,22 @@ export const TEAMS: TeamPage[] = [
     slug: "production",
     name: "Production",
     audience: "production teams",
-    summary: "Footage, rushes and deliverables, handed over by link and cheaper after wrap.",
+    summary: "Footage, rushes and deliverables, handed over by link and cleared out after wrap.",
     metaTitle: "Cloud Storage for Video & Production Teams | ToteDrive",
     metaDescription:
-      "Store footage, rushes and deliverables, hand them to clients by link, and let wrapped projects get cheaper. Files up to 5 GB, folder downloads up to 20 GB.",
-    heading: "Storage that keeps up with the shoot, then shrinks after wrap",
+      "Store footage, rushes and deliverables, hand them to clients by link, and pay only for what you keep. Files up to 5 GB, folder downloads up to 20 GB.",
+    heading: "Storage that keeps up with the shoot, then shrinks",
     intro:
       "Footage piles up fast and has to be kept for years. Keep rushes, edits and deliverables together, send them by link, and stop paying top price for projects you've already delivered.",
     answer:
-      "ToteDrive gives video and production teams pay-as-you-go storage for footage and deliverables. Upload whole folders with files up to 5 GB each, preview video in the browser, and send a link that downloads a folder as a ZIP of up to 20 GB, with no account needed. Footage nobody touches moves to colder storage at a lower rate.",
-    facts: ["Files up to 5 GB each", "Folder ZIPs up to 20 GB", "Wrapped projects cost less"],
+      "ToteDrive gives video and production teams pay-as-you-go storage for footage and deliverables. Upload whole folders with files up to 5 GB each, preview video in the browser, and send a link that downloads a folder as a ZIP of up to 20 GB, with no account needed. You pay only for the footage you keep.",
+    facts: ["Files up to 5 GB each", "Folder ZIPs up to 20 GB", "Pay only for what you keep"],
     weekHeading: "A week on a production",
     week: [
       {
         day: "Monday",
         moment: "Shoot day two. The cards are full and the editor is in another city.",
+        usual: "Courier the drives overnight",
         feature: "Upload the day's folders",
         body: "Drag the card folders in, structure and all. The editor can start as soon as they've uploaded.",
         icon: "upload",
@@ -311,6 +321,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The editor needs to work with the rushes. The producer only needs to watch them.",
+        usual: "Give everyone the same access and hope nothing gets moved",
         feature: "Editor for one, viewer for the other",
         body: "Give each person the role they need on the project folder. Nobody overwrites anybody.",
         icon: "roles",
@@ -318,6 +329,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "The client wants to see the first cut today, and they don't want another login.",
+        usual: "Ask them to make an account on yet another platform",
         feature: "A link with no sign-up",
         body: "Share the cut as view-only. The client opens the link and downloads it, no account needed.",
         icon: "link",
@@ -325,6 +337,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Delivery: masters, subtitles and stills, all in one go.",
+        usual: "Send masters, subtitles and stills as separate transfers",
         feature: "One link, one ZIP",
         body: "Send the delivery folder. The client downloads all of it as a ZIP of up to 20 GB.",
         icon: "zip",
@@ -332,9 +345,10 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "It's a wrap. The footage has to be kept, but nobody will open it again for a while.",
-        feature: "Wrapped projects cost less",
-        body: "Footage nobody opens moves to colder storage by itself, at a lower rate. Keep the masters in the Vault.",
-        icon: "snowflake",
+        usual: "Leave it on the big plan, or on a drive on a shelf",
+        feature: "Keep the masters, clear the rest",
+        body: "Move the masters to the Vault and delete the proxies and test renders. The bill drops with them.",
+        icon: "bill",
       },
     ],
     featuresHeading: "Features production teams use most",
@@ -361,17 +375,17 @@ export const TEAMS: TeamPage[] = [
         body: "A shared folder downloads as a single ZIP of up to 20 GB.",
       },
       {
-        icon: "snowflake",
-        title: "Cheaper after wrap",
-        body: "Footage nobody touches moves to colder storage by itself. You don't have to sort anything.",
+        icon: "bill",
+        title: "Smaller bill after wrap",
+        body: "Delete proxies and test renders, and you stop paying for the space they took.",
       },
       {
-        icon: "alert",
-        title: "No surprise retrieval costs",
-        body: "Before you download footage that's in cold storage, ToteDrive tells you a retrieval cost applies.",
+        icon: "archive",
+        title: "A Vault for the masters",
+        body: "A separate space for the footage and masters you have to keep but rarely open.",
       },
     ],
-    example: { gb: 2000, tier: "sometimes", scenario: "2 TB of footage and deliverables" },
+    example: { gb: 2000, scenario: "2 TB of footage and deliverables" },
     faqIntro: "What producers, editors and crews ask us.",
     faqs: [
       {
@@ -384,11 +398,11 @@ export const TEAMS: TeamPage[] = [
       },
       {
         q: "How much does it cost to keep old footage?",
-        a: "Less than active work. Footage nobody opens moves to colder storage at a lower rate. Use the calculator on this page to estimate your own numbers.",
+        a: "You pay for the space it takes, the same way as active work. Use the calculator on this page to estimate your own numbers.",
       },
       {
-        q: "Is there a charge to get archived footage back?",
-        a: "Yes, downloading from cold storage has a retrieval cost. ToteDrive warns you before the download starts, so it's never a surprise.",
+        q: "Does old footage cost less than new footage?",
+        a: "No. There's one price list, based on how much you store. To pay less, delete what you can make again, like proxies and test renders.",
       },
       {
         q: "Can I watch footage without downloading it?",
@@ -402,28 +416,30 @@ export const TEAMS: TeamPage[] = [
     slug: "operations",
     name: "Operations",
     audience: "operations teams",
-    summary: "Contracts, procedures and records, organised and cheaper to keep for years.",
+    summary: "Contracts, procedures and records, organised and kept for as long as you need.",
     metaTitle: "Cloud Storage for Operations Teams | ToteDrive",
     metaDescription:
-      "Keep contracts, procedures and supplier records organised, share them with the right people, and store years of records for less. Pay per GB.",
-    heading: "One organised home for the documents that keep the business running",
+      "Keep contracts, procedures and supplier records organised, share them with the right people, and keep years of records in the Vault. Pay per GB.",
+    heading: "One home for the documents that run the business",
     intro:
-      "Procedures, contracts, supplier paperwork and the records you have to keep. ToteDrive keeps them organised, shared with the right people, and cheaper to hold the older they get.",
+      "Procedures, contracts, supplier paperwork and the records you have to keep. ToteDrive keeps them organised, shared with the right people, and easy to find years later.",
     answer:
-      "ToteDrive gives operations teams one organised drive for contracts, procedures and records. Share each folder with the people who need it as view-only or editable, find any document with filters for type, date and owner, and keep years of records in the Vault, where rarely opened files cost less.",
+      "ToteDrive gives operations teams one organised drive for contracts, procedures and records. Share each folder with the people who need it as view-only or editable, find any document with filters for type, date and owner, and keep years of records in the Vault, apart from day-to-day work.",
     facts: ["Filters by type, date and owner", "A Vault for records", "Restore from the trash"],
     weekHeading: "A week in operations",
     week: [
       {
         day: "Monday",
         moment: "A supplier sends new contracts. The old ones have to be kept, but out of the way.",
+        usual: "Keep the old ones next to the new ones and hope nobody mixes them up",
         feature: "A Vault for the old ones",
-        body: "Move the old contracts into the Vault, where files you keep but rarely open cost less.",
+        body: "Move the old contracts into the Vault, the space for files you keep but rarely open.",
         icon: "archive",
       },
       {
         day: "Tuesday",
         moment: "Two sites are following two different versions of the same procedure.",
+        usual: "Email the new version and ask everyone to delete the old one",
         feature: "One copy, view-only",
         body: "Share the procedures folder as view-only. Everybody reads the same copy, and only your team can change it.",
         icon: "eye",
@@ -431,6 +447,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "Finance needs last year's supplier invoices by the end of the day.",
+        usual: "Scroll through a year of email attachments",
         feature: "Search with date and type filters",
         body: "Filter to PDFs from the last year and they're on one screen.",
         icon: "search",
@@ -438,6 +455,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "A new coordinator starts and needs the right folders on day one.",
+        usual: "Forward them a dozen files over their first week",
         feature: "Share what they need",
         body: "Invite them by email to the folders they need. Everything appears under Shared with me.",
         icon: "users",
@@ -445,6 +463,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "A folder of signed agreements has disappeared. Someone deleted it by mistake.",
+        usual: "Ask around, then rebuild it from people's inboxes",
         feature: "Restore from the trash",
         body: "Deleted folders go to the trash first. Restore it in a click, with everything inside.",
         icon: "trash",
@@ -461,7 +480,7 @@ export const TEAMS: TeamPage[] = [
       {
         icon: "archive",
         title: "A Vault for records",
-        body: "Keep the records you're required to hold in a space priced for files you rarely open.",
+        body: "Keep the records you're required to hold in their own space, apart from day-to-day work.",
       },
       {
         icon: "share",
@@ -475,9 +494,9 @@ export const TEAMS: TeamPage[] = [
         body: "Colour key folders, sort by name or size, and switch between grid and list.",
       },
       {
-        icon: "snowflake",
-        title: "Older files cost less",
-        body: "Files nobody opens move to colder storage by themselves, at a lower rate.",
+        icon: "bill",
+        title: "A bill that follows usage",
+        body: "You pay for how much you store. Delete what you no longer need and the next bill goes down.",
       },
       {
         icon: "trash",
@@ -485,7 +504,7 @@ export const TEAMS: TeamPage[] = [
         body: "Deleted files and folders go to the trash first, where you can restore them.",
       },
     ],
-    example: { gb: 400, tier: "rarely", scenario: "400 GB of contracts and records" },
+    example: { gb: 400, scenario: "400 GB of contracts and records" },
     faqIntro: "What operations teams ask before they move their files.",
     faqs: [
       {
@@ -494,7 +513,7 @@ export const TEAMS: TeamPage[] = [
       },
       {
         q: "Where do we keep records we must hold for years?",
-        a: "In the Vault, a separate space for files you need to keep but rarely open, at a lower rate.",
+        a: "In the Vault, a separate space for files you need to keep but rarely open.",
       },
       {
         q: "Can we find documents by date?",
@@ -520,7 +539,7 @@ export const TEAMS: TeamPage[] = [
     metaTitle: "Cloud Storage for Sales Teams | ToteDrive",
     metaDescription:
       "Keep decks, proposals and case studies in one place, send them to prospects by link, and turn the link off when a deal closes. Pay per GB.",
-    heading: "Send the right deck every time, and stay in control after you hit send",
+    heading: "Send the right deck, then stay in control of it",
     intro:
       "Proposals, decks and case studies, kept where every rep can find the latest version. Share with prospects by link, and take access back once the deal is done.",
     answer:
@@ -531,6 +550,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Monday",
         moment: "Pipeline review. Three reps are pitching from three different versions of the deck.",
+        usual: "Email the deck again, with FINAL in the name",
         feature: "One library, view-only",
         body: "Marketing keeps the deck library in one folder and shares it view-only. Reps always pull the current one.",
         icon: "eye",
@@ -538,6 +558,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "A prospect asks for case studies from their industry. Before their 2 pm call.",
+        usual: "Message marketing and wait",
         feature: "Search with filters",
         body: "Search the library and filter to PDFs or presentations. Send them before lunch.",
         icon: "search",
@@ -545,6 +566,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "The proposal goes out: a contract, a deck and a security questionnaire.",
+        usual: "Attach three files and hope nothing bounces",
         feature: "One link for the whole pack",
         body: "Put the pack in a folder and send one link. They can download it all as a ZIP.",
         icon: "zip",
@@ -552,6 +574,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "The prospect's legal team wants to review the contract. Nobody wants to set up another login.",
+        usual: "Set them up with an account on your system",
         feature: "No account needed",
         body: "Anyone with the link can open and download what you shared.",
         icon: "link",
@@ -559,6 +582,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "The deal is lost. The prospect still has your pricing.",
+        usual: "Ask them nicely to delete it",
         feature: "Turn the link off",
         body: "Turn the link off and anyone who opens it sees that it's no longer available.",
         icon: "shield",
@@ -599,7 +623,7 @@ export const TEAMS: TeamPage[] = [
         body: "A shared folder downloads as a single ZIP, so prospects never miss an attachment.",
       },
     ],
-    example: { gb: 50, tier: "often", scenario: "50 GB of decks, proposals and case studies" },
+    example: { gb: 50, scenario: "50 GB of decks, proposals and case studies" },
     faqIntro: "What sales teams ask before they switch.",
     faqs: [
       {
@@ -638,13 +662,14 @@ export const TEAMS: TeamPage[] = [
     intro:
       "Your code has a home. The research recordings, design exports, specs, demo videos and release files don't. ToteDrive gives them one, shared with the right people and priced by the gigabyte.",
     answer:
-      "ToteDrive is pay-as-you-go storage for the files product and technology teams create outside their code repositories: research recordings, design exports, specs, demo videos and release builds. Share folders as view-only or editable, search with filters for type, date and owner, and let old files move to cheaper storage automatically.",
+      "ToteDrive is pay-as-you-go storage for the files product and technology teams create outside their code repositories: research recordings, design exports, specs, demo videos and release builds. Share folders as view-only or editable, search with filters for type, date and owner, and pay only for what you keep.",
     facts: ["Files up to 5 GB each", "Filter by owner", "Single sign-on"],
     weekHeading: "A sprint on the product team",
     week: [
       {
         day: "Monday",
         moment: "Research week. Ten interview recordings need a home everyone can watch.",
+        usual: "Drop them in someone's personal drive",
         feature: "Upload and preview video",
         body: "Upload the recordings and anyone you share them with can watch in the browser.",
         icon: "eye",
@@ -652,6 +677,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The designer exports the final screens. Engineering should use them, not change them.",
+        usual: "Share the design files and hope nobody edits them",
         feature: "Editor for design, viewer for engineering",
         body: "Give the designer edit access to the folder and share it view-only with engineering.",
         icon: "roles",
@@ -659,6 +685,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "Sales needs the demo video for a customer call in an hour.",
+        usual: "Hunt for the latest cut and try a 2 GB attachment",
         feature: "A link anyone can open",
         body: "Send a view-only link. The customer doesn't need an account to watch or download it.",
         icon: "link",
@@ -666,6 +693,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Release day. The build and its notes need to reach a partner.",
+        usual: "Split the build into parts to get under the size limit",
         feature: "Big files, one ZIP",
         body: "Files up to 5 GB each. Share the release folder and the partner downloads it as a ZIP.",
         icon: "zip",
@@ -673,9 +701,10 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "Last quarter's research is finished, but nobody is willing to delete it.",
-        feature: "Old research costs less",
-        body: "Files nobody opens move to colder storage by themselves, at a lower rate.",
-        icon: "snowflake",
+        usual: "Leave it mixed in with this week's work",
+        feature: "A Vault for finished research",
+        body: "Move it to the Vault. It stays searchable, and out of the way of this quarter's work.",
+        icon: "archive",
       },
     ],
     featuresHeading: "Features product and tech teams use most",
@@ -708,17 +737,17 @@ export const TEAMS: TeamPage[] = [
         body: "People sign in once with Tezzeract SSO. No new password to remember.",
       },
       {
-        icon: "snowflake",
-        title: "Old research costs less",
-        body: "Files nobody opens move to colder storage by themselves, at a lower rate.",
+        icon: "bill",
+        title: "A bill that follows usage",
+        body: "You pay for how much you store. Delete what you no longer need and the next bill goes down.",
       },
     ],
-    example: { gb: 500, tier: "sometimes", scenario: "500 GB of recordings, designs and release files" },
+    example: { gb: 500, scenario: "500 GB of recordings, designs and release files" },
     faqIntro: "What product managers, designers and engineers ask us.",
     faqs: [
       {
         q: "Where should a product team store files that aren't code?",
-        a: "Somewhere shared, searchable and cheap to keep. ToteDrive holds research recordings, design exports, specs and release files, shared folder by folder, with old files moving to cheaper storage automatically.",
+        a: "Somewhere shared, searchable and easy to keep. ToteDrive holds research recordings, design exports, specs and release files, shared folder by folder, and you pay only for the space they take.",
       },
       {
         q: "Can we store large builds and recordings?",
@@ -759,6 +788,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Monday",
         moment: "Two new starters, one contractor. The contractor must never upload or change anything.",
+        usual: "Give everyone the same access and fix it later",
         feature: "Roles from one Members page",
         body: "Set each person's company-wide role in Settings. A view-only account can open files but never change them.",
         icon: "roles",
@@ -766,6 +796,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The third password reset ticket of the morning.",
+        usual: "Reset it, again, and wait for the next one",
         feature: "Single sign-on",
         body: "People sign in once with Tezzeract SSO. One less password to reset.",
         icon: "key",
@@ -773,6 +804,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "Someone has left. Their project folders mustn't leave with them.",
+        usual: "Chase their files before the account is switched off",
         feature: "Nothing gets locked away",
         body: "Super admins can reach every folder, and owners remove access in a click. The files stay put.",
         icon: "shield",
@@ -780,13 +812,15 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "Finance asks why the storage bill went up, and what it'll be next quarter.",
+        usual: "Make a guess, and add a buffer",
         feature: "A bill that follows usage",
-        body: "You pay per GB stored, and files nobody opens move to cheaper storage by themselves. Forecast it with the calculator.",
-        icon: "snowflake",
+        body: "You pay per GB stored, so the bill only moves when your storage does. Forecast it with the calculator.",
+        icon: "bill",
       },
       {
         day: "Friday",
         moment: "\"I deleted the shared project folder.\" Ticket priority: urgent.",
+        usual: "Restore last night's backup, if there is one",
         feature: "Restore from the trash",
         body: "Deleted folders go to the trash first. Restore it, contents and all, and close the ticket.",
         icon: "trash",
@@ -816,9 +850,9 @@ export const TEAMS: TeamPage[] = [
         body: "ToteDrive runs in the browser on any computer, tablet or phone. No clients to deploy or patch.",
       },
       {
-        icon: "snowflake",
+        icon: "bill",
         title: "Costs that follow usage",
-        body: "Billing is per GB stored, and rarely opened files move to cheaper storage automatically.",
+        body: "Billing is per GB stored, with nothing to pay for space nobody is using.",
       },
       {
         icon: "trash",
@@ -826,7 +860,7 @@ export const TEAMS: TeamPage[] = [
         body: "Deleted files and folders go to the trash, where people can restore them themselves.",
       },
     ],
-    example: { gb: 1000, tier: "sometimes", scenario: "1 TB of company files" },
+    example: { gb: 1000, scenario: "1 TB of company files" },
     faqIntro: "What IT teams ask before they roll it out.",
     faqs: [
       {
@@ -860,18 +894,19 @@ export const TEAMS: TeamPage[] = [
     summary: "Handbooks for everyone, personnel files for a few, records kept for years.",
     metaTitle: "Cloud Storage for HR Teams | ToteDrive",
     metaDescription:
-      "Share handbooks and onboarding packs, keep personnel files limited to the right people, and keep records for years for less. Encrypted in transit and at rest.",
-    heading: "People files, shared carefully and kept for as long as you need",
+      "Share handbooks and onboarding packs, keep personnel files limited to the right people, and keep records for years in the Vault. Encrypted in transit and at rest.",
+    heading: "People files, shared carefully and kept for years",
     intro:
       "Handbooks everyone should read, personnel files only a few should see, and records you must keep for years. ToteDrive handles all three, without the worry.",
     answer:
-      "ToteDrive helps HR teams store and share people files with care. Share policies and onboarding packs view-only with everyone, keep personnel folders shared only with named HR staff, and take access back whenever roles change. Records you must keep for years can sit in the Vault, where rarely opened files cost less. Files are encrypted in transit and at rest.",
+      "ToteDrive helps HR teams store and share people files with care. Share policies and onboarding packs view-only with everyone, keep personnel folders shared only with named HR staff, and take access back whenever roles change. Records you must keep for years can sit in the Vault, apart from day-to-day files. Files are encrypted in transit and at rest.",
     facts: ["Encrypted in transit and at rest", "View-only policies", "A Vault for records"],
     weekHeading: "A week in HR",
     week: [
       {
         day: "Monday",
         moment: "A new hire starts and needs the handbook, the policies and their onboarding pack.",
+        usual: "Email a stack of PDFs and hope they find the right one",
         feature: "Share it, view-only",
         body: "Invite them by email. Everything appears under Shared with me, ready on their first morning.",
         icon: "users",
@@ -879,6 +914,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Tuesday",
         moment: "The leave policy changed. People must read the new one, not a copy saved months ago.",
+        usual: "Email the new policy and hope nobody keeps the old one",
         feature: "One copy for everyone",
         body: "Keep policies in one view-only folder. Update it once and everyone sees the new version.",
         icon: "eye",
@@ -886,6 +922,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Wednesday",
         moment: "A manager needs one employee's file for a review, and nothing else.",
+        usual: "Give the manager access to the whole HR drive",
         feature: "Share one folder, then take it back",
         body: "Share just that folder, view-only. Remove their access when the review is done.",
         icon: "shield",
@@ -893,6 +930,7 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Thursday",
         moment: "The training videos for next month's intake need to be ready.",
+        usual: "Split the videos up so they'll send",
         feature: "Video previews",
         body: "Upload training videos up to 5 GB each. New starters watch them in the browser.",
         icon: "upload",
@@ -900,8 +938,9 @@ export const TEAMS: TeamPage[] = [
       {
         day: "Friday",
         moment: "Records for people who left years ago still have to be kept.",
+        usual: "Leave them mixed in with everything else",
         feature: "A Vault for records",
-        body: "Keep them in the Vault, where files you rarely open cost less.",
+        body: "Keep them in the Vault, the space for files you rarely open but can't delete.",
         icon: "archive",
       },
     ],
@@ -926,8 +965,8 @@ export const TEAMS: TeamPage[] = [
       },
       {
         icon: "archive",
-        title: "Records, kept for less",
-        body: "Keep the records you're required to hold in the Vault, priced for files you rarely open.",
+        title: "A Vault for old records",
+        body: "Keep the records you're required to hold in the Vault, apart from day-to-day files.",
       },
       {
         icon: "search",
@@ -941,7 +980,7 @@ export const TEAMS: TeamPage[] = [
         body: "Deleted files and folders wait in the trash until you restore them or empty it.",
       },
     ],
-    example: { gb: 150, tier: "rarely", scenario: "150 GB of people files and records" },
+    example: { gb: 150, scenario: "150 GB of people files and records" },
     faqIntro: "What HR teams ask us first.",
     faqs: [
       {
@@ -954,7 +993,7 @@ export const TEAMS: TeamPage[] = [
       },
       {
         q: "Where do we keep records of former employees?",
-        a: "In the Vault, a separate space for files you must keep but rarely open, at a lower rate.",
+        a: "In the Vault, a separate space for files you must keep but rarely open.",
       },
       {
         q: "Can new starters watch training videos without downloading them?",

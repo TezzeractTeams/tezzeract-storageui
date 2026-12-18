@@ -10,6 +10,13 @@ import { cn } from "@/lib/utils";
 // Light. It listens to the cursor on the window (rather than on itself) so it never blocks
 // clicks on whatever it overlaps.
 
+/** The page, panel and row renders (public/images/solutions, product, teams, industries, rows) are drawn with
+ *  generous padding, so they are shown 30% larger than the box they sit in. Anything saved in those
+ *  folders gets the same size-up automatically. The scale is applied to the element that carries the
+ *  Hard Light blend, not to this component's outer box: a transform on the outer box would turn it into
+ *  its own stacking context and the blend would no longer reach the card or page behind the image. */
+const HERO_RENDER = /^\/images\/(solutions|product|teams|industries|rows)\//;
+
 interface FloatingImageProps {
   src: string;
   alt: string;
@@ -24,6 +31,7 @@ interface FloatingImageProps {
 
 export default function FloatingImage({ src, alt, className, index = 0, priority, sizes = "260px" }: FloatingImageProps) {
   const reduceMotion = useReducedMotion();
+  const grow = HERO_RENDER.test(src) ? 1.3 : 1;
   const boxRef = useRef<HTMLDivElement>(null);
 
   const spring = { stiffness: 120, damping: 20, mass: 0.7 };
@@ -72,7 +80,7 @@ export default function FloatingImage({ src, alt, className, index = 0, priority
       {/* Soft ambient glow behind the image */}
       <motion.div
         aria-hidden="true"
-        className="absolute inset-[12%] rounded-full bg-[#00A9EE]/15 blur-[50px]"
+        className={cn("absolute rounded-full bg-[#00A9EE]/15 blur-[50px]", grow > 1 ? "-inset-[4%]" : "inset-[12%]")}
         style={{ x: magnetX, y: magnetY }}
         animate={reduceMotion ? undefined : { scale: [0.9, 1.15, 0.9], opacity: [0.25, 0.45, 0.25] }}
         transition={{ duration: 5.5 + index * 0.7, ease: "easeInOut", repeat: Infinity }}
@@ -82,7 +90,7 @@ export default function FloatingImage({ src, alt, className, index = 0, priority
           its own stacking context, so the blend has to be here to reach what is behind the image. */}
       <motion.div
         className="h-full w-full will-change-transform mix-blend-hard-light"
-        style={{ x: magnetX, y: magnetY, rotate: magnetRotate }}
+        style={{ x: magnetX, y: magnetY, rotate: magnetRotate, scale: grow }}
       >
         {/* Continuous floating motion */}
         <motion.div

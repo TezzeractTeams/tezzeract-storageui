@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
 import FloatingImage from "@/components/landing/FloatingImage";
+import HeaderGlow from "@/components/landing/HeaderGlow";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractText } from "@/components/ui/TezzeractText";
 import {
@@ -24,11 +25,8 @@ export function ComparisonHero({
   secondary: ReactNode;
 }) {
   return (
-    <section className="relative overflow-x-clip px-6 pt-20 pb-10 text-center md:pt-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#00A9EE_0%,#00378A_55%,transparent_75%)] opacity-20 blur-3xl"
-      />
+    <section className="relative overflow-x-clip px-6 pt-32 pb-10 text-center md:pt-36">
+      <HeaderGlow />
 
       {/* Decorative renders beside the headline, as on the contact page; hidden on small screens. */}
       <FloatingImage
@@ -66,14 +64,14 @@ export function ComparisonHero({
 }
 
 /** "Where ToteDrive is different": three numbered cards. */
-export function Differences() {
+export function Differences({ items = DIFFERENCES }: { items?: readonly { title: string; body: string }[] }) {
   return (
     <section className="px-4 py-16 sm:px-6 lg:px-8">
       <h2 className="tz-heading text-center text-3xl md:text-[40px] md:leading-[1.15]">
         Where ToteDrive is different
       </h2>
       <ul className="mx-auto mt-10 grid max-w-5xl gap-3 sm:gap-4 md:grid-cols-3 xl:max-w-6xl">
-        {DIFFERENCES.map((item, i) => (
+        {items.map((item, i) => (
           <li
             key={item.title}
             className="rounded-[24px] border border-white/10 bg-white/[0.03] p-6 sm:rounded-[28px] sm:p-8"

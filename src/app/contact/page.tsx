@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/landing/Navbar";
+import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
 import ContactForm from "@/components/landing/ContactForm";
 import Cta from "@/components/landing/Cta";
@@ -38,11 +39,8 @@ export default function ContactPage() {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <section className="relative overflow-hidden px-6 pt-20 pb-24 md:pt-28">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#00A9EE_0%,#00378A_55%,transparent_75%)] opacity-20 blur-3xl"
-        />
+      <section className="relative overflow-hidden px-6 pt-32 pb-24 md:pt-36">
+        <HeaderGlow />
 
         {/* Decorative renders in the marked spots; hidden on small screens where they would crowd the form. */}
         <FloatingImage

@@ -6,18 +6,19 @@ import { motion, useReducedMotion, useSpring } from "motion/react";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractText } from "@/components/ui/TezzeractText";
 import SlidingNumber from "@/components/landing/SlidingNumber";
-import { TIERS, formatGb, type TierId } from "@/lib/pricing";
+import { formatGb, formatRate, monthlyPrice } from "@/lib/pricing";
 
-// Stand-in renders for the access cards; swap for dedicated ones later.
-const TIER_ART: Record<TierId, string> = {
-  rarely: "/images/security/shield.webp",
-  sometimes: "/images/how-it-works/upload.webp",
-  often: "/images/contact/at.webp",
-};
+/** What people store, with a typical size. Picking one moves the slider there; moving the slider
+ *  afterwards changes only the size, so the pick stays selected. */
+const PRESETS = [
+  { gb: 100, label: "Everyday documents", art: "/images/calculator/sometimes.webp" },
+  { gb: 1000, label: "Active projects", art: "/images/calculator/often.webp" },
+  { gb: 10000, label: "Company archive", art: "/images/calculator/rarely.webp" },
+];
 
-/** Access-card render with the same hover as the "How it works" step images: it floats, glows
+/** Size-card render with the same hover as the "How it works" step images: it floats, glows
  *  softly, and is pulled toward the cursor while the card is hovered. */
-function useTierArt({ src, active, index }: { src: string; active: boolean; index: number }) {
+function usePresetArt({ src, active, index }: { src: string; active: boolean; index: number }) {
   const reduceMotion = useReducedMotion();
   const boxRef = useRef<HTMLSpanElement>(null);
   const spring = { stiffness: 120, damping: 20, mass: 0.7 };
@@ -73,7 +74,7 @@ function useTierArt({ src, active, index }: { src: string; active: boolean; inde
               fill
               sizes="180px"
               className={`object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.45)] transition-all duration-500 ${
-                active ? "scale-100 opacity-100" : "scale-90 opacity-45"
+                active ? "scale-[1.3] opacity-100" : "scale-[1.17] opacity-45"
               }`}
             />
           </motion.span>
@@ -83,18 +84,18 @@ function useTierArt({ src, active, index }: { src: string; active: boolean; inde
   };
 }
 
-function TierCard({
-  tier,
+function PresetCard({
+  preset,
   index,
   active,
   onSelect,
 }: {
-  tier: (typeof TIERS)[number];
+  preset: (typeof PRESETS)[number];
   index: number;
   active: boolean;
   onSelect: () => void;
 }) {
-  const art = useTierArt({ src: TIER_ART[tier.id], active, index });
+  const art = usePresetArt({ src: preset.art, active, index });
   return (
     <label
       onMouseMove={art.onMove}
@@ -105,25 +106,27 @@ function TierCard({
     >
       <input
         type="radio"
-        name="access-frequency"
-        value={tier.id}
+        name="storage-preset"
+        value={preset.gb}
         checked={active}
         onChange={onSelect}
+        // Clicking the card that is already picked puts the slider back on its size.
+        onClick={onSelect}
         className="sr-only"
       />
-      <span className="block text-sm font-medium">{tier.label}</span>
-      <span className="mt-1 block text-xs opacity-50">{tier.hint}</span>
+      <span className="block text-sm font-medium">{preset.label}</span>
+      <span className="mt-1 block text-xs opacity-50">Around {formatGb(preset.gb)}</span>
       {art.art}
     </label>
   );
 }
 
-const MIN_GB = 10;
+const MIN_GB = 1;
 const MAX_GB = 10000;
 
 function sliderToGb(t: number) {
   const raw = MIN_GB * Math.pow(MAX_GB / MIN_GB, t / 100);
-  const step = raw < 100 ? 5 : raw < 1000 ? 10 : 100;
+  const step = raw < 10 ? 1 : raw < 100 ? 5 : raw < 1000 ? 10 : 100;
   return Math.min(MAX_GB, Math.max(MIN_GB, Math.round(raw / step) * step));
 }
 
@@ -132,36 +135,47 @@ function gbToSlider(gb: number) {
   return (100 * Math.log(gb / MIN_GB)) / Math.log(MAX_GB / MIN_GB);
 }
 
+/** The preset nearest to a size on the slider's scale. */
+const closestPreset = (gb: number) =>
+  PRESETS.reduce((best, p) =>
+    Math.abs(Math.log(p.gb / gb)) < Math.abs(Math.log(best.gb / gb)) ? p : best,
+  ).gb;
+
 interface CostCalculatorProps {
-  /** Starting size and access level, for pages that open on their own example. */
+  /** Starting size, for pages that open on their own example. */
   initialGb?: number;
-  initialTier?: TierId;
   intro?: string;
+  /** Leave out the heading and intro, for a page whose hero already introduces the calculator. */
+  bare?: boolean;
 }
 
 export default function CostCalculator({
-  initialGb,
-  initialTier = "sometimes",
-  intro = "Slide to the space you need and tell us how often you open your files. ToteDrive moves them to the right rate on its own.",
+  initialGb = 100,
+  intro = "Slide to the space you need and see what it costs. Your bill follows what you store, up or down.",
+  bare = false,
 }: CostCalculatorProps) {
-  const [position, setPosition] = useState(initialGb ? gbToSlider(initialGb) : 35);
-  const [tierId, setTierId] = useState<TierId>(initialTier);
+  const [position, setPosition] = useState(gbToSlider(initialGb));
+  const [picked, setPicked] = useState(() => closestPreset(initialGb));
 
   const gb = sliderToGb(position);
-  const tier = TIERS.find((t) => t.id === tierId)!;
-  const total = gb * tier.rate;
-  const totalText = total.toFixed(2);
+  const totalText = monthlyPrice(gb).toFixed(2);
 
   return (
-    <section id="calculator" className="px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl text-center">
-        <h2 className="tz-heading text-3xl md:text-[40px] md:leading-[1.15]">Estimate your monthly cost</h2>
-        <TezzeractText as="p" className="mx-auto mt-3 max-w-md opacity-70">
-          {intro}
-        </TezzeractText>
-      </div>
+    <section
+      id="calculator"
+      aria-label={bare ? "Estimate your monthly cost" : undefined}
+      className={`relative px-4 sm:px-6 lg:px-8 ${bare ? "pb-16" : "py-16"}`}
+    >
+      {!bare && (
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="tz-heading text-3xl md:text-[40px] md:leading-[1.15]">Estimate your monthly cost</h2>
+          <TezzeractText as="p" className="mx-auto mt-3 max-w-md opacity-70">
+            {intro}
+          </TezzeractText>
+        </div>
+      )}
 
-      <div className="mx-auto mt-10 grid max-w-5xl gap-px overflow-hidden rounded-[28px] border border-white/10 bg-white/10 sm:rounded-[36px] md:grid-cols-[1.2fr_1fr] lg:rounded-[40px] xl:max-w-6xl">
+      <div className={`mx-auto ${bare ? "" : "mt-10"} grid max-w-5xl gap-px overflow-hidden rounded-[28px] border border-white/10 bg-white/10 sm:rounded-[36px] md:grid-cols-[1.2fr_1fr] lg:rounded-[40px] xl:max-w-6xl`}>
         <div className="flex flex-col bg-[#161616] p-6 sm:p-8">
           <div className="flex items-baseline justify-between">
             <label htmlFor="storage-size" className="text-sm font-medium opacity-80">
@@ -182,20 +196,23 @@ export default function CostCalculator({
             aria-valuetext={formatGb(gb)}
           />
           <div className="mt-2 flex justify-between text-xs opacity-40">
-            <span>10 GB</span>
-            <span>10 TB</span>
+            <span>{formatGb(MIN_GB)}</span>
+            <span>{formatGb(MAX_GB)}</span>
           </div>
 
           <fieldset className="mt-8 flex flex-1 flex-col">
-            <legend className="text-sm font-medium opacity-80">How often do you access your files?</legend>
+            <legend className="text-sm font-medium opacity-80">What are you storing?</legend>
             <div className="mt-3 grid flex-1 gap-3 sm:grid-cols-3">
-              {TIERS.map((t, i) => (
-                <TierCard
-                  key={t.id}
-                  tier={t}
+              {PRESETS.map((preset, i) => (
+                <PresetCard
+                  key={preset.gb}
+                  preset={preset}
                   index={i}
-                  active={tierId === t.id}
-                  onSelect={() => setTierId(t.id)}
+                  active={picked === preset.gb}
+                  onSelect={() => {
+                    setPicked(preset.gb);
+                    setPosition(gbToSlider(preset.gb));
+                  }}
                 />
               ))}
             </div>
@@ -210,12 +227,12 @@ export default function CostCalculator({
               <dd>{formatGb(gb)}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="font-medium opacity-60">Access</dt>
-              <dd>{tier.label}</dd>
+              <dt className="font-medium opacity-60">Works out at</dt>
+              <dd>{formatRate(gb)}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="font-medium opacity-60">Rate</dt>
-              <dd>${tier.rate.toFixed(3)} / GB</dd>
+              <dt className="font-medium opacity-60">Space you don&apos;t use</dt>
+              <dd>Free</dd>
             </div>
           </dl>
 
@@ -226,7 +243,7 @@ export default function CostCalculator({
             </p>
             <p className="mt-1 font-sans text-xs opacity-50">a month</p>
             <span className="sr-only" aria-live="polite">
-              {`Estimated cost: $${totalText} a month for ${formatGb(gb)}, accessed ${tier.label.toLowerCase()}.`}
+              {`Estimated cost: $${totalText} a month for ${formatGb(gb)}.`}
             </span>
           </div>
 

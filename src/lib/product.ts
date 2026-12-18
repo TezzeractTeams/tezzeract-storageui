@@ -22,7 +22,7 @@ export const PRODUCT_PAGES: Solution[] = [
     metaTitle: "Share Files and Folders Online | ToteDrive",
     metaDescription:
       "Share a file or a whole folder by email invite or link. Choose viewer or editor, and take access back at any time. Pay only for the space your files use.",
-    heading: "Share a file or a whole folder, and stay in control of who sees it",
+    heading: "Share a folder, and stay in control of who sees it",
     intro:
       "Invite people by email or send a link. Decide whether they can only look or edit too, and take access back whenever the work is done.",
     problemsHeading: "When sharing gets awkward",
@@ -36,20 +36,20 @@ export const PRODUCT_PAGES: Solution[] = [
       {
         title: "Invite by email, or send a link",
         body: "Type an email address to give someone access, or copy a link for anyone you want to send it to. Either way it's one folder, not fifteen attachments.",
-        image: ART.at,
+        image: "/images/rows/row-link.webp",
       },
       {
         title: "Viewer or editor, your choice",
         body: "Decide whether people can only look at what you share or change it too. You can switch someone's role later without sharing anything again.",
-        image: ART.chat,
+        image: "/images/rows/row-roles.webp",
       },
       {
         title: "Take access back",
         body: "Project finished, or sent to the wrong person? Remove them, or turn the link off. The files stay exactly where they are, and still yours.",
-        image: ART.shield,
+        image: "/images/rows/row-access.webp",
       },
     ],
-    example: { gb: 100, tier: "sometimes", scenario: "100 GB of shared project files" },
+    example: { gb: 100, scenario: "100 GB of shared project files" },
     faqIntro: "What people ask before they share.",
     faqs: [
       {
@@ -66,7 +66,7 @@ export const PRODUCT_PAGES: Solution[] = [
       },
     ],
     related: ["collaborate", "organize"],
-    image: ART.at,
+    image: "/images/product/hero-share-files.webp",
   },
   {
     slug: "collaborate",
@@ -90,20 +90,20 @@ export const PRODUCT_PAGES: Solution[] = [
       {
         title: "Everyone in the same folder",
         body: "Invite colleagues by email and they work in the same files, instead of passing copies back and forth.",
-        image: ART.chat,
+        image: "/images/rows/row-folders.webp",
       },
       {
         title: "A role for each person",
         body: "Give people just what they need: view only, or edit as well. Change it later, one person at a time.",
-        image: ART.shield,
+        image: "/images/rows/row-roles.webp",
       },
       {
         title: "Shared with me, all in one place",
         body: "Everything others have shared with you sits in its own section, apart from your own files.",
-        image: ART.signup,
+        image: "/images/rows/row-shared-inbox.webp",
       },
     ],
-    example: { gb: 250, tier: "often", scenario: "250 GB of active team project files" },
+    example: { gb: 250, scenario: "250 GB of active team project files" },
     faqIntro: "What teams ask before they start.",
     faqs: [
       {
@@ -120,7 +120,7 @@ export const PRODUCT_PAGES: Solution[] = [
       },
     ],
     related: ["share-files", "organize"],
-    image: ART.chat,
+    image: "/images/product/hero-collaborate.webp",
   },
   {
     slug: "organize",
@@ -130,7 +130,7 @@ export const PRODUCT_PAGES: Solution[] = [
     metaTitle: "Organize Your Files Online | ToteDrive",
     metaDescription:
       "Keep files in folders you can colour, move and rename, find anything with search filters, and restore what you delete by mistake.",
-    heading: "Find any file in seconds, and get back what you delete by mistake",
+    heading: "Find any file fast, and restore what you delete",
     intro:
       "Folders you can colour, search that filters by type, date and owner, and a trash where deleted files wait until you're sure.",
     problemsHeading: "When the drive turns into a junk drawer",
@@ -144,20 +144,20 @@ export const PRODUCT_PAGES: Solution[] = [
       {
         title: "Folders that are easy to tell apart",
         body: "Colour your folders, rename them, and drag files between them. View everything as a grid or a list, sorted by name or size.",
-        image: ART.upload,
+        image: "/images/rows/row-folders.webp",
       },
       {
         title: "Search that narrows things down",
         body: "Search by name, then filter by type (documents, spreadsheets, PDFs, images, videos), by date, or by who owns the file.",
-        image: ART.signup,
+        image: "/images/rows/row-search.webp",
       },
       {
         title: "Deleted by mistake? Restore it",
         body: "Deleted files and folders go to the trash first. Restore them in a click, or empty the trash when you're sure.",
-        image: ART.shield,
+        image: "/images/rows/row-shared-inbox.webp",
       },
     ],
-    example: { gb: 500, tier: "sometimes", scenario: "500 GB of mixed company files" },
+    example: { gb: 500, scenario: "500 GB of mixed company files" },
     faqIntro: "What people ask about keeping things tidy.",
     faqs: [
       {
@@ -174,7 +174,7 @@ export const PRODUCT_PAGES: Solution[] = [
       },
     ],
     related: ["share-files", "collaborate"],
-    image: ART.upload,
+    image: "/images/product/hero-organize.webp",
   },
 ];
 

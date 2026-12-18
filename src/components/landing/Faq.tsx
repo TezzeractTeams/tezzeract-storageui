@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
+import { CornerArrow } from "@/components/ui/CornerArrow";
 import { motion, useReducedMotion } from "motion/react";
 import { TezzeractText } from "@/components/ui/TezzeractText";
 
@@ -30,8 +31,8 @@ const FAQS = [
     a: "Any with a web browser: computer, tablet or phone. There is nothing to install, and every device opens the same files.",
   },
   {
-    q: "Do I have to choose which files go to cheaper storage?",
-    a: "No. Files you stop opening move to colder storage on their own, at a lower rate.",
+    q: "Does it matter how often I open my files?",
+    a: "No. There is one price list, based on how much you store. A file you open every day and one you haven't opened in years are charged the same way.",
   },
   {
     q: "Can I get a deleted file back?",
@@ -39,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Where can I see what I'm going to pay?",
-    a: "Use the cost calculator on this page to estimate your monthly bill from how much you store and how often you access it.",
+    a: "Use the cost calculator on this page to estimate your monthly bill from how much you store.",
   },
 ];
 
@@ -148,9 +149,9 @@ export default function Faq({
           </p>
           <Link
             href="/contact"
-            className="shrink-0 text-sm font-medium text-white transition-colors hover:text-[#B6E6FA] sm:text-base"
+            className="group inline-flex shrink-0 items-center gap-2.5 text-sm font-thin text-white transition-colors hover:text-[#B6E6FA] sm:text-base"
           >
-            Write to our team →
+            Write to our team <CornerArrow />
           </Link>
         </div>
       </div>

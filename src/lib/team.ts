@@ -1,5 +1,5 @@
 // The people shown on the Company page.
-// Names and roles are from tezzeract.com. Photos are still a stand-in.
+// Names are from tezzeract.com; roles as given by the team.
 // Photos go in public/images/team/ as portrait (2:3) head-and-shoulders images, e.g.
 // photo: "/images/team/jane.webp". Remove the background (transparent PNG or WebP) so the card's
 // blue spotlight shows behind the person.
@@ -7,23 +7,27 @@
 export interface TeamMember {
   name: string;
   role: string;
-  /** One short, personal line, shown when the card is hovered or focused. Leave out until the person has written one. */
-  line?: string;
+  /** One short, personal line, shown when the card is hovered or focused. */
+  line: string;
   photo?: string;
 }
 
-export const TEAM: TeamMember[] = [
-  { name: "Shanilka Rajapaksha", role: "Founder" },
-  { name: "Nataly Undugodage", role: "Head of People & Culture" },
-  { name: "Laura Sardinha", role: "Consultant Marketing & PR" },
-  { name: "Nipun Koshalya", role: "Product, Human Interaction & Motion Design Specialist" },
-  { name: "Oneli Kumarasinghe", role: "Web Development & E-commerce Specialist" },
-  { name: "Wehan Himsara", role: "Software Engineer" },
-  { name: "Sakith Seneviratne", role: "Associate Software Engineer" },
-].map((person) => ({
+/** Shown for anyone without a line. The lines below are DRAFTS written for the team: each person
+ *  should approve or rewrite their own before launch. */
+const PLACEHOLDER_LINE = "One line about what they care about, in their own words.";
+
+const PEOPLE: { name: string; role: string; photo: string; line?: string }[] = [
+  { name: "Shanilka Rajapaksha", role: "Founder", photo: "/images/team/shanilka.webp", line: "You should only pay for what you actually keep." },
+  { name: "Nataly Undugodage", role: "People & Operations", photo: "/images/team/nataly.webp", line: "Good work starts when nobody is hunting for a file." },
+  { name: "Nipun Koshalya", role: "Head of Product", photo: "/images/team/nipun.webp", line: "If it needs a manual, we have not finished designing it." },
+  { name: "Oneli Kumarasinghe", role: "Onboarding & Technical Support", photo: "/images/team/oneli.webp", line: "No question is too small. Ask, and we will sort it out." },
+  { name: "Wehan Himsara", role: "Head of Engineering", photo: "/images/team/wehan.webp", line: "The best engineering is the kind you never have to think about." },
+  { name: "Sakith Seneviratne", role: "Integrations & DevOps", photo: "/images/team/sakith.webp", line: "Your tools should talk to each other, so you do not have to." },
+];
+
+export const TEAM: TeamMember[] = PEOPLE.map((person) => ({
   ...person,
-  // One stand-in photo on every card until the real ones arrive.
-  photo: "/images/team/member.webp",
+  line: person.line ?? PLACEHOLDER_LINE,
 }));
 
 /** "Jane Doe" → "JD"; shown on testimonials and client pills until a photo is added. */

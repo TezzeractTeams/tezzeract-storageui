@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractText } from "@/components/ui/TezzeractText";
-import ThemeToggle from "@/components/landing/ThemeToggle";
 import { NAV_LINKS, NAV_MENUS, type NavGroup, type NavMenu } from "@/lib/navigation";
 
 const LINK = "opacity-80 transition-opacity hover:opacity-100";
@@ -23,17 +22,27 @@ function Soon() {
 function Group({ group, onNavigate }: { group: NavGroup; onNavigate: () => void }) {
   return (
     <div>
-      <p className="text-sm font-medium text-white/45">{group.heading}</p>
-      <ul className="mt-2">
-        {group.items.map((item) => (
-          <li key={item.label}>
+      <p className="px-2 text-sm font-medium text-white/45">{group.heading}</p>
+      <ul className="mt-4 space-y-1.5">
+        {group.items.map(({ label, href, soon, icon: Icon }) => (
+          <li key={label}>
             <Link
-              href={item.href}
+              href={href}
               onClick={onNavigate}
-              className="block py-1.5 text-[15px] font-light text-white transition-colors hover:text-[#B6E6FA]"
+              className="group flex min-h-11 items-center gap-3.5 rounded-xl px-2 py-1.5 text-[15px] font-light text-white transition-colors hover:bg-white/[0.07]"
             >
-              {item.label}
-              {item.soon && <Soon />}
+              {Icon && (
+                <span
+                  aria-hidden
+                  className="grid size-8 shrink-0 place-items-center rounded-[10px] border border-white/10 bg-white/[0.06] text-[#B6E6FA] transition-colors group-hover:text-white"
+                >
+                  <Icon className="size-4" strokeWidth={1.5} />
+                </span>
+              )}
+              <span>
+                {label}
+                {soon && <Soon />}
+              </span>
             </Link>
           </li>
         ))}
@@ -99,11 +108,11 @@ function DesktopMenu({
       {/* Always in the page (only hidden), so search engines can follow the links. */}
       <div
         id={panelId}
-        className={`absolute inset-x-0 top-full border-y border-white/10 bg-[#111111]/95 shadow-2xl shadow-black/60 backdrop-blur-xl transition-all duration-200 ${
+        className={`absolute inset-x-0 top-full mt-2 rounded-[15px] tz-menu-panel border border-white/10 bg-[rgba(17,17,17,0.72)] shadow-[0_16px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-200 before:absolute before:inset-x-0 before:-top-2 before:h-2 before:content-[''] ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <div className="mx-auto grid max-w-4xl grid-cols-3 gap-10 px-6 py-7">
+        <div className="mx-auto grid max-w-5xl grid-cols-3 gap-12 px-6 py-9">
           {menu.groups.map((group) => (
             <Group key={group.heading} group={group} onNavigate={onNavigate} />
           ))}
@@ -191,17 +200,24 @@ export default function Navbar() {
         borderRadius: lerp(0, 15),
         paddingLeft: lerp(24, 20),
         paddingRight: lerp(24, 5),
-        background: `rgba(17, 17, 17, ${lerp(0, 0.8)})`,
-        backdropFilter: `blur(${lerp(0, 10)}px)`,
-        borderColor: `rgba(255, 255, 255, ${lerp(0, 0.1)})`,
-        boxShadow: `0 16px 48px rgba(0, 0, 0, ${lerp(0, 0.5)}), 0 1px 0 rgba(255, 255, 255, ${lerp(0, 0.08)}) inset`,
       }}
-      className="fixed left-1/2 z-50 flex gap-6 -translate-x-1/2 items-center justify-between border border-solid [--pw0:94%] [--pw:94%] lg:[--pw0:80%] lg:[--pw:56%]"
+      className="fixed left-1/2 z-50 flex gap-6 -translate-x-1/2 items-center justify-between [--pw0:94%] [--pw:94%] lg:[--pw0:max(80%,770px)] lg:[--pw:max(56%,770px)]"
     >
+      {/* The pill's glass is its own layer: a backdrop-filter on the nav would stop the menus inside it from blurring. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 border border-solid"
+        style={{
+          borderRadius: "inherit",
+          background: `rgba(17, 17, 17, ${lerp(0, 0.8)})`,
+          backdropFilter: `blur(${lerp(0, 10)}px)`,
+          borderColor: `rgba(255, 255, 255, ${lerp(0, 0.1)})`,
+          boxShadow: `0 16px 48px rgba(0, 0, 0, ${lerp(0, 0.5)}), 0 1px 0 rgba(255, 255, 255, ${lerp(0, 0.08)}) inset`,
+        }}
+      />
       <Link href="/">
-        <TezzeractText as="span" className="cursor-pointer font-semibold">
-          ToteDrive
-        </TezzeractText>
+        <img src="/images/brand/totedrive-full-gradient-icon-white-text.svg" alt="ToteDrive" width={103} height={16} className="tz-logo-dark h-4 w-auto shrink-0" />
+        <img src="/images/brand/totedrive-full-gradient.svg" alt="ToteDrive" width={103} height={16} className="tz-logo-light h-4 w-auto shrink-0" />
       </Link>
 
       <div className="flex items-center gap-4 text-sm md:gap-6">
@@ -216,9 +232,8 @@ export default function Navbar() {
         {NAV_LINKS.after.map((link) => (
           <TopLink key={link.href} {...link} />
         ))}
-        <ThemeToggle />
         <a href="#get-started">
-          <TezzeractButton className="h-9 max-h-9 px-4 py-2 text-[13px] before:rounded-[inherit]" style={{ borderRadius: lerp(12, 15) }}>Join the waitlist</TezzeractButton>
+          <TezzeractButton className="h-9 max-h-9 px-4 py-2 text-base font-normal tracking-[-0.03em] before:rounded-[inherit]" style={{ borderRadius: lerp(12, 15) }}>Join the waitlist</TezzeractButton>
         </a>
         <button
           type="button"
@@ -236,7 +251,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100svh-72px)] overflow-y-auto border-y border-white/10 bg-[#111111] px-6 py-3 shadow-2xl shadow-black/60 md:hidden"
+          className="absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-96px)] overflow-y-auto rounded-[15px] tz-menu-panel border border-white/10 bg-[rgba(17,17,17,0.72)] shadow-[0_16px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl backdrop-saturate-150 px-5 py-3 md:hidden"
         >
           <ul>
             {[NAV_LINKS.before, [product], NAV_LINKS.between, [solutions], NAV_LINKS.after].map((part, i) => (

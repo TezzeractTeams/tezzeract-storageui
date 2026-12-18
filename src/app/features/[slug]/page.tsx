@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const competitor = find((await params).slug);
   if (!competitor) return {};
   const title = `ToteDrive vs. ${competitor.name} — pay for what you store`;
-  const description = `How ToteDrive compares with ${competitor.name}: pay per GB for the space you use, a lower rate for files you rarely open, and no plan to outgrow.`;
+  const description = `How ToteDrive compares with ${competitor.name}: pay per GB for the space you use, nothing for space you don't use, and no plan to outgrow.`;
   const url = comparisonPath(competitor.slug);
   return {
     title,
@@ -63,7 +63,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
         <ComparisonLinks exclude={competitor.key} />
       </section>
 
-      <Differences />
+      <Differences items={competitor.differences} />
 
       <Cta calculatorHref="/#calculator" />
       <Footer />

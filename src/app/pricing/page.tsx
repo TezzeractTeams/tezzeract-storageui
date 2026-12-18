@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/landing/Navbar";
+import HeaderGlow from "@/components/landing/HeaderGlow";
 import Footer from "@/components/landing/Footer";
 import PricingComparison from "@/components/landing/Pricing";
 import CostCalculator from "@/components/landing/CostCalculator";
@@ -20,12 +21,11 @@ export default function PricingPage() {
       <Navbar />
 
       {/* Hero Header */}
-      <section className="relative px-6 pt-20 pb-12 text-center md:pt-28 md:pb-16 overflow-hidden">
+      {/* overflow-x-clip, not overflow-hidden: the glow may run on below the hero and fade out behind the
+          calculator instead of stopping at a hard line. */}
+      <section className="relative overflow-x-clip px-6 pt-32 pb-10 text-center md:pt-36 md:pb-12">
         {/* Subtle radial ambient glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#00A9EE_0%,#00378A_55%,transparent_75%)] opacity-20 blur-3xl"
-        />
+        <HeaderGlow />
 
         <div className="relative mx-auto max-w-4xl">
           <h1 className="tz-heading text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.12]">
@@ -37,8 +37,8 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Interactive Cost Calculator */}
-      <CostCalculator />
+      {/* Interactive Cost Calculator, straight under the hero (the hero already says what it's for). */}
+      <CostCalculator bare />
 
       {/* Side-by-Side Comparison with interactive magnetic chips */}
       <PricingComparison />

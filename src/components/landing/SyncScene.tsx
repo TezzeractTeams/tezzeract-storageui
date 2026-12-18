@@ -9,9 +9,9 @@ import {
   deviceUnit,
   type SyncDevice,
 } from "@/components/landing/heroSceneMath";
-import { FOLDER_FRONT_PATH } from "@/components/landing/folderShape";
+import DriveApp from "@/components/product/DriveApp";
 
-// "Sync across devices" scene: three devices, each showing the folder, line up
+// "Sync across devices" scene: three devices, each running ToteDrive, line up
 // under the docked folder and beams of light connect them. Rendered inside the
 // hero's pinned stage (see HeroNew).
 
@@ -22,29 +22,42 @@ interface SceneProps {
   stageH: MotionValue<number>;
 }
 
-/** Small copy of the folder with one file peeking out, shown on each device screen. */
-function MiniFolder({ className = "" }: { className?: string }) {
+/**
+ * A device's display: ToteDrive laid out at `appWidth` px wide, then scaled down to fit. A smaller
+ * appWidth gives a bigger, more readable picture of less of the app.
+ */
+function Screen({
+  width,
+  height,
+  appWidth,
+  ...app
+}: {
+  width: number;
+  height: number;
+  appWidth: number;
+  rail?: boolean;
+  gridClassName?: string;
+}) {
+  const scale = width / appWidth;
   return (
-    <span className={`relative block h-[34px] w-[44px] ${className}`}>
-      <span className="absolute inset-x-0 bottom-0 h-[30px] rounded-md bg-neutral-900" />
-      <span className="absolute bottom-[10px] left-1/2 flex h-[24px] w-[32px] -translate-x-1/2 flex-col gap-[2px] rounded-[4px] bg-white p-[3px] shadow-sm">
-        <span className="h-[3px] w-3/5 rounded-full bg-neutral-300" />
-        <span className="h-[2px] w-full rounded-full bg-neutral-200" />
-      </span>
-      <svg className="absolute inset-x-0 bottom-0 h-[25px] w-full" viewBox="0 0 180 112" preserveAspectRatio="none">
-        <path d={FOLDER_FRONT_PATH} fill="#262626" />
-      </svg>
+    <span className="relative block overflow-hidden rounded-[inherit]" style={{ width, height }}>
+      <div
+        className="pointer-events-none absolute left-0 top-0 origin-top-left overflow-hidden"
+        style={{ width: appWidth, height: height / scale, transform: `scale(${scale})` }}
+      >
+        <DriveApp {...app} />
+      </div>
     </span>
   );
 }
 
-const SCREEN = "flex items-center justify-center bg-[linear-gradient(180deg,#f4f4f5_0%,#e9e9eb_100%)]";
-
 function Laptop() {
   return (
     <span className="flex h-[110px] w-[200px] flex-col items-center">
-      <span className={`h-[101px] w-[176px] rounded-t-[10px] border-[4px] border-b-[5px] border-neutral-700 ${SCREEN}`}>
-        <MiniFolder />
+      <span className="block h-[101px] w-[176px] rounded-t-[10px] border-[4px] border-b-[5px] border-neutral-700 bg-neutral-700">
+        <span className="block overflow-hidden rounded-t-[6px]">
+          <Screen width={168} height={92} appWidth={760} gridClassName="@min-[680px]:grid-cols-3" />
+        </span>
       </span>
       <span className="relative h-[9px] w-full rounded-b-[10px] rounded-t-[2px] bg-neutral-700">
         <span className="absolute left-1/2 top-0 h-[3px] w-9 -translate-x-1/2 rounded-b bg-neutral-500" />
@@ -55,19 +68,23 @@ function Laptop() {
 
 function Tablet() {
   return (
-    <span className={`relative h-[124px] w-[180px] rounded-[16px] border-[6px] border-neutral-700 ${SCREEN}`}>
+    <span className="relative block h-[124px] w-[180px] rounded-[16px] border-[6px] border-neutral-700 bg-neutral-700">
       <span className="absolute -top-[8px] right-7 h-[2px] w-5 rounded-full bg-neutral-600" />
-      <MiniFolder />
+      <span className="block overflow-hidden rounded-[10px]">
+        <Screen width={168} height={112} appWidth={680} rail gridClassName="@min-[680px]:grid-cols-3" />
+      </span>
     </span>
   );
 }
 
 function Phone() {
   return (
-    <span className={`relative h-[170px] w-[96px] rounded-[22px] border-[6px] border-neutral-700 ${SCREEN}`}>
+    <span className="relative block h-[170px] w-[96px] rounded-[22px] border-[6px] border-neutral-700 bg-neutral-700">
       <span className="absolute -right-[8px] top-12 h-7 w-[2px] rounded-full bg-neutral-600" />
-      <MiniFolder className="scale-[1.25]" />
-      <span className="absolute bottom-[5px] left-1/2 h-[3px] w-8 -translate-x-1/2 rounded-full bg-neutral-400" />
+      <span className="block overflow-hidden rounded-[16px]">
+        <Screen width={84} height={158} appWidth={310} />
+      </span>
+      <span className="absolute bottom-[4px] left-1/2 h-[2px] w-8 -translate-x-1/2 rounded-full bg-neutral-400" />
     </span>
   );
 }
@@ -82,7 +99,12 @@ function Device({ device, syncP, stageW, stageH }: SceneProps & { device: SyncDe
   const scale = useTransform(() => deviceUnit(stageW.get()));
 
   return (
-    <motion.div aria-hidden className="absolute left-0 top-0 z-[22] h-0 w-0" style={{ x, y, scale }}>
+    // will-change: the live app on each screen is costly to repaint, so the browser keeps it as a layer.
+    <motion.div
+      aria-hidden
+      className="absolute left-0 top-0 z-[22] h-0 w-0 will-change-transform"
+      style={{ x, y, scale }}
+    >
       <span className="absolute left-0 top-0 flex -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_18px_30px_rgba(0,0,0,0.55)]">
         <Mockup />
       </span>

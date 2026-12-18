@@ -342,14 +342,14 @@ export const SYNC_DEVICES: SyncDevice[] = [
 ];
 
 /** Device size multiplier for the current stage width. */
-export const deviceUnit = (width: number) => (isMobile(width) ? 0.52 : 1);
+export const deviceUnit = (width: number) => (isMobile(width) ? 0.52 : Math.min(1.3, width / 660));
 
 /** Place of a device in the row under the docked folder (centre and top edge, from the top-left). */
 export function deviceRow(device: SyncDevice, width: number, height: number) {
   const unit = deviceUnit(width);
   const bottom = descriptionTop(width, height) - (isMobile(width) ? 18 : 24);
   return {
-    x: width / 2 + device.slot * (isMobile(width) ? 0.55 : 1),
+    x: width / 2 + device.slot * (isMobile(width) ? 0.55 : unit * 1.04),
     y: bottom - (device.size[1] * unit) / 2,
     top: bottom - device.size[1] * unit,
   };

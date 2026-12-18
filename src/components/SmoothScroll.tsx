@@ -16,6 +16,8 @@ export default function SmoothScroll() {
       lerp: 0.05, // glide strength: lower = smoother and floatier, higher = snappier
       wheelMultiplier: 0.9, // distance per mouse-wheel tick
     });
+    // Shared so sections can glide to a point (see scrollToElement in lib/scroll.ts).
+    (window as Window & { __lenis?: Lenis }).__lenis = lenis;
     let frame = requestAnimationFrame(function raf(time) {
       lenis.raf(time);
       frame = requestAnimationFrame(raf);
@@ -23,6 +25,7 @@ export default function SmoothScroll() {
 
     return () => {
       cancelAnimationFrame(frame);
+      delete (window as Window & { __lenis?: Lenis }).__lenis;
       lenis.destroy();
     };
   }, []);

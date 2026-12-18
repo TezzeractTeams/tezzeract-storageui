@@ -1,12 +1,12 @@
-import { Archive, FolderUp, Search, Share2, Snowflake, Trash2 } from "lucide-react";
+import { Archive, FolderUp, ReceiptText, Search, Share2, Trash2 } from "lucide-react";
 
 // What ToteDrive does today. Every line here was checked against the ToteDrive app; add a feature only
 // once it is really in the product.
 const FEATURES = [
   {
-    Icon: Snowflake,
-    title: "Old files get cheaper by themselves",
-    desc: "Stop opening a file and it moves to colder storage, at a lower rate. No sorting, no settings.",
+    Icon: ReceiptText,
+    title: "One price for every file",
+    desc: "Your bill depends on how much you store, not on which files they are or how often you open them.",
   },
   {
     Icon: Archive,
