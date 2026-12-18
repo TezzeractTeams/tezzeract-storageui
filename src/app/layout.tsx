@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./light-preview.css";
+import "./app-window.css";
 import { Figtree } from "next/font/google";
 import { cn } from "@/lib/utils";
 import SmoothScroll from "@/components/SmoothScroll";

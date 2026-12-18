@@ -85,7 +85,7 @@ function DesktopMenu({
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
     >
-      <div className={`flex items-center gap-1 text-base tracking-[-0.03em] text-white ${LINK}`}>
+      <div className={`flex items-center gap-1 font-sans text-[14px] font-normal leading-6 tracking-[-0.03em] text-white ${LINK}`}>
         {menu.href && (
           <Link href={menu.href} onClick={onNavigate}>
             {menu.label}
@@ -98,7 +98,7 @@ function DesktopMenu({
           aria-label={menu.href ? `${menu.label} menu` : undefined}
           // A mouse click must not close what hovering has just opened.
           onClick={(e) => setOpen(e.detail > 0 && hovering.current ? true : !open)}
-          className="flex cursor-pointer items-center gap-1"
+          className="flex cursor-pointer items-center gap-1 font-[inherit] text-[length:inherit] leading-[inherit] tracking-[inherit]"
         >
           {!menu.href && menu.label}
           <ChevronDown aria-hidden className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
@@ -124,7 +124,7 @@ function DesktopMenu({
 
 function TopLink({ label, href }: { label: string; href: string }) {
   return (
-    <TezzeractText as="span" className={`${LINK} hidden md:inline`}>
+    <TezzeractText as="span" className={`${LINK} hidden text-[14px] md:inline`}>
       <Link href={href}>{label}</Link>
     </TezzeractText>
   );
@@ -215,10 +215,13 @@ export default function Navbar() {
           boxShadow: `0 16px 48px rgba(0, 0, 0, ${lerp(0, 0.5)}), 0 1px 0 rgba(255, 255, 255, ${lerp(0, 0.08)}) inset`,
         }}
       />
-      <Link href="/">
-        <img src="/images/brand/totedrive-full-gradient-icon-white-text.svg" alt="ToteDrive" width={103} height={16} className="tz-logo-dark h-4 w-auto shrink-0" />
-        <img src="/images/brand/totedrive-full-gradient.svg" alt="ToteDrive" width={103} height={16} className="tz-logo-light h-4 w-auto shrink-0" />
-      </Link>
+      {/* Logo and the button each take an equal share, so the links between them sit in the centre. */}
+      <div className="flex flex-1 items-center">
+        <Link href="/">
+          <img src="/images/brand/totedrive-full-gradient-icon-white-text.svg" alt="ToteDrive" width={103} height={16} className="tz-logo-dark h-4 w-auto shrink-0" />
+          <img src="/images/brand/totedrive-full-gradient.svg" alt="ToteDrive" width={103} height={16} className="tz-logo-light h-4 w-auto shrink-0" />
+        </Link>
+      </div>
 
       <div className="flex items-center gap-4 text-sm md:gap-6">
         {NAV_LINKS.before.map((link) => (
@@ -232,8 +235,11 @@ export default function Navbar() {
         {NAV_LINKS.after.map((link) => (
           <TopLink key={link.href} {...link} />
         ))}
+      </div>
+
+      <div className="flex flex-1 items-center justify-end gap-4 text-sm md:gap-6">
         <a href="#get-started">
-          <TezzeractButton className="h-9 max-h-9 px-4 py-2 text-base font-normal tracking-[-0.03em] before:rounded-[inherit]" style={{ borderRadius: lerp(12, 15) }}>Join the waitlist</TezzeractButton>
+          <TezzeractButton className="h-9 max-h-9 px-4 py-2 text-[14px] font-normal tracking-[-0.03em] before:rounded-[inherit]" style={{ borderRadius: lerp(12, 15) }}>Join the waitlist</TezzeractButton>
         </a>
         <button
           type="button"

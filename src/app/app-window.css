@@ -1,0 +1,219 @@
+/* The product window in the hero: ToteDrive's own interface, in its dark and light looks.
+   Dark is the default; html.tz-light (set by the navbar toggle) switches to the light look.
+   Folder and file card styles are the app's (app/app/globals.css), kept under the same class names. */
+
+.tz-app {
+  --tz-text: #f5f5f5;
+  --tz-text-secondary: #a0a0a0;
+  --tz-ink-soft: #b4b8c2;
+  --tz-gray: #8b909c;
+  --tz-gray-line: rgba(255, 255, 255, 0.08);
+  --tz-gray-soft: rgba(255, 255, 255, 0.06);
+  --tz-surface: #1a1a1a;
+  --tz-border: rgba(255, 255, 255, 0.1);
+  --tz-search-bg: #1f1f1f;
+  --tz-workspace-bg: rgba(16, 17, 19, 0.4);
+  --tz-workspace-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --tz-btn-text: #d1d5db;
+  --tz-tag-bg: rgba(255, 255, 255, 0.03);
+  --tz-tag-current: #ffffff;
+  --tz-range-from: #5d6068;
+  --tz-range-to: #b4b7bf;
+  --tz-folder-drop-shadow: rgba(0, 0, 0, 0.28);
+  --tz-win-bg:
+    radial-gradient(800px 640px at 0% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 62%),
+    radial-gradient(900px 640px at 35% 108%, rgba(255, 255, 255, 0.07) 0%, transparent 60%),
+    linear-gradient(160deg, #28292d 0%, #1f2024 55%, #18191c 100%);
+  --tz-win-bar: #1a1a1a;
+  --tz-win-line: rgba(255, 255, 255, 0.08);
+  --tz-win-search: #262626;
+  --tz-win-frame: #0d1626;
+  --tz-win-frame-line: rgba(255, 255, 255, 0.1);
+  --tz-win-frame-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+  --tz-win-glow: radial-gradient(closest-side, rgba(0, 169, 238, 0.35), rgba(0, 55, 138, 0.15) 60%, transparent);
+}
+html.tz-light .tz-app {
+  --tz-text: #111111;
+  --tz-text-secondary: #6b7280;
+  --tz-ink-soft: #565b68;
+  --tz-gray: #9a9fac;
+  --tz-gray-line: #eceef2;
+  --tz-gray-soft: #f1f2f5;
+  --tz-surface: #ffffff;
+  --tz-border: #e5e7eb;
+  --tz-search-bg: #eef2f7;
+  --tz-workspace-bg: rgba(255, 255, 255, 0.62);
+  --tz-workspace-ring: inset 0 0 0 1px rgba(0, 55, 138, 0.06);
+  --tz-btn-text: #374151;
+  --tz-tag-bg: #e4e6ea;
+  --tz-tag-current: #14161a;
+  --tz-range-from: #c3c6ce;
+  --tz-range-to: #6b6f78;
+  --tz-folder-drop-shadow: rgba(20, 24, 40, 0.07);
+  --tz-win-bg: #f5f7fa;
+  --tz-win-bar: #ffffff;
+  --tz-win-line: rgba(0, 0, 0, 0.06);
+  --tz-win-search: #eef2f7;
+  --tz-win-frame: #ffffff;
+  --tz-win-frame-line: rgba(0, 55, 138, 0.14);
+  --tz-win-frame-shadow: 0 30px 80px -24px rgba(0, 55, 138, 0.35);
+  --tz-win-glow: radial-gradient(closest-side, rgba(0, 169, 238, 0.22), rgba(0, 55, 138, 0.08) 60%, transparent);
+}
+
+/* The hero folder's colours as it morphs into the app's folder card (see HeroScrollFolder.tsx):
+   "from" is the hero folder, "to" is the app card. Both sets follow the theme. */
+:root {
+  --hf-back-from: rgba(23, 23, 23, 0.8);
+  --hf-back-to: rgba(58, 59, 64, 0.92);
+  --hf-flap-from: rgba(64, 64, 64, 0.45);
+  --hf-flap-to: rgba(44, 44, 46, 0.5);
+  --hf-base: #3a3b40;
+  --hf-frost: #e4e5e8;
+  --hf-frost-opacity: 0.85;
+  --hf-sheet: #e4e5e8;
+  --hf-bright: 0.6;
+  --hf-border-rgb: 255 255 255;
+}
+html.tz-light {
+  --hf-back-from: #d9e4f2;
+  --hf-back-to: #d4d6da;
+  --hf-flap-from: rgba(255, 255, 255, 0.55);
+  --hf-flap-to: rgba(255, 255, 255, 0.5);
+  --hf-base: #d4d6da;
+  --hf-frost: #ffffff;
+  --hf-frost-opacity: 0.95;
+  --hf-sheet: #ffffff;
+  --hf-bright: 1;
+  --hf-border-rgb: 0 55 138;
+}
+
+/* Folder card glass */
+.tz-fc-back {
+  background-color: rgba(58, 59, 64, 0.92);
+}
+.tz-fc-front {
+  background-color: rgba(44, 44, 46, 0.5);
+}
+.tz-fc-base {
+  background-color: #3a3b40;
+}
+.tz-fc-frost {
+  background: #e4e5e8;
+  opacity: 0.85;
+  filter: blur(22px);
+  border-radius: 0 0 6.7cqw 6.7cqw;
+}
+.tz-fc-edge {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+.tz-fc-sheet {
+  background: #e4e5e8;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+html.tz-light .tz-fc-base {
+  background-color: #d4d6da;
+}
+html.tz-light .tz-fc-frost {
+  background: #ffffff;
+  opacity: 0.95;
+}
+html.tz-light .tz-fc-sheet {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.14);
+}
+html.tz-light .tz-fc-back {
+  background-color: #d4d6da;
+}
+html.tz-light .tz-fc-edge {
+  stroke: rgba(0, 0, 0, 0.14);
+}
+html.tz-light .tz-fc-front {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* File cards: the same glass panel as the folder, with the file's icon and name on it. */
+.drive-card-wrap {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 180 / 158;
+}
+.drive-card {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 88.6076%;
+  border-radius: 8.9cqw;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(0, 0, 0, 0.08) 100%),
+    linear-gradient(rgba(44, 44, 46, 0.5), rgba(44, 44, 46, 0.5)),
+    rgba(58, 59, 64, 0.92);
+  box-shadow: inset 0 0 0 0.75px rgba(255, 255, 255, 0.22);
+}
+html.tz-light .drive-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.2) 55%, rgba(0, 0, 0, 0.02) 100%),
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+    #eceef1;
+  box-shadow: inset 0 0 0 0.75px rgba(0, 0, 0, 0.14);
+}
+
+/* The app's centre panel (workspace card): header, search, card grid and status bar. */
+.tz-app .drive-workspace {
+  border-radius: 24px;
+  background: var(--tz-workspace-bg);
+  box-shadow: var(--tz-workspace-ring);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.tz-app .drive-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--tz-border);
+  background: var(--tz-surface);
+  color: var(--tz-btn-text);
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 55, 138, 0.06);
+}
+.tz-app .drive-btn-dark {
+  background: #f4f4f5;
+  color: #111214;
+  border-color: transparent;
+}
+html.tz-light .tz-app .drive-btn-dark {
+  background: #1d1f23;
+  color: #ffffff;
+}
+.tz-app .tz-tag {
+  border-radius: 9px;
+  padding: 5px 13px;
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--tz-tag-current);
+  background: var(--tz-tag-bg);
+}
+.tz-app .drive-search {
+  position: relative;
+}
+.tz-app .drive-search-field {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 12px 0 44px;
+  border-radius: 21px;
+  background: var(--tz-search-bg);
+  font-size: 14.5px;
+  color: var(--tz-gray);
+}
+.tz-app .drive-grid {
+  display: grid;
+  gap: 20px 18px;
+}
+.tz-app .tz-range {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--tz-range-from) 0%, var(--tz-range-to) var(--fill, 0%), var(--tz-gray-line) var(--fill, 0%));
+}

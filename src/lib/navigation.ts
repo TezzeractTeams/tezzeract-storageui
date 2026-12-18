@@ -132,8 +132,6 @@ export const NAV_MENUS: NavMenu[] = [
 export const NAV_LINKS = {
   before: [{ label: "Home", href: "/" }],
   between: [{ label: "Pricing", href: "/pricing" }],
-  after: [
-    { label: "Company", href: "/company" },
-    { label: "Contact", href: "/contact" },
-  ],
+  // Company and Contact live in the footer's Company column.
+  after: [] as { label: string; href: string }[],
 };

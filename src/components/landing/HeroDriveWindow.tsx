@@ -2,14 +2,30 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { motion, useTransform, type MotionValue } from "motion/react";
-import { File, FileArchive, FileSpreadsheet, FileText, FileVideo, Image as ImageIcon, MoreHorizontal, Search, Upload } from "lucide-react";
-import FolderCard from "@/components/product/FolderCard";
+import {
+  ArrowUpDown,
+  FileArchive,
+  FileImage,
+  FileSpreadsheet,
+  FileText,
+  FileVideo,
+  Filter,
+  LayoutGrid,
+  List,
+  Plus,
+  RefreshCw,
+  Search,
+  Share2,
+  SlidersHorizontal,
+} from "lucide-react";
+import AppFolderCard from "@/components/product/AppFolderCard";
 import { productFont } from "@/components/product/font";
 import { isMobile } from "@/components/landing/heroSceneMath";
 
 // Last part of the hero scroll scene: a real ToteDrive window rises from the bottom of the stage
 // and the hero's folder lands in the empty slot in the middle of its "Folders" row, where it turns
-// into the app's own folder tile. The window is the light app screen, set in a dark glowing frame.
+// into the app's own folder tile. The window is the app's own screen in its dark or light look
+// (app-window.css), set in a glowing frame, and follows the site's theme toggle.
 
 /** Where the risen window's top edge sits, measured from the top of the stage. */
 export const windowTop = (width: number) => (isMobile(width) ? 104 : 116);
@@ -28,11 +44,11 @@ const FOLDERS = [
 const LANDED = { title: "Project files", count: 6, meta: "26.3 GB" };
 
 const FILES = [
-  { name: "Project-brief.pdf", size: "2.1 MB", Icon: FileText, color: "text-red-500" },
-  { name: "Launch-video.mp4", size: "1.2 GB", Icon: FileVideo, color: "text-purple-600" },
-  { name: "Budget-2026.xlsx", size: "84.0 KB", Icon: FileSpreadsheet, color: "text-green-600" },
-  { name: "Hero-banner.png", size: "3.8 MB", Icon: ImageIcon, color: "text-[#00a9ee]" },
-  { name: "Archive.zip", size: "640.0 MB", Icon: FileArchive, color: "text-amber-600" },
+  { name: "Project-brief.pdf", kind: "PDF", size: "2.1 MB", Icon: FileText, color: "text-[#e5484d]" },
+  { name: "Launch-video.mp4", kind: "MP4", size: "1.2 GB", Icon: FileVideo, color: "text-[#8e4ec6]" },
+  { name: "Budget-2026.xlsx", kind: "XLSX", size: "84.0 KB", Icon: FileSpreadsheet, color: "text-[#30a46c]" },
+  { name: "Hero-banner.png", kind: "PNG", size: "3.8 MB", Icon: FileImage, color: "text-[#12a594]" },
+  { name: "Archive.zip", kind: "ZIP", size: "640.0 MB", Icon: FileArchive, color: "text-[#d9a013]" },
 ];
 
 // The window runs past the bottom of the stage, so it fades out there instead of ending on a hard line.
@@ -76,75 +92,119 @@ export default function HeroDriveWindow({
   }, [slotTop, slotW, slotH]);
 
   const opacity = useTransform(() => Math.min(1, rise.get() * 2.5));
-  const tileScale = useTransform(() => 0.96 + 0.04 * swap.get());
-
+  
   return (
     <motion.div
       aria-hidden
-      className="absolute inset-x-0 top-0 z-0 flex justify-center px-4 md:px-8"
+      className="tz-app absolute inset-x-0 top-0 z-0 flex justify-center px-4 md:px-8"
       style={{ y, opacity }}
     >
       {/* Soft brand-blue glow behind the frame. */}
-      <div className="pointer-events-none absolute left-1/2 top-[8%] h-[60%] w-[80%] max-w-[1000px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(0,169,238,0.35),rgba(0,55,138,0.15)_60%,transparent)] blur-2xl" />
+      <div className="pointer-events-none absolute left-1/2 top-[8%] h-[60%] w-[80%] max-w-[1000px] -translate-x-1/2 rounded-full blur-2xl" style={{ background: "var(--tz-win-glow)" }} />
 
       <div
         ref={frame}
-        className="relative w-full max-w-[1000px] rounded-[22px] border border-white/10 bg-[#0d1626] p-1.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] md:rounded-[28px] md:p-2"
-        style={{ maskImage: FADE, WebkitMaskImage: FADE }}
+        className="relative w-full max-w-[1000px] rounded-[22px] border p-1.5 md:rounded-[28px] md:p-2"
+        style={{
+          maskImage: FADE,
+          WebkitMaskImage: FADE,
+          background: "var(--tz-win-frame)",
+          borderColor: "var(--tz-win-frame-line)",
+          boxShadow: "var(--tz-win-frame-shadow)",
+        }}
       >
-        <div className={`${productFont.className} overflow-hidden rounded-[17px] bg-[#f2f2f2] text-left text-[#111827] md:rounded-[21px]`}>
-          {/* Top bar */}
-          <div className="flex items-center gap-3 border-b border-black/[0.06] bg-white px-3 py-2.5 md:px-5 md:py-3">
-            <span className="flex gap-1.5">
-              <i className="size-2.5 rounded-full bg-[#ff5f57]" />
-              <i className="size-2.5 rounded-full bg-[#febc2e]" />
-              <i className="size-2.5 rounded-full bg-[#28c840]" />
-            </span>
-            <img src="/images/brand/totedrive-full-gradient.svg" alt="ToteDrive" width={103} height={16} className="ml-1 h-4 w-auto md:ml-3" />
-            <span className="mx-auto hidden w-[38%] items-center gap-2 rounded-full bg-[#f2f2f2] px-3 py-1.5 text-xs text-[#6b7280] sm:flex">
-              <Search className="size-3.5" /> Search files
-            </span>
-            <span className="ml-auto flex items-center gap-1.5 rounded-full bg-[#1A5AFF] px-3 py-1.5 text-xs font-semibold text-white sm:ml-0">
-              <Upload className="size-3.5" /> Upload
-            </span>
-          </div>
-
-          <div className="p-3 md:p-6">
-            <p className="text-xs text-[#6b7280]">My Drive</p>
-            <p className="mb-3 mt-3 text-sm font-semibold md:mt-4">Folders</p>
-            <div className="grid grid-cols-3 gap-2.5 md:grid-cols-5 md:gap-3.5">
-              {FOLDERS.map((folder, i) =>
-                folder ? (
-                  <div key={folder.title} className={folder.phone ? "" : "hidden md:block"}>
-                    <FolderCard title={folder.title} count={folder.count} meta={folder.meta} />
+        <div className={`${productFont.className} overflow-hidden rounded-[17px] text-left md:rounded-[21px]`}
+          style={{ background: "var(--tz-win-bg)", color: "var(--tz-text)" }}
+        >
+          {/* The app's centre panel: the workspace card with its header, search, cards and status bar. */}
+          <div className="p-2 md:p-3">
+            <div className="drive-workspace flex flex-col overflow-hidden">
+              <div className="flex flex-col gap-3 px-4 pb-4 pt-4 md:gap-[18px] md:px-7 md:pb-6 md:pt-[22px]">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="tz-tag">My Drive</span>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <RefreshCw className="h-4 w-4" style={{ color: "var(--tz-btn-text)" }} />
+                    <div className="flex rounded-lg border p-0.5" style={{ borderColor: "var(--tz-gray-line)", background: "var(--tz-surface)" }}>
+                      <span className="rounded-lg p-1.5" style={{ background: "var(--tz-gray-line)", color: "var(--tz-text)" }}>
+                        <LayoutGrid className="h-4 w-4" />
+                      </span>
+                      <span className="rounded-lg p-1.5" style={{ color: "var(--tz-gray)" }}>
+                        <List className="h-4 w-4" />
+                      </span>
+                    </div>
                   </div>
-                ) : (
-                  <div key={i} ref={slot} className="relative aspect-[544/522] [container-type:inline-size]">
-                    <motion.div className="relative" style={{ opacity: swap, scale: tileScale }}>
-                      <FolderCard {...LANDED} />
-                    </motion.div>
-                  </div>
-                ),
-              )}
-            </div>
-
-            <p className="mb-3 mt-5 text-sm font-semibold md:mt-6">Files</p>
-            <div className="grid grid-cols-2 gap-2.5 md:grid-cols-5 md:gap-3.5">
-              {FILES.map(({ name, size, Icon, color }, i) => (
-                <div
-                  key={name}
-                  className={`relative rounded-2xl border border-[#e5e7eb] bg-white p-3 md:p-4 ${i > 1 ? "hidden md:block" : ""}`}
-                >
-                  <MoreHorizontal className="absolute right-3 top-3 h-3.5 w-3.5 text-[#565b68]" />
-                  <span className="mb-2.5 flex h-8 w-8 items-center justify-center rounded-[10px] bg-black/[0.06]">
-                    <Icon className={`h-4 w-4 ${color}`} />
-                  </span>
-                  <p className="truncate text-[13px] font-bold md:text-[14px]">{name}</p>
-                  <p className="text-xs text-[#565b68]">{size}</p>
                 </div>
-              ))}
+
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <h1 className="m-0 text-[20px] font-normal tracking-tight md:text-[25px]" style={{ color: "var(--tz-text)" }}>
+                    My Drive
+                  </h1>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="drive-btn"><ArrowUpDown className="h-3.5 w-3.5" />Sort</span>
+                    <span className="drive-btn hidden sm:flex"><Filter className="h-3.5 w-3.5" />Filter</span>
+                    <span className="drive-btn hidden sm:flex"><Share2 className="h-3.5 w-3.5" />Share</span>
+                    <span className="drive-btn drive-btn-dark"><Plus className="h-3.5 w-3.5" />New</span>
+                  </div>
+                </div>
+
+                <div className="drive-search">
+                  <Search className="absolute left-3.5 top-[21px] h-[18px] w-[18px] -translate-y-1/2" style={{ color: "var(--tz-gray)" }} />
+                  <div className="drive-search-field">
+                    <span className="flex-1">Search in Drive</span>
+                    <SlidersHorizontal className="h-[18px] w-[18px]" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="px-4 pb-6 md:px-7 md:pb-8">
+                <div className="drive-grid grid-cols-3 md:grid-cols-5" style={{ gap: "clamp(10px, 1.8cqw, 20px) clamp(10px, 1.6cqw, 18px)" }}>
+                  {FOLDERS.map((folder, i) =>
+                    folder ? (
+                      <div key={folder.title} className={folder.phone ? "" : "hidden md:block"}>
+                        <AppFolderCard title={folder.title} count={folder.count} meta={folder.meta} />
+                      </div>
+                    ) : (
+                      <div key={i} ref={slot} className="relative aspect-[180/158] [container-type:inline-size]">
+                        <motion.div className="relative" style={{ opacity: swap }}>
+                          <AppFolderCard {...LANDED} />
+                        </motion.div>
+                      </div>
+                    ),
+                  )}
+                  {FILES.map(({ name, kind, size, Icon, color }, i) => (
+                    <div key={name} className={`drive-card-wrap ${i > 2 ? "hidden md:block" : ""}`}>
+                      <div className="drive-card">
+                        <div className="absolute inset-x-[5.4cqw] top-0 flex h-[58%] items-center justify-start">
+                          <Icon strokeWidth={1.25} className={`h-[22cqw] w-[22cqw] ${color}`} />
+                        </div>
+                        <div className="absolute inset-x-[5.4cqw] bottom-[5.4cqw] min-w-0">
+                          <div className="truncate text-[max(8px,6cqw)] font-semibold leading-[1.25]" style={{ color: "var(--tz-text)" }}>
+                            {name}
+                          </div>
+                          <p className="m-0 mt-[1cqw] truncate text-[max(7px,4.6cqw)] leading-none" style={{ color: "var(--tz-ink-soft)" }}>
+                            {kind} · {size}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="h-16" />
+              </div>
+
+              {/* Status bar: what is here, and the card size slider. */}
+              <div
+                className="flex h-10 shrink-0 items-center gap-6 border-t px-5 text-[12px]"
+                style={{ borderColor: "var(--tz-gray-line)", color: "var(--tz-ink-soft)" }}
+              >
+                <p className="m-0 min-w-0 flex-1 truncate tabular-nums">5 folders · 5 files · 26.3 GB</p>
+                <div className="flex shrink-0 items-center gap-2">
+                  <span aria-hidden className="h-2 w-2 rounded-[2px]" style={{ background: "var(--tz-gray)" }} />
+                  <span className="tz-range w-28" style={{ ["--fill" as string]: "30%" }} />
+                  <span aria-hidden className="h-3.5 w-3.5 rounded-[3px]" style={{ background: "var(--tz-gray)" }} />
+                </div>
+              </div>
             </div>
-            <div className="h-24" />
           </div>
         </div>
       </div>

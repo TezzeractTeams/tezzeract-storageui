@@ -630,13 +630,13 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
   );
   const rise = useTransform(() => ease(seg(windowP.get(), 0, 0.45)));
   const land = useTransform(() => ease(seg(windowP.get(), 0.12, 0.7)));
-  // While the window rises the dark folder morphs into ToteDrive's folder card, finishing by the time
+  // While the window rises the glass folder morphs into ToteDrive's glass folder card, finishing by the time
   // the window is about halfway up; the finished card then shrinks into its slot, where the real
   // tile (with its name and item count) takes over from it.
   const morph = useTransform(() => ease(seg(windowP.get(), 0.02, 0.25)));
   const swap = useTransform(() => ease(seg(windowP.get(), 0.72, 0.82)));
   const fade = useTransform(() => 1 - swap.get());
-  // The files peeking out of the folder give way to the card's blue cover.
+  // The files peeking out of the folder give way to the card's own sheet of paper.
   const cardFade = useTransform(() => fade.get() * (1 - ease(seg(morph.get(), 0, 0.6))));
   // The track is split in two: the hero plays first, then the sharing scene.
   const heroEnd = withSharing ? HERO_END : 1;
@@ -712,8 +712,8 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
       ease(seg(progress.get(), 0, 0.3)),
     );
   });
-  // The front sits up from the bottom by the folder card's padding as it morphs.
-  const flapY = useTransform(() => folderY.get() - 180 * 0.0257 * folderSize.get() * morph.get());
+  // The app's folder card has no padding, so the front stays on the back's bottom edge as it morphs.
+  const flapY = folderY;
   const flapAngle = useTransform(() => {
     const p = progress.get();
     const q = shareP.get();
