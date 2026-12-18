@@ -49,7 +49,7 @@ export const PRODUCT_PAGES: Solution[] = [
         image: "/images/rows/row-access.webp",
       },
     ],
-    example: { gb: 100, tier: "sometimes", scenario: "100 GB of shared project files" },
+    example: { gb: 100, scenario: "100 GB of shared project files" },
     faqIntro: "What people ask before they share.",
     faqs: [
       {
@@ -103,7 +103,7 @@ export const PRODUCT_PAGES: Solution[] = [
         image: "/images/rows/row-shared-inbox.webp",
       },
     ],
-    example: { gb: 250, tier: "often", scenario: "250 GB of active team project files" },
+    example: { gb: 250, scenario: "250 GB of active team project files" },
     faqIntro: "What teams ask before they start.",
     faqs: [
       {
@@ -157,7 +157,7 @@ export const PRODUCT_PAGES: Solution[] = [
         image: "/images/rows/row-shared-inbox.webp",
       },
     ],
-    example: { gb: 500, tier: "sometimes", scenario: "500 GB of mixed company files" },
+    example: { gb: 500, scenario: "500 GB of mixed company files" },
     faqIntro: "What people ask about keeping things tidy.",
     faqs: [
       {

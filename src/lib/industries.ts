@@ -22,7 +22,7 @@ export const INDUSTRIES: TeamPage[] = [
     intro:
       "New hires every month, contractors on every project, clients who need files today. ToteDrive keeps company files in order while everything around them changes, and bills only for the space they take.",
     answer:
-      "ToteDrive is pay-as-you-go file storage for software and technology companies. Super admins set everyone's company-wide role from one Members page, people sign in with single sign-on, and files can be shared with contractors and clients by email or link and taken back at any time. Files are encrypted in transit and at rest, and rarely opened files move to cheaper storage on their own.",
+      "ToteDrive is pay-as-you-go file storage for software and technology companies. Super admins set everyone's company-wide role from one Members page, people sign in with single sign-on, and files can be shared with contractors and clients by email or link and taken back at any time. Files are encrypted in transit and at rest, and the bill follows how much you store.",
     facts: ["Company-wide roles", "Single sign-on", "Pay per GB used"],
     weekHeading: "A week at a growing tech company",
     week: [
@@ -96,12 +96,12 @@ export const INDUSTRIES: TeamPage[] = [
         body: "ToteDrive runs in the browser on any computer, tablet or phone.",
       },
       {
-        icon: "snowflake",
+        icon: "bill",
         title: "A bill that follows usage",
-        body: "You pay per GB stored, and files nobody opens move to cheaper storage by themselves.",
+        body: "You pay per GB stored, with nothing to pay for space you don't use.",
       },
     ],
-    example: { gb: 750, tier: "sometimes", scenario: "750 GB of company files" },
+    example: { gb: 750, scenario: "750 GB of company files" },
     faqIntro: "What founders, ops leads and IT managers at tech companies ask us.",
     faqs: [
       {
@@ -136,13 +136,13 @@ export const INDUSTRIES: TeamPage[] = [
     summary: "Photo and video archives, freelance contributors and deadlines that don't move.",
     metaTitle: "Cloud Storage for Media Companies & Publishers | ToteDrive",
     metaDescription:
-      "Storage for publishers, newsrooms and podcast teams: freelancers upload to one folder, partners download by link, and the back catalogue gets cheaper to keep.",
+      "Storage for publishers, newsrooms and podcast teams: freelancers upload to one folder, partners download by link, and the back catalogue stays in one place.",
     heading: "Storage for media teams with a deadline every day",
     intro:
-      "Photos from the field, video from three time zones and an archive that goes back years. ToteDrive gets contributions in, content out to partners, and keeps the back catalogue for less.",
+      "Photos from the field, video from three time zones and an archive that goes back years. ToteDrive gets contributions in, content out to partners, and keeps the back catalogue within reach.",
     answer:
-      "ToteDrive is pay-as-you-go storage for publishers, newsrooms, podcast teams and other media companies. Freelancers can upload straight into the folder they're invited to, partners download by link without an account, and images and videos preview in the browser. The back catalogue moves to cheaper storage as it goes quiet, and the Vault holds what you keep for the long run.",
-    facts: ["Contributors upload to one folder", "Image and video previews", "A back catalogue for less"],
+      "ToteDrive is pay-as-you-go storage for publishers, newsrooms, podcast teams and other media companies. Freelancers can upload straight into the folder they're invited to, partners download by link without an account, and images and videos preview in the browser. The Vault holds the back catalogue you keep for the long run, apart from this week's work.",
+    facts: ["Contributors upload to one folder", "Image and video previews", "A Vault for the back catalogue"],
     weekHeading: "A week in a media team",
     week: [
       {
@@ -180,9 +180,9 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Friday",
         moment: "Ten years of archive, and nobody can say what it costs to keep.",
-        usual: "Keep paying the top rate for all of it",
-        feature: "The archive gets cheaper",
-        body: "Files nobody opens move to colder storage on their own. Keep the archive in the Vault.",
+        usual: "Keep paying for a plan and hope it's enough",
+        feature: "An archive with a clear price",
+        body: "Keep the archive in the Vault and pay for the space it takes. The calculator tells you how much.",
         icon: "archive",
       },
     ],
@@ -214,15 +214,15 @@ export const INDUSTRIES: TeamPage[] = [
       {
         icon: "archive",
         title: "A Vault for the back catalogue",
-        body: "Keep years of published work in a space priced for files you rarely open.",
+        body: "Keep years of published work in its own space, apart from what you're working on now.",
       },
       {
-        icon: "alert",
-        title: "No surprise retrieval costs",
-        body: "Before you download something from cold storage, ToteDrive tells you a retrieval cost applies.",
+        icon: "bill",
+        title: "One price for every file",
+        body: "You pay for how much you store, not for how old a file is or how often you open it.",
       },
     ],
-    example: { gb: 3000, tier: "rarely", scenario: "3 TB of published photos, video and audio" },
+    example: { gb: 3000, scenario: "3 TB of published photos, video and audio" },
     faqIntro: "What editors, producers and publishers ask us.",
     faqs: [
       {
@@ -235,15 +235,15 @@ export const INDUSTRIES: TeamPage[] = [
       },
       {
         q: "How much does it cost to keep a media archive?",
-        a: "Less the quieter it is. Files nobody opens move to colder storage at a lower rate, and the Vault is priced for long-term keeping. Use the calculator on this page to estimate yours.",
+        a: "It depends only on its size. There's one price list, for new work and old. Use the calculator on this page to estimate yours.",
       },
       {
         q: "Can we preview images and video?",
         a: "Yes, in the browser, without downloading.",
       },
       {
-        q: "What if we need something back from cold storage?",
-        a: "It's still in your drive. Downloading it has a retrieval cost, and ToteDrive tells you before the download starts.",
+        q: "What if we need something back from the archive?",
+        a: "It's still in your drive. Search for it, preview it in the browser, and download the file or the whole folder.",
       },
     ],
     related: ["av-production", "technology", "education"],
@@ -257,13 +257,13 @@ export const INDUSTRIES: TeamPage[] = [
     summary: "Show files, footage and client deliverables for events and productions.",
     metaTitle: "Cloud Storage for AV & Event Production Companies | ToteDrive",
     metaDescription:
-      "Storage for AV and event production: show files and footage in one place, crew access per event, client delivery by link, and cheaper storage after the show.",
+      "Storage for AV and event production: show files and footage in one place, crew access per event, client delivery by link, and a bill that shrinks when you clear out.",
     heading: "Every show file, crew member and delivery in one place",
     intro:
-      "Show files, stage plans, playback content and the footage you capture on the day. ToteDrive gets it all to the right crew before the event, to the client after it, and keeps it for less once the show is over.",
+      "Show files, stage plans, playback content and the footage you capture on the day. ToteDrive gets it all to the right crew before the event, to the client after it, and keeps it safe once the show is over.",
     answer:
-      "ToteDrive is pay-as-you-go storage for AV and event production companies. Keep each event's show files, content and footage in its own folder, share it with crew and freelancers for that event only, and deliver to clients by link with no account needed. Files up to 5 GB each, folder ZIPs up to 20 GB, and footage nobody opens moves to cheaper storage after the show.",
-    facts: ["A folder per event", "Files up to 5 GB each", "Cheaper after the show"],
+      "ToteDrive is pay-as-you-go storage for AV and event production companies. Keep each event's show files, content and footage in its own folder, share it with crew and freelancers for that event only, and deliver to clients by link with no account needed. Files up to 5 GB each, folder ZIPs up to 20 GB, and you pay only for what you keep after the show.",
+    facts: ["A folder per event", "Files up to 5 GB each", "Pay only for what you keep"],
     weekHeading: "Show week",
     week: [
       {
@@ -303,8 +303,8 @@ export const INDUSTRIES: TeamPage[] = [
         moment: "The freelancers move on to the next job. The footage has to be kept.",
         usual: "Keep paying for access and storage nobody is using",
         feature: "Access back, costs down",
-        body: "Remove the crew from the folder. Footage nobody opens moves to colder storage on its own.",
-        icon: "snowflake",
+        body: "Remove the crew from the folder, then delete the takes you don't need. The bill drops with them.",
+        icon: "bill",
       },
     ],
     featuresHeading: "Features AV production companies rely on",
@@ -338,12 +338,12 @@ export const INDUSTRIES: TeamPage[] = [
         body: "Video and image previews mean nobody downloads a whole recording to check one moment.",
       },
       {
-        icon: "snowflake",
-        title: "Cheaper after the show",
-        body: "Footage and content nobody opens moves to colder storage by itself, at a lower rate.",
+        icon: "bill",
+        title: "Smaller bill after the show",
+        body: "Delete the takes and test files you don't need, and you stop paying for the space.",
       },
     ],
-    example: { gb: 1500, tier: "sometimes", scenario: "1.5 TB of show files and event footage" },
+    example: { gb: 1500, scenario: "1.5 TB of show files and event footage" },
     faqIntro: "What AV and event production companies ask us.",
     faqs: [
       {
@@ -364,7 +364,7 @@ export const INDUSTRIES: TeamPage[] = [
       },
       {
         q: "What does it cost to keep footage from past events?",
-        a: "Less than active work. Files nobody opens move to colder storage at a lower rate. Downloading from cold storage has a retrieval cost, and ToteDrive warns you first.",
+        a: "You pay for the space it takes, the same way as active work. Delete what you don't need to keep and the bill comes down.",
       },
     ],
     related: ["media", "technology", "professional-services"],
@@ -378,12 +378,12 @@ export const INDUSTRIES: TeamPage[] = [
     summary: "Client folders, careful sharing and records kept for years, for firms that bill by trust.",
     metaTitle: "Cloud Storage for Professional Services Firms | ToteDrive",
     metaDescription:
-      "Secure file storage for consulting, accounting and legal firms: a folder per client, sharing you can take back, records kept in the Vault for less.",
+      "Secure file storage for consulting, accounting and legal firms: a folder per client, sharing you can take back, records kept in the Vault.",
     heading: "Client files, shared carefully and kept for years",
     intro:
-      "Every client trusts you with their documents. ToteDrive keeps each client's files in their own folder, shares them only with the people who should see them, and holds finished engagements for years for less.",
+      "Every client trusts you with their documents. ToteDrive keeps each client's files in their own folder, shares them only with the people who should see them, and holds finished engagements for as long as you need them.",
     answer:
-      "ToteDrive is pay-as-you-go file storage for consulting, accounting, legal and other professional services firms. Keep a folder per client, share it by email or link as view-only or editable, and take access back when the engagement ends. Files are encrypted in transit and at rest, search filters by type, date and owner, and records you must keep go in the Vault, where rarely opened files cost less.",
+      "ToteDrive is pay-as-you-go file storage for consulting, accounting, legal and other professional services firms. Keep a folder per client, share it by email or link as view-only or editable, and take access back when the engagement ends. Files are encrypted in transit and at rest, search filters by type, date and owner, and records you must keep go in the Vault, apart from live client work.",
     facts: ["A folder per client", "Encrypted in transit and at rest", "A Vault for records"],
     weekHeading: "A week at the firm",
     week: [
@@ -424,7 +424,7 @@ export const INDUSTRIES: TeamPage[] = [
         moment: "The engagement closes. The records have to be kept, but nobody needs access.",
         usual: "Leave access open, because removing it is a job",
         feature: "Close access, keep the record",
-        body: "Remove the client's access and move the folder to the Vault, where rarely opened files cost less.",
+        body: "Remove the client's access and move the folder to the Vault, out of the way of live work.",
         icon: "archive",
       },
     ],
@@ -456,7 +456,7 @@ export const INDUSTRIES: TeamPage[] = [
       {
         icon: "archive",
         title: "A Vault for closed engagements",
-        body: "Keep the records you must hold in a space priced for files you rarely open.",
+        body: "Keep the records you must hold in their own space, apart from live client work.",
       },
       {
         icon: "trash",
@@ -464,7 +464,7 @@ export const INDUSTRIES: TeamPage[] = [
         body: "Deleted files and folders go to the trash first, where you can restore them.",
       },
     ],
-    example: { gb: 300, tier: "rarely", scenario: "300 GB of client files and records" },
+    example: { gb: 300, scenario: "300 GB of client files and records" },
     faqIntro: "What partners, managers and practice leads ask us.",
     faqs: [
       {
@@ -481,7 +481,7 @@ export const INDUSTRIES: TeamPage[] = [
       },
       {
         q: "Where do we keep records from closed engagements?",
-        a: "In the Vault, a space for files you must keep but rarely open, at a lower rate.",
+        a: "In the Vault, a separate space for files you must keep but rarely open.",
       },
       {
         q: "Are client files encrypted?",
@@ -496,16 +496,16 @@ export const INDUSTRIES: TeamPage[] = [
     section: "industries",
     name: "Education",
     audience: "schools, colleges and training providers",
-    summary: "Course materials and recordings for learners, staff files kept apart, last term kept for less.",
+    summary: "Course materials and recordings for learners, staff files kept apart, past terms kept in the Vault.",
     metaTitle: "Cloud Storage for Schools, Colleges & Training Providers | ToteDrive",
     metaDescription:
-      "Share course materials and lecture recordings view-only, keep staff files separate, and keep past terms for less. Pay per GB, nothing to install.",
+      "Share course materials and lecture recordings view-only, keep staff files separate, and keep past terms in the Vault. Pay per GB, nothing to install.",
     heading: "Course materials for learners, staff files kept apart",
     intro:
-      "Slides, readings, recordings and the paperwork behind every course. ToteDrive gets materials to learners without letting them change anything, keeps staff files to staff, and holds past terms for less.",
+      "Slides, readings, recordings and the paperwork behind every course. ToteDrive gets materials to learners without letting them change anything, keeps staff files to staff, and holds past terms for as long as you need them.",
     answer:
-      "ToteDrive is pay-as-you-go file storage for schools, colleges, universities and training providers. Share course materials and lecture recordings view-only, by email or link, and give learners view-only accounts that can never upload or change files. Staff folders are shared only with staff, videos preview in the browser, and past terms move to cheaper storage on their own.",
-    facts: ["View-only accounts for learners", "Video previews", "Past terms cost less"],
+      "ToteDrive is pay-as-you-go file storage for schools, colleges, universities and training providers. Share course materials and lecture recordings view-only, by email or link, and give learners view-only accounts that can never upload or change files. Staff folders are shared only with staff, videos preview in the browser, and past terms can sit in the Vault, apart from current ones.",
+    facts: ["View-only accounts for learners", "Video previews", "A Vault for past terms"],
     weekHeading: "A week in term",
     week: [
       {
@@ -543,10 +543,10 @@ export const INDUSTRIES: TeamPage[] = [
       {
         day: "Friday",
         moment: "Last year's courses still have to be kept, but nobody's opened them in months.",
-        usual: "Keep paying full price for every past term",
-        feature: "Past terms cost less",
-        body: "Files nobody opens move to colder storage on their own. Keep past courses in the Vault.",
-        icon: "snowflake",
+        usual: "Leave them mixed in with this year's",
+        feature: "Past terms in the Vault",
+        body: "Move past courses to the Vault. They stay easy to find, and out of the way of this year's.",
+        icon: "archive",
       },
     ],
     featuresHeading: "Features schools and training providers rely on",
@@ -579,12 +579,12 @@ export const INDUSTRIES: TeamPage[] = [
         link: ORGANIZE,
       },
       {
-        icon: "snowflake",
-        title: "Past terms cost less",
-        body: "Material nobody opens moves to colder storage by itself, at a lower rate.",
+        icon: "bill",
+        title: "A bill that follows usage",
+        body: "Delete old recordings you no longer need and the next bill goes down.",
       },
     ],
-    example: { gb: 800, tier: "sometimes", scenario: "800 GB of course materials and recordings" },
+    example: { gb: 800, scenario: "800 GB of course materials and recordings" },
     faqIntro: "What teachers, course leads and administrators ask us.",
     faqs: [
       {
@@ -605,7 +605,7 @@ export const INDUSTRIES: TeamPage[] = [
       },
       {
         q: "What does it cost to keep past terms?",
-        a: "Less than current ones. Files nobody opens move to colder storage at a lower rate. Use the calculator on this page to estimate yours.",
+        a: "The same as current ones: you pay for how much you store. Use the calculator on this page to estimate yours.",
       },
     ],
     related: ["professional-services", "technology", "media"],

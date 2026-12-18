@@ -230,7 +230,6 @@ export default function TeamPage({ team }: { team: Team }) {
       <CostCalculator
         key={team.slug}
         initialGb={team.example.gb}
-        initialTier={team.example.tier}
         intro={`Set to ${team.example.scenario}. Slide to match your own.`}
       />
 

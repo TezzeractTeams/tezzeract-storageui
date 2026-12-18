@@ -31,8 +31,8 @@ const FAQS = [
     a: "Any with a web browser: computer, tablet or phone. There is nothing to install, and every device opens the same files.",
   },
   {
-    q: "Do I have to choose which files go to cheaper storage?",
-    a: "No. Files you stop opening move to colder storage on their own, at a lower rate.",
+    q: "Does it matter how often I open my files?",
+    a: "No. There is one price list, based on how much you store. A file you open every day and one you haven't opened in years are charged the same way.",
   },
   {
     q: "Can I get a deleted file back?",
@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Where can I see what I'm going to pay?",
-    a: "Use the cost calculator on this page to estimate your monthly bill from how much you store and how often you access it.",
+    a: "Use the cost calculator on this page to estimate your monthly bill from how much you store.",
   },
 ];
 

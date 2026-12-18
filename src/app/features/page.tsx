@@ -15,7 +15,7 @@ import { SITE_NAME } from "@/lib/site";
 
 const title = "Features — ToteDrive vs other cloud drives";
 const description =
-  "How ToteDrive compares to tier-based cloud drives: pay per GB for what you store, a lower rate for files you rarely open, and no plan to outgrow.";
+  "How ToteDrive compares to tier-based cloud drives: pay per GB for what you store, nothing for space you don't use, and no plan to outgrow.";
 
 export const metadata: Metadata = {
   title,

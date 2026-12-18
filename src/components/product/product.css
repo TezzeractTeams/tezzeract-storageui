@@ -1,0 +1,131 @@
+/* ToteDrive's own app styles, for the rebuilt product screens. Values are copied from the app
+   (tote-drive/app/globals.css); dark is its default theme and .tz-light its light one, the same
+   switch this site uses. Names start with td- so they never clash with the site's tz- classes. */
+:root {
+  --td-text: #f5f5f5;
+  --td-text-2: #a0a0a0;
+  --td-ink-soft: #b4b8c2;
+  --td-gray: #8b909c;
+  --td-line: rgba(255, 255, 255, 0.08);
+  --td-border: rgba(255, 255, 255, 0.1);
+  --td-surface: #1a1a1a;
+  --td-search: #1f1f1f;
+  --td-tag: rgba(255, 255, 255, 0.03);
+  --td-workspace: rgba(16, 17, 19, 0.4);
+  --td-workspace-line: rgba(255, 255, 255, 0.06);
+  --td-frame: #26272b;
+  --td-new-bg: #f4f4f5;
+  --td-new-text: #111214;
+  --td-page:
+    radial-gradient(800px 640px at 0% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 62%),
+    radial-gradient(900px 640px at 35% 108%, rgba(255, 255, 255, 0.07) 0%, transparent 60%),
+    linear-gradient(160deg, #28292d 0%, #1f2024 55%, #18191c 100%);
+  --td-back: rgba(58, 59, 64, 0.92);
+  --td-base: #3a3b40;
+  --td-front: rgba(44, 44, 46, 0.5);
+  --td-frost: #e4e5e8;
+  --td-frost-opacity: 0.85;
+  --td-sheet: #e4e5e8;
+  --td-sheet-line: rgba(0, 0, 0, 0.2);
+  --td-edge: rgba(255, 255, 255, 0.22);
+  --td-shadow: rgba(0, 0, 0, 0.28);
+  --td-card:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(0, 0, 0, 0.08) 100%),
+    linear-gradient(rgba(44, 44, 46, 0.5), rgba(44, 44, 46, 0.5)), rgba(58, 59, 64, 0.92);
+}
+html.tz-light {
+  --td-text: #111111;
+  --td-text-2: #6b7280;
+  --td-ink-soft: #565b68;
+  --td-gray: #9a9fac;
+  --td-line: #eceef2;
+  --td-border: #e5e7eb;
+  --td-surface: #ffffff;
+  --td-search: #eef2f7;
+  --td-tag: #e4e6ea;
+  --td-workspace: rgba(255, 255, 255, 0.62);
+  --td-workspace-line: rgba(0, 55, 138, 0.08);
+  --td-frame: #ffffff;
+  --td-new-bg: #1d1f23;
+  --td-new-text: #ffffff;
+  --td-page:
+    radial-gradient(800px 640px at 4% 14%, rgba(255, 255, 255, 0.95) 0%, transparent 62%),
+    radial-gradient(760px 620px at 62% 104%, rgba(255, 255, 255, 0.75) 0%, transparent 62%),
+    linear-gradient(160deg, #f0f1f4 0%, #e2e4e9 100%);
+  --td-back: #d4d6da;
+  --td-base: #d4d6da;
+  --td-front: rgba(255, 255, 255, 0.5);
+  --td-frost: #ffffff;
+  --td-frost-opacity: 0.95;
+  --td-sheet: #ffffff;
+  --td-sheet-line: rgba(0, 0, 0, 0.14);
+  --td-edge: rgba(0, 0, 0, 0.14);
+  --td-shadow: rgba(20, 24, 40, 0.07);
+  --td-card:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.2) 55%, rgba(0, 0, 0, 0.02) 100%),
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), #eceef1;
+}
+
+/* App shell */
+.td-app {
+  background: var(--td-page);
+  color: var(--td-text);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.td-frame { background: var(--td-frame); }
+.td-workspace {
+  border-radius: 24px;
+  background: var(--td-workspace);
+  box-shadow: inset 0 0 0 1px var(--td-workspace-line);
+}
+.td-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  line-height: 1.25;
+  color: var(--td-ink-soft);
+}
+.td-row-active { background: var(--td-line); color: var(--td-text); }
+.td-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--td-border);
+  border-radius: 9px;
+  background: var(--td-surface);
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--td-ink-soft);
+  white-space: nowrap;
+}
+.td-btn-new {
+  border-color: transparent;
+  background: var(--td-new-bg);
+  color: var(--td-new-text);
+}
+
+/* Folder card glass */
+.td-fc-back { background: var(--td-back); }
+.td-fc-sheet { background: var(--td-sheet); border: 1px solid var(--td-sheet-line); }
+.td-fc-base { background: var(--td-base); }
+.td-fc-tint { background: var(--td-front); }
+.td-fc-frost { background: var(--td-frost); opacity: var(--td-frost-opacity); }
+.td-fc-edge { stroke: var(--td-edge); }
+
+/* File card: same footprint as a folder card, with its panel on the bottom 140/158. */
+.td-file {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 88.6076%;
+  border-radius: 8.9cqw;
+}
+/* The glass panel itself: sheen, veil and a hairline outline. */
+.td-panel {
+  background: var(--td-card);
+  box-shadow: inset 0 0 0 0.75px var(--td-edge);
+  color: var(--td-text);
+}

@@ -1,80 +1,116 @@
 "use client";
 
-// Rebuilt from ToteDrive (tote-drive/components/ui/folder-card.tsx).
+// Rebuilt from ToteDrive (tote-drive/components/ui/folder-card.tsx): a glass folder with a sheet of
+// paper inside and a frosted front flap, which carries the name, item count and size.
 
 import { useId, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, type MotionValue } from "motion/react";
+import "@/components/product/product.css";
 
-const COVER = [
-  "radial-gradient(70% 80% at 80% 110%, rgba(0,169,238,0.45) 0%, rgba(0,169,238,0) 68%)",
-  "radial-gradient(90% 70% at 15% 120%, rgba(0,55,138,0.4) 0%, rgba(0,55,138,0) 62%)",
-  "linear-gradient(155deg, #00378a 0%, #005aad 42%, #0088cc 72%, #00a9ee 100%)",
-].join(",");
+/** Geometry in folder units (the folder is 180 wide). The hero's folder morphs into these sizes. */
+export const FC = {
+  W: 180,
+  H: 158,
+  BACK_H: 140,
+  FRONT_H: 128,
+  SHEET: { top: 4, inset: 14, height: 86, radius: 12 },
+  FROST_H: 72,
+} as const;
 
-const FOLDER_PATH =
-  "M-2,151 a16,16 0 0 1 16,-16 h247 c26.6,0 59.3,59 76,59 h149 a32,32 0 0 1 32,32 v368 " +
-  "a32,32 0 0 1 -32,32 h-456 a32,32 0 0 1 -32,-32 Z";
+/** The folder's front at a given height: tab on the left, S-curve down to the right. */
+export const frontPath = (h: number) =>
+  "M0 12 A12 12 0 0 1 12 0 H91 C100.5 0 108 20 117.5 20 H166 A14 14 0 0 1 180 34 " +
+  `V${h - 16} A16 16 0 0 1 164 ${h} H16 A16 16 0 0 1 0 ${h - 16} Z`;
 
+const FRONT_PATH = frontPath(FC.FRONT_H);
 const SPRING = { type: "spring", stiffness: 260, damping: 26, mass: 0.9 } as const;
+const pct = (n: number, of: number) => `${(n / of) * 100}%`;
+const SHEET_X = { left: pct(FC.SHEET.inset, FC.W), right: pct(FC.SHEET.inset, FC.W) };
 
 export default function FolderCard({
   title,
   count,
   meta,
+  labelOpacity,
 }: {
   title: string;
   count: number;
   meta: string;
+  /** Fades the name, count and size in on their own (the hero's landing). */
+  labelOpacity?: MotionValue<number>;
 }) {
   const id = useId().replace(/:/g, "");
   const reduceMotion = useReducedMotion();
   const [hovered, setHovered] = useState(false);
-  const lifted = hovered && !reduceMotion;
 
   return (
-    <motion.div
-      animate={{ y: lifted ? -8 : 0 }}
-      transition={SPRING}
+    <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="w-full select-none [container-type:inline-size]"
     >
-      <div className="relative box-border aspect-[544/522] w-full rounded-[8.46cqw] bg-white p-[2.57cqw] shadow-[0_3cqw_10cqw_-3cqw_rgba(0,55,138,0.22),0_2cqw_5cqw_-1cqw_rgba(0,0,0,0.1)]">
-        <div className="relative h-full w-full overflow-hidden rounded-[5.88cqw] bg-white">
-          <motion.div
-            animate={{ scale: lifted ? 1.07 : 1 }}
-            transition={SPRING}
-            className="absolute inset-x-px top-0 h-[54%] origin-bottom"
-            style={{ background: COVER }}
+      <div
+        className="relative w-full transition-[filter] duration-200"
+        style={{
+          aspectRatio: `${FC.W} / ${FC.H}`,
+          perspective: "800cqw",
+          filter: hovered ? "drop-shadow(0 1.6cqw 1.6cqw var(--td-shadow))" : undefined,
+        }}
+      >
+        <svg aria-hidden width="0" height="0" className="absolute">
+          <defs>
+            <clipPath id={id} clipPathUnits="objectBoundingBox">
+              <path d={FRONT_PATH} transform={`scale(${1 / FC.W} ${1 / FC.FRONT_H})`} />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div
+          className="td-fc-back absolute inset-x-0 bottom-0 rounded-[8.9cqw]"
+          style={{ height: pct(FC.BACK_H, FC.H) }}
+        />
+        <div
+          className="td-fc-sheet absolute rounded-[6.7cqw]"
+          style={{ ...SHEET_X, top: pct(FC.SHEET.top, FC.H), height: pct(FC.SHEET.height, FC.H) }}
+        />
+
+        {/* Front flap: on hover it folds toward you, opening the folder. */}
+        <motion.div
+          animate={{ rotateX: hovered && !reduceMotion ? -16 : 0 }}
+          initial={false}
+          transition={SPRING}
+          className="absolute inset-x-0 bottom-0 origin-bottom"
+          style={{ height: pct(FC.FRONT_H, FC.H), clipPath: `url(#${id})` }}
+        >
+          <div className="td-fc-tint absolute inset-0" />
+          <div className="td-fc-base absolute inset-0" />
+          <div
+            className="td-fc-frost absolute top-0 rounded-b-[6.7cqw] blur-[22px]"
+            style={{ ...SHEET_X, height: pct(FC.FROST_H, FC.FRONT_H) }}
           />
-          <motion.div
-            animate={{ y: lifted ? "8%" : "0%" }}
-            transition={SPRING}
-            className="absolute -inset-x-px inset-y-0"
+          <svg
+            aria-hidden
+            className="absolute inset-0 h-full w-full"
+            viewBox={`0 0 ${FC.W} ${FC.FRONT_H}`}
+            preserveAspectRatio="none"
+            fill="none"
           >
-            <svg aria-hidden viewBox="0 0 516 494" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-              <defs>
-                <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#ffffff" />
-                  <stop offset="1" stopColor="#ffffff" />
-                </linearGradient>
-              </defs>
-              <path d={FOLDER_PATH} fill={`url(#${id})`} />
-            </svg>
-            <div className="absolute left-[4.78cqw] top-[29cqw] w-[44cqw] leading-none">
-              <h3 className="m-0 line-clamp-2 text-[4.65cqw] font-semibold leading-[1.28] text-[#111827]">{title}</h3>
-              <p className="mt-[1.8cqw] truncate text-[3.4cqw] text-[#6b7280]">Folder</p>
+            <path className="td-fc-edge" d={FRONT_PATH} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+          </svg>
+          <motion.div
+            style={{ opacity: labelOpacity }}
+            className="absolute inset-x-[5.4cqw] bottom-[5.4cqw] flex min-w-0 items-end justify-between gap-[3cqw] text-[var(--td-text)]"
+          >
+            <p className="m-0 line-clamp-2 min-w-0 flex-1 text-[max(10px,6cqw)] leading-[1.25]">{title}</p>
+            <div className="flex shrink-0 flex-col items-end gap-[1.2cqw] text-[max(9px,4.6cqw)] leading-none">
+              <p className="m-0 text-[var(--td-text-2)]">
+                <span className="text-[var(--td-text)]">{count}</span> Items
+              </p>
+              <p className="m-0 whitespace-nowrap">{meta}</p>
             </div>
           </motion.div>
-          <div className="absolute inset-x-[4.78cqw] bottom-[4.3cqw] z-10 flex items-baseline justify-between gap-[2cqw] leading-none text-[#111827]">
-            <p className="m-0">
-              <span className="text-[9.2cqw] font-semibold">{count}</span>
-              <span className="ml-[1.6cqw] text-[4.2cqw] text-[#6b7280]">Items</span>
-            </p>
-            <p className="m-0 truncate text-[4.2cqw] font-semibold">{meta}</p>
-          </div>
-        </div>
+        </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 }

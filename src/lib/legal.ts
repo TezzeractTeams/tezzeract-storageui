@@ -11,8 +11,9 @@
 // - App: sign-in through Tezzeract SSO; account data and file records in Supabase; files in Google Cloud
 //   Storage; hosted on Cloudflare; share invitations sent by email through Brevo.
 // - The app logs file actions (view, download, upload, share, delete) with the IP address.
-// - Files in the trash stay stored (and billed) until the trash is emptied. Files in cold storage carry
-//   a retrieval cost when downloaded, and the app warns before that download.
+// - Files in the trash stay stored (and billed) until the trash is emptied.
+// - One price list, based only on how much is stored. The app still shows a retrieval-cost warning for
+//   files in cold storage; that has to go from the app to match these terms.
 // - Super admins of a customer's workspace can open every folder in that workspace.
 
 export const LEGAL_DRAFT = true;
@@ -72,7 +73,7 @@ export const PRIVACY: LegalDoc = {
         "Your files, and information about them: names, sizes, types, folders, colours and the dates they were created or changed.",
         "Sharing information: who you share with, their role, and the email addresses you send invitations to.",
         "Activity records: when a file is viewed, downloaded, uploaded, shared or deleted, by which account, and from which IP address.",
-        "Usage for billing: how much storage you use and in which storage class, and retrievals from cold storage.",
+        "Usage for billing: how much storage you use.",
         "Messages you send us, such as support requests.",
       ],
       after: [
@@ -174,7 +175,7 @@ export const TERMS: LegalDoc = {
   slug: "terms",
   title: "Terms of Service",
   metaDescription:
-    "The terms for using ToteDrive: your account, your files, sharing, pay-as-you-go billing, cold storage retrievals, and what each side is responsible for.",
+    "The terms for using ToteDrive: your account, your files, sharing, pay-as-you-go billing, and what each side is responsible for.",
   updated: UPDATED,
   intro:
     "These terms are the agreement between you and Tezzeract for using ToteDrive. We've kept them as plain as we can. By creating an account or using ToteDrive, you agree to them.",
@@ -232,10 +233,8 @@ export const TERMS: LegalDoc = {
       heading: "Pricing and billing",
       items: [
         "ToteDrive is pay-as-you-go: you pay a per-GB rate for the storage you use, billed [[monthly]]. Current rates are on our pricing page.",
-        "Files are charged at the rate for the storage class they are in. Files nobody opens move to colder storage, at a lower rate.",
-        "Downloading a file from cold storage has a retrieval cost. The app tells you before such a download starts.",
+        "The price depends on how much you store, not on the type of file or how often you open it.",
         "Files in the trash are still stored, and are charged until the trash is emptied.",
-        "[[Minimum storage periods or early-deletion charges for the Vault, if any.]]",
         "[[Payment method, currency, taxes, failed payments, and refund rules.]]",
       ],
       after: ["We'll give you at least [[30]] days' notice before raising our rates."],

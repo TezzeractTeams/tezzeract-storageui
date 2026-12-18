@@ -187,7 +187,6 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
       <CostCalculator
         key={solution.slug}
         initialGb={solution.example.gb}
-        initialTier={solution.example.tier}
         intro={`Set to ${solution.example.scenario}. Slide to match your own.`}
       />
 

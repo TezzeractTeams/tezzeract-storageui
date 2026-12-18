@@ -64,15 +64,15 @@ function BillArt() {
     <div className={`${cardClass}`}>
       <div className="flex justify-between">
         <span className="opacity-60">Storage</span>
-        <span>110 GB</span>
+        <span>100 GB</span>
       </div>
       <div className="mt-1.5 flex justify-between">
         <span className="opacity-60">Rate</span>
-        <span>$0.012 / GB</span>
+        <span>$0.0149 / GB</span>
       </div>
       <div className="mt-3 flex items-baseline justify-between border-t border-dashed border-white/20 pt-3">
         <span className="opacity-60">This month</span>
-        <span className="font-sans text-2xl font-light text-[#00A9EE]">$1.32</span>
+        <span className="font-sans text-2xl font-light text-[#00A9EE]">$1.49</span>
       </div>
     </div>
   );

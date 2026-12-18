@@ -181,7 +181,7 @@ export const SOLUTION_GUIDES: Record<string, SolutionGuide> = {
       {
         heading: "Wrapping a job properly",
         paragraphs: [
-          "When it's signed off, end client access, delete proxies and renders you can make again, and keep the sources and masters. Files you rarely open cost less than active ones, so a tidy wrap is worth the half hour.",
+          "When it's signed off, end client access, delete proxies and renders you can make again, and keep the sources and masters. You only pay for what you keep, so a tidy wrap is worth the half hour.",
         ],
       },
     ],
@@ -305,7 +305,7 @@ export const SOLUTION_GUIDES: Record<string, SolutionGuide> = {
         heading: "Where the money goes",
         paragraphs: [
           "Most enterprise storage spend isn't the files people use every day. It's the headroom: capacity bought up front for growth that never arrived, and years of finished projects, old mailboxes and records sitting at the same price as live work.",
-          "With usage-based pricing those two problems become visible. Capacity you don't use costs nothing, and data you rarely open is charged at a lower rate than active work.",
+          "With usage-based pricing those two problems become visible. Capacity you don't use costs nothing, and what you delete comes off the bill.",
         ],
       },
       {
@@ -332,7 +332,7 @@ export const SOLUTION_GUIDES: Record<string, SolutionGuide> = {
       },
       {
         q: "How do we estimate costs for more than 10 TB?",
-        a: "Talk to us. We'll work it out from your current storage and how often each team uses it.",
+        a: "Talk to us. We'll work it out from how much your teams store today.",
       },
     ],
   },

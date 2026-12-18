@@ -12,29 +12,18 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import {
-  File,
-  FileArchive,
-  FileAudio,
-  FileCode,
-  FileSpreadsheet,
-  FileText,
-  FileVideo,
-  Folder,
-  Image as ImageIcon,
-  MoreHorizontal,
-} from "lucide-react";
 import { ChevronDown } from "lucide-react";
+import FileFace from "@/components/product/FileFace";
 import { TezzeractButton } from "@/components/ui/TezzeractButton";
 import { TezzeractButtonLight } from "@/components/ui/TezzeractButtonLight";
 import { TezzeractH1 } from "@/components/ui/TezzeractH1";
 import { TezzeractText } from "@/components/ui/TezzeractText";
-import { CARD_HEIGHT_UNITS, FolderBack, FolderFlap } from "@/components/landing/HeroScrollFolder";
+import { CARD_HEIGHT_UNITS, FolderBack, FolderFlap, FolderSheet } from "@/components/landing/HeroScrollFolder";
 import { FeatureCopy, SharingCursors, FeaturesStatic } from "@/components/landing/FeaturesNew";
 import { SyncBeams, SyncDevices } from "@/components/landing/SyncScene";
 import SlidingNumber from "@/components/landing/SlidingNumber";
 import AuroraBackground from "@/components/landing/AuroraBackground";
-import { TIERS } from "@/lib/pricing";
+import { BASE_RATE, monthlyPrice } from "@/lib/pricing";
 import { SecurityBackdrop, SecurityFront } from "@/components/landing/SecurityScene";
 import HeroDriveWindow, { windowTop } from "@/components/landing/HeroDriveWindow";
 import {
@@ -162,11 +151,16 @@ const sizeToGb = (size: string) => {
   return Number(amount) * (SIZE_UNITS[unit] ?? 0);
 };
 
-// Monthly rate for the "sometimes" access tier, the same one the calculator starts on.
 /** The hero track is this much longer than its scenes up to the security exit need (see HeroNew). */
 const TRACK_GROW = 1.15;
 
-const READOUT_RATE = TIERS.find((t) => t.id === "sometimes")!.rate;
+// The landing's timeline, by window progress (0 to 1): the window rises, the folder morphs and travels
+// into its slot, then the app's own folder card takes over.
+const riseAt = (p: number) => ease(seg(p, 0, 0.45));
+const morphAt = (p: number) => ease(seg(p, 0.02, 0.25));
+const landAt = (p: number) => ease(seg(p, 0.12, 0.7));
+const swapAt = (p: number) => ease(seg(p, 0.72, 0.82));
+const windowYAt = (p: number, w: number, h: number) => lerp(h + 40, windowTop(w), riseAt(p));
 
 /** Fade-up entrance: each block fades in while rising 24px, staggered by `order`. */
 function Reveal({ order, animate, children }: { order: number; animate: boolean; children: React.ReactNode }) {
@@ -262,6 +256,9 @@ function Glow({ lowered = false }: { lowered?: boolean }) {
   );
 }
 
+/** The folder's spot: offset from the stage's centre line, bottom edge and scale. */
+type Placed = { x: number; y: number; scale: number };
+
 function FileCard({
   file,
   index,
@@ -294,7 +291,7 @@ function FileCard({
   stageW: MotionValue<number>;
   stageH: MotionValue<number>;
   /** Moves the folder (and so the cards in it) into the product window's landing slot. */
-  place: (folder: { y: number; scale: number }) => { y: number; scale: number };
+  place: (folder: { y: number; scale: number }) => Placed;
   /** Fades the card out once the folder has turned into the app's folder tile. */
   fade: MotionValue<number>;
 }) {
@@ -316,9 +313,10 @@ function FileCard({
     const w = stageW.get();
     const t = local();
     const dx = grabbed()?.dx ?? 0;
+    const across = place({ y: 0, scale: 1 }).x;
     const { at } = startOf(w);
     if (!at) return 0;
-    return (at[0] - 0.5) * w * (1 - ease(seg(t, 0, 0.7))) + dx;
+    return (at[0] - 0.5) * w * (1 - ease(seg(t, 0, 0.7))) + dx + across;
   });
 
   const y = useTransform(() => {
@@ -358,7 +356,7 @@ function FileCard({
   const zIndex = useTransform(() => (grab && shareP.get() >= grab.drag[0] ? 25 : 10));
 
   // In the resting hero the cards are frosted glass; as soon as the scroll scene starts they
-  // cross-fade to the solid white cards used in the rest of the scenes.
+  // cross-fade to the app's own file cards, used in the rest of the scenes.
   const solid = useTransform(() => ease(seg(progress.get(), 0.02, 0.16)));
   const glass = useTransform(() => 1 - solid.get());
 
@@ -417,100 +415,21 @@ function FileCard({
     >
       <motion.div ref={faceRef} className="absolute inset-0" style={{ x: magnetX, y: magnetY, rotate: magnetRotate }}>
         <motion.div
-          className="absolute inset-0 rounded-xl bg-white shadow-[0_6px_24px_-6px_rgba(0,0,0,0.7)]"
+          className="absolute inset-0 rounded-xl bg-[var(--td-surface)] shadow-[0_6px_24px_-6px_rgba(0,0,0,0.7)] [container-type:inline-size]"
           style={{ opacity: solid }}
         >
-          <CardFace name={file.name} size={file.size} />
+          <div className="td-panel absolute inset-0 rounded-xl">
+            <FileFace name={file.name} size={file.size} />
+          </div>
         </motion.div>
         <motion.div
-          className="absolute inset-0 rounded-xl border border-white/15 bg-[linear-gradient(60deg,rgba(0,169,238,0.16)_0%,rgba(255,255,255,0.06)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md"
+          className="absolute inset-0 rounded-xl border border-white/15 bg-[linear-gradient(60deg,rgba(0,169,238,0.16)_0%,rgba(255,255,255,0.06)_100%)] text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md [container-type:inline-size]"
           style={{ opacity: glass }}
         >
-          <CardFace name={file.name} size={file.size} glass />
+          <FileFace name={file.name} size={file.size} muted />
         </motion.div>
       </motion.div>
     </motion.div>
-  );
-}
-
-/** Icon and colour per file type, as in ToteDrive's FileIcon. */
-function fileKind(name: string) {
-  if (name.endsWith("/")) return { Icon: Folder, color: "text-[#00a9ee]", label: "folder" };
-  const label = name.split(".").pop()!.toLowerCase();
-  const kinds = [
-    {
-      types: ["jpg", "jpeg", "png", "gif", "webp", "svg"],
-      Icon: ImageIcon,
-      color: "text-[#00a9ee]",
-    },
-    {
-      types: ["pdf", "doc", "docx", "txt", "md"],
-      Icon: FileText,
-      color: "text-red-500",
-    },
-    {
-      types: ["xls", "xlsx", "csv"],
-      Icon: FileSpreadsheet,
-      color: "text-green-600",
-    },
-    {
-      types: ["zip", "rar", "7z", "gz"],
-      Icon: FileArchive,
-      color: "text-amber-600",
-    },
-    {
-      types: ["mp4", "mov", "webm"],
-      Icon: FileVideo,
-      color: "text-purple-500",
-    },
-    { types: ["mp3", "wav", "flac"], Icon: FileAudio, color: "text-pink-500" },
-    {
-      types: ["js", "ts", "html", "css", "json"],
-      Icon: FileCode,
-      color: "text-indigo-500",
-    },
-  ];
-  const kind = kinds.find((k) => k.types.includes(label));
-  return {
-    Icon: kind?.Icon ?? File,
-    color: kind?.color ?? "text-gray-500",
-    label,
-  };
-}
-
-/** Contents of a file card, laid out like a ToteDrive file: icon, menu, name, size, type. */
-function CardFace({ name, size, glass = false }: { name: string; size: string; glass?: boolean }) {
-  const { Icon, color, label } = fileKind(name);
-  return (
-    <div className="flex h-full flex-col p-2.5 text-left">
-      <div className="flex items-start justify-between">
-        <span
-          className={`flex h-6 w-6 items-center justify-center rounded-[7px] ${
-            glass ? "bg-white/15" : "bg-black/[0.06]"
-          }`}
-        >
-          <Icon className={`h-3.5 w-3.5 ${glass ? "text-gray-500" : color}`} />
-        </span>
-        <MoreHorizontal className={`h-3 w-3 ${glass ? "text-white/50" : "text-[#565b68]"}`} />
-      </div>
-      <div className="mt-auto">
-        <p
-          className={`truncate text-[10px] leading-tight ${
-            glass ? "font-light text-white/90" : "font-bold text-[#111827]"
-          }`}
-        >
-          {name.replace("/", "")}
-        </p>
-        <p className={`text-[8px] leading-tight ${glass ? "text-white/50" : "text-[#565b68]"}`}>{size}</p>
-        <span
-          className={`mt-1 inline-flex rounded-full border px-1.5 text-[6.5px] font-medium uppercase leading-[11px] ${
-            glass ? "border-white/20 bg-white/10 text-white/70" : "border-gray-200 bg-gray-100 text-gray-600"
-          }`}
-        >
-          {label}
-        </span>
-      </div>
-    </div>
   );
 }
 
@@ -536,7 +455,7 @@ function CostReadout({
   };
   useMotionValueEvent(progress, "change", () => {
     const gb = stored();
-    const next = { price: (gb * READOUT_RATE).toFixed(2), gb: gb.toFixed(1) };
+    const next = { price: monthlyPrice(gb).toFixed(2), gb: gb.toFixed(1) };
     setText((prev) => (prev.price === next.price && prev.gb === next.gb ? prev : next));
   });
 
@@ -563,7 +482,7 @@ function CostReadout({
       </p>
       <p className="mt-1 text-xs opacity-50">a month</p>
       <p className="mt-3 inline-flex items-baseline gap-1 text-xs font-medium opacity-60">
-        <SlidingNumber value={text.gb} /> GB stored · ${READOUT_RATE.toFixed(3)} / GB
+        <SlidingNumber value={text.gb} /> GB stored · ${BASE_RATE} / GB
       </p>
     </motion.div>
   );
@@ -628,16 +547,19 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
   const windowP = useTransform(() =>
     withSharing ? seg(rawScroll.get(), (SECURE_END + 0.3 * (1 - SECURE_END)) / TRACK_GROW, 1) : 0,
   );
-  const rise = useTransform(() => ease(seg(windowP.get(), 0, 0.45)));
-  const land = useTransform(() => ease(seg(windowP.get(), 0.12, 0.7)));
+  // Everything in the landing is worked out straight from windowP, not from each other's motion values:
+  // on a big scroll jump a chained value can be read before it has updated, and then stay stale.
+  const rise = useTransform(() => riseAt(windowP.get()));
   // While the window rises the dark folder morphs into ToteDrive's folder card, finishing by the time
   // the window is about halfway up; the finished card then shrinks into its slot, where the real
   // tile (with its name and item count) takes over from it.
-  const morph = useTransform(() => ease(seg(windowP.get(), 0.02, 0.25)));
-  const swap = useTransform(() => ease(seg(windowP.get(), 0.72, 0.82)));
-  const fade = useTransform(() => 1 - swap.get());
-  // The files peeking out of the folder give way to the card's blue cover.
-  const cardFade = useTransform(() => fade.get() * (1 - ease(seg(morph.get(), 0, 0.6))));
+  const morph = useTransform(() => morphAt(windowP.get()));
+  const swap = useTransform(() => swapAt(windowP.get()));
+  // The folder hands over to the card in one step (see HeroDriveWindow).
+  const fade = useTransform((): number => (swapAt(windowP.get()) > 0 ? 0 : 1));
+  // The files peeking out of the folder give way to the card's blank sheet, which covers them first.
+  const cardFade = useTransform(() => 1 - ease(seg(morphAt(windowP.get()), 0.3, 0.6)));
+  const sheetFade = useTransform(() => (swapAt(windowP.get()) > 0 ? 0 : Math.min(1, morphAt(windowP.get()) * 3)));
   // The track is split in two: the hero plays first, then the sharing scene.
   const heroEnd = withSharing ? HERO_END : 1;
   const progress = useTransform(() => seg(scrollYProgress.get(), 0, heroEnd));
@@ -666,21 +588,24 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
   }, [stageW, stageH, reduceMotion]);
 
   // The landing slot inside the window (measured by the window) and the window's own position.
+  const slotX = useMotionValue(0);
   const slotTop = useMotionValue(0);
   const slotW = useMotionValue(0);
   const slotH = useMotionValue(0);
-  const windowY = useTransform(() => lerp(stageH.get() + 40, windowTop(stageW.get()), rise.get()));
+  const windowY = useTransform(() => windowYAt(windowP.get(), stageW.get(), stageH.get()));
 
   /** The folder's spot, moved toward the landing slot as `land` goes from 0 to 1. */
-  const place = (folder: { y: number; scale: number }) => {
+  const place = (folder: { y: number; scale: number }): Placed => {
     // Read every input up front (see the note in FileCard about early returns).
-    const t = land.get();
-    const m = morph.get();
-    const top = windowY.get() + slotTop.get();
+    const p = windowP.get();
+    const t = landAt(p);
+    const m = morphAt(p);
+    const top = windowYAt(p, stageW.get(), stageH.get()) + slotTop.get();
+    const across = slotX.get();
     const width = slotW.get();
     const height = slotH.get();
     const h = stageH.get();
-    if (t <= 0 || width <= 0) return folder;
+    if (t <= 0 || width <= 0) return { x: 0, ...folder };
     // Sized to sit inside the slot, centred in it; y is the folder's bottom edge from the stage bottom.
     // As it morphs into the folder card it grows to fill the slot exactly.
     const scale = (width * lerp(0.84, 1, m)) / 180;
@@ -693,7 +618,7 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
     const fromCentre = folder.y - half * folder.scale;
     const toCentre = bottom - half * scale;
     const s = lerp(folder.scale, scale, t);
-    return { y: lerp(fromCentre, toCentre, t) + half * s, scale: s };
+    return { x: across * t, y: lerp(fromCentre, toCentre, t) + half * s, scale: s };
   };
 
   const folderY = useTransform(() => {
@@ -712,8 +637,7 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
       ease(seg(progress.get(), 0, 0.3)),
     );
   });
-  // The front sits up from the bottom by the folder card's padding as it morphs.
-  const flapY = useTransform(() => folderY.get() - 180 * 0.0257 * folderSize.get() * morph.get());
+  const folderX = useTransform(() => place({ y: 0, scale: 1 }).x);
   const flapAngle = useTransform(() => {
     const p = progress.get();
     const q = shareP.get();
@@ -764,10 +688,10 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
 
         <div className={`absolute inset-0 transition-opacity duration-700 ${measured ? "opacity-100" : "opacity-0"}`}>
           {withSharing && (
-            <HeroDriveWindow y={windowY} rise={rise} swap={swap} slotTop={slotTop} slotW={slotW} slotH={slotH} />
+            <HeroDriveWindow y={windowY} rise={rise} swap={swap} slotX={slotX} slotTop={slotTop} slotW={slotW} slotH={slotH} />
           )}
           {withSharing && <SecurityBackdrop secureP={secureP} stageW={stageW} stageH={stageH} />}
-          <FolderBack y={folderY} scale={folderSize} opacity={fade} morph={morph} />
+          <FolderBack x={folderX} y={folderY} scale={folderSize} opacity={fade} morph={morph} />
           {FILES.map((file, i) => (
             <FileCard
               key={file.name}
@@ -786,7 +710,8 @@ export default function HeroNew({ withSharing = true }: { withSharing?: boolean 
               fade={cardFade}
             />
           ))}
-          <FolderFlap y={flapY} scale={folderSize} rotateX={flapAngle} opacity={fade} morph={morph} />
+          <FolderSheet x={folderX} y={folderY} scale={folderSize} opacity={sheetFade} morph={morph} />
+          <FolderFlap x={folderX} y={folderY} scale={folderSize} rotateX={flapAngle} opacity={fade} morph={morph} />
           {withSharing && <CostReadout progress={progress} stageW={stageW} stageH={stageH} />}
           {withSharing && <CostHeading progress={progress} stageW={stageW} stageH={stageH} />}
           {withSharing && (

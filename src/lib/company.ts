@@ -57,8 +57,8 @@ export const VALUES = [
     image: "/images/contact/chat.webp",
   },
   {
-    title: "Old files cost less",
-    body: "Files you stop opening move to cheaper storage on their own. Everything is encrypted in transit and at rest.",
+    title: "Protected by default",
+    body: "Everything is encrypted in transit and at rest, and you decide who your files are shared with.",
     image: "/images/security/shield.webp",
   },
   {
