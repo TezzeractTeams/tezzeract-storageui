@@ -8,7 +8,8 @@ import { TezzeractText } from "@/components/ui/TezzeractText";
 import SlidingNumber from "@/components/landing/SlidingNumber";
 import { formatGb, formatRate, monthlyPrice } from "@/lib/pricing";
 
-/** Common sizes to start from; picking one moves the slider there. */
+/** What people store, with a typical size. Picking one moves the slider there; moving the slider
+ *  afterwards changes only the size, so the pick stays selected. */
 const PRESETS = [
   { gb: 100, label: "Everyday documents", art: "/images/calculator/sometimes.webp" },
   { gb: 1000, label: "Active projects", art: "/images/calculator/often.webp" },
@@ -109,10 +110,12 @@ function PresetCard({
         value={preset.gb}
         checked={active}
         onChange={onSelect}
+        // Clicking the card that is already picked puts the slider back on its size.
+        onClick={onSelect}
         className="sr-only"
       />
       <span className="block text-sm font-medium">{preset.label}</span>
-      <span className="mt-1 block text-xs opacity-50">{formatGb(preset.gb)}</span>
+      <span className="mt-1 block text-xs opacity-50">Around {formatGb(preset.gb)}</span>
       {art.art}
     </label>
   );
@@ -132,6 +135,12 @@ function gbToSlider(gb: number) {
   return (100 * Math.log(gb / MIN_GB)) / Math.log(MAX_GB / MIN_GB);
 }
 
+/** The preset nearest to a size on the slider's scale. */
+const closestPreset = (gb: number) =>
+  PRESETS.reduce((best, p) =>
+    Math.abs(Math.log(p.gb / gb)) < Math.abs(Math.log(best.gb / gb)) ? p : best,
+  ).gb;
+
 interface CostCalculatorProps {
   /** Starting size, for pages that open on their own example. */
   initialGb?: number;
@@ -146,6 +155,7 @@ export default function CostCalculator({
   bare = false,
 }: CostCalculatorProps) {
   const [position, setPosition] = useState(gbToSlider(initialGb));
+  const [picked, setPicked] = useState(() => closestPreset(initialGb));
 
   const gb = sliderToGb(position);
   const totalText = monthlyPrice(gb).toFixed(2);
@@ -198,8 +208,11 @@ export default function CostCalculator({
                   key={preset.gb}
                   preset={preset}
                   index={i}
-                  active={gb === preset.gb}
-                  onSelect={() => setPosition(gbToSlider(preset.gb))}
+                  active={picked === preset.gb}
+                  onSelect={() => {
+                    setPicked(preset.gb);
+                    setPosition(gbToSlider(preset.gb));
+                  }}
                 />
               ))}
             </div>
