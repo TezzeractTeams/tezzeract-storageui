@@ -201,7 +201,7 @@ export default function Navbar() {
         paddingLeft: lerp(24, 20),
         paddingRight: lerp(24, 5),
       }}
-      className="fixed left-1/2 z-50 flex gap-6 -translate-x-1/2 items-center justify-between [--pw0:94%] [--pw:94%] lg:[--pw0:max(80%,770px)] lg:[--pw:max(56%,770px)]"
+      className="fixed inset-x-0 z-50 mx-auto flex gap-6 items-center justify-between [--pw0:94%] [--pw:94%] lg:[--pw0:max(80%,770px)] lg:[--pw:max(56%,770px)]"
     >
       {/* The pill's glass is its own layer: a backdrop-filter on the nav would stop the menus inside it from blurring. */}
       <div
